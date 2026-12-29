@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Ліхтарник</title>
+  <style>
+    html, body { margin: 0; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; height: 100%; overflow: hidden; background: #0b0a16; color: #f7edd6; font-family: Georgia, "Times New Roman", serif; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0b0a16; touch-action: none; }
+    #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: radial-gradient(circle at 50% 46%, #3a2716 0, #14101f 34%, #0b0a16 70%); transition: opacity .6s; }
+    #cover.done { opacity: 0; pointer-events: none; }
+    h1 { margin: 0; font-size: clamp(38px, 8vw, 84px); letter-spacing: .06em; color: #ffcc6b; text-shadow: 0 0 34px rgba(255, 160, 60, .45); }
+    #track { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #ffcc6b; transition: width .2s; }
+    #note { margin: 0; min-height: 1.4em; padding: 0 24px; font-size: 18px; text-align: center; color: #b8b3c7; max-width: 640px; }
+    #ai { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; padding: 0 16px; text-align: center; font-size: 14px; color: #8f8aa0; }
+    #turn { display: none; position: fixed; inset: 0; z-index: 2; align-items: center; justify-content: center; flex-direction: column; gap: 28px; background: #0b0a16; font-size: 22px; text-align: center; }
+    #turn div { width: 62px; height: 108px; border: 4px solid #ffcc6b; border-radius: 12px; animation: turn 2.4s ease-in-out infinite; }
+    @keyframes turn { 0%, 25% { transform: rotate(0); } 65%, 100% { transform: rotate(-90deg); } }
+    @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <div id="cover">
+    <h1 id="title">Ліхтарник</h1>
+    <div id="track"><div id="fill"></div></div>
+    <p id="note"></p>
+    <p id="ai"></p>
+  </div>
+  <div id="turn"><div></div><span id="turnText"></span></div>
+  <script src="Build/f71c90a5afb80518639639013b977a83.loader.js"></script>
+  <script>
+    // Назва, завантаження, запуск із файлу, WebGL, помилка, поворот, згадка про ШІ.
+    const texts = {
+      uk: ["Ліхтарник", "Запалюємо ліхтар...", "Браузер не дозволяє запускати гру просто з файлу. Запусти play-web.sh з теки проєкту.", "Браузер не дозволив WebGL. У LibreWolf натисни значок WebGL в адресному рядку, дозволь його й онови сторінку. В інших браузерах увімкни апаратне прискорення.", "Не вдалося запустити гру: ", "Поверни телефон горизонтально", "Гру створено за допомогою штучного інтелекту"],
+      en: ["Lamplighter", "Lighting the lantern...", "Browsers cannot run the game straight from a file. Start play-web.sh in the project folder.", "The browser blocked WebGL. In LibreWolf, click the WebGL icon in the address bar, allow it and reload. In other browsers, turn on hardware acceleration.", "Could not start the game: ", "Turn your phone sideways", "This game was created with the help of artificial intelligence"],
+      pl: ["Latarnik", "Zapalamy latarnię...", "Przeglądarka nie uruchomi gry prosto z pliku. Uruchom play-web.sh w folderze projektu.", "Przeglądarka zablokowała WebGL. Zezwól na niego lub włącz akcelerację sprzętową i odśwież stronę.", "Nie udało się uruchomić gry: ", "Obróć telefon poziomo", "Grę stworzono z pomocą sztucznej inteligencji"],
+      de: ["Laternenanzünder", "Die Laterne wird entzündet...", "Browser können das Spiel nicht direkt aus einer Datei starten. Starte play-web.sh im Projektordner.", "Der Browser hat WebGL blockiert. Erlaube es oder schalte die Hardwarebeschleunigung ein und lade die Seite neu.", "Das Spiel konnte nicht gestartet werden: ", "Dreh dein Handy quer", "Dieses Spiel wurde mithilfe künstlicher Intelligenz erstellt"],
+      fr: ["L'Allumeur", "On allume la lanterne...", "Le navigateur ne peut pas lancer le jeu depuis un fichier. Lance play-web.sh dans le dossier du projet.", "Le navigateur a bloqué WebGL. Autorise-le ou active l'accélération matérielle, puis recharge la page.", "Impossible de lancer le jeu : ", "Tourne ton téléphone à l'horizontale", "Ce jeu a été créé à l'aide de l'intelligence artificielle"],
+      es: ["El Farolero", "Encendiendo el farol...", "El navegador no puede abrir el juego desde un archivo. Ejecuta play-web.sh en la carpeta del proyecto.", "El navegador bloqueó WebGL. Permítelo o activa la aceleración por hardware y recarga la página.", "No se pudo iniciar el juego: ", "Gira el teléfono en horizontal", "Este juego se creó con ayuda de inteligencia artificial"],
+      it: ["Il Lampionaio", "Accendiamo la lanterna...", "Il browser non può avviare il gioco da un file. Avvia play-web.sh nella cartella del progetto.", "Il browser ha bloccato WebGL. Consentilo o attiva l'accelerazione hardware e ricarica la pagina.", "Impossibile avviare il gioco: ", "Ruota il telefono in orizzontale", "Questo gioco è stato creato con l'aiuto dell'intelligenza artificiale"]
+    };
+    const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    const say = texts[lang] || texts.en;
+    document.documentElement.lang = texts[lang] ? lang : "en";
+    document.title = document.getElementById("title").textContent = say[0];
+    document.getElementById("note").textContent = say[1];
+    document.getElementById("turnText").textContent = say[5];
+    document.getElementById("ai").textContent = say[6];
+
+    // Unity 6.7 малює кадр просто з обробника дотику. З JSPI (новий асинхронний WebAssembly)
+    // браузер це забороняє, і гра зависає. Без JSPI рушій сам переходить у звичайний режим.
+    try { WebAssembly.promising = undefined; WebAssembly.Suspending = undefined; } catch (_) { }
+
+    const canvas = document.getElementById("game");
+    const cover = document.getElementById("cover");
+    const note = document.getElementById("note");
+    const fail = text => { cover.classList.remove("done"); document.getElementById("track").style.display = "none"; note.textContent = text; };
+
+    if (location.protocol === "file:") {
+      fail(say[2]);
+    } else if (!document.createElement("canvas").getContext("webgl2")) {
+      fail(say[3]);
+    } else {
+      createUnityInstance(canvas, {
+        dataUrl: "Build/efe579705488d864a9e598e7aed6c264.data.unityweb",
+        frameworkUrl: "Build/479dcd06d6dd0ef7de6abf86bfb4ffb7.framework.js.unityweb",
+        codeUrl: "Build/939290d92d48106f5e557bb2ce014c4c.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Likhtarnyk",
+        productName: "Ліхтарник",
+        productVersion: "0.1.0",
+        // Дуже щільні екрани малюємо трохи грубіше, щоб не гальмувало.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+      }, progress => { document.getElementById("fill").style.width = Math.round(progress * 100) + "%"; })
+        .then(() => { cover.classList.add("done"); canvas.focus(); })
+        .catch(error => fail(say[4] + error));
+      addEventListener("pointerdown", () => canvas.focus());
+      // На телефоні перший дотик розгортає гру й повертає екран горизонтально, якщо браузер дозволяє.
+      if (matchMedia("(pointer: coarse)").matches)
+        addEventListener("pointerup", async () => {
+          try {
+            await document.documentElement.requestFullscreen();
+            await screen.orientation.lock("landscape");
+          } catch (_) { /* iPhone та деякі браузери цього не вміють — граємо й так */ }
+        }, { once: true });
+    }
+  </script>
+</body>
+</html>
