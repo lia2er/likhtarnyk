@@ -91,30 +91,119 @@ namespace Likhtarnyk.EditorTools
         static float Hz(float midi) => 440f * Mathf.Pow(2f, (midi - 69f) / 12f);
         float Noise() => (float)random.NextDouble() * 2f - 1f;
 
-        /// <summary>Щипок струни (Карплус — Стронг): кобза чи бандура.</summary>
+        /// <summary>
+        /// Щипок струни: кобза чи бандура. Обертони складаємо напряму, а не з випадкового шуму:
+        /// так кожна нота має повний основний тон і починається з нуля, без клацання.
+        /// </summary>
         float[] Pluck(float midi, float seconds, float bright = 0.5f)
         {
-            // Згладжувальний фільтр додає пів семпла затримки, враховуємо її в періоді.
-            float period = Rate / Hz(midi) - 0.5f;
-            int length = Mathf.Max(2, (int)period);
-            float fraction = period - length;
-            var line = new float[length + 1];
-            float previous = 0f;
-            for (int i = 0; i <= length; i++) line[i] = previous = Mathf.Lerp(previous, Noise(), 0.25f + 0.7f * bright);
-            var data = new float[(int)(seconds * Rate)];
-            float decay = Mathf.Pow(0.001f, period / Rate / Mathf.Min(seconds, 2.6f));
-            float last = 0f;
-            for (int i = 0, k = 0; i < data.Length; i++)
+            const float Release = 0.18f, Position = 0.19f; // де щипнули: частка довжини струни
+            var data = new float[(int)((seconds + Release) * Rate)];
+            float hz = Hz(midi) * (1f + 0.0005f * Noise()), touch = 1f + 0.12f * Noise(); // рука щоразу трохи інша
+            bright = Mathf.Clamp01(bright + 0.07f * Noise());
+            float ring = Mathf.Clamp(5.2f - (midi - 45f) * 0.06f, 1.7f, 5.2f); // за скільки секунд нота стихає
+            for (int n = 1; n <= 30; n++)
             {
-                int next = (k + 1) % (length + 1);
-                float value = Mathf.Lerp(line[next], line[k], fraction);
-                float filtered = (value + last) * 0.5f;
-                last = value;
-                line[k] = filtered * decay;
-                data[i] = value * Mathf.Min(1f, (data.Length - i) / 1500f);
-                k = next;
+                float partial = hz * n * Mathf.Sqrt(1f + 0.00009f * n * n); // справжня струна трохи жорстка
+                if (partial > 11000f) break;
+                float gain = Mathf.Abs(Mathf.Sin(n * Mathf.PI * Position)) / Mathf.Pow(n, 2f - 0.9f * bright) * Body(partial);
+                float fade = 6.9f / ring * (1f + 0.22f * (n - 1) + partial / 3500f);
+                // Струна коливається у двох площинах: одна згасає швидко, друга довго тягнеться.
+                Ring(data, partial, gain * 0.72f, fade * 1.5f);
+                Ring(data, partial * 1.0004f, gain * 0.28f, fade * 0.55f);
             }
+            float low = 0f;
+            for (int i = 0; i < 700 && i < data.Length; i++)
+            {
+                low += (Noise() - low) * 0.3f;
+                data[i] += low * 0.25f * bright * Mathf.Sin(Mathf.PI * i / 700f) * Mathf.Exp(-i / 160f); // палець торкає струну
+            }
+            Shape(data, 0.0015f, Release);
+            return Level(data, 0.13f * touch * (1f - (midi - 60f) * 0.007f));
+        }
+
+        /// <summary>Синусоїда, що згасає.</summary>
+        static void Ring(float[] data, float hz, float gain, float fade)
+        {
+            double step = 2.0 * Math.PI * hz / Rate, damp = Math.Exp(-fade / Rate);
+            double turnX = Math.Cos(step) * damp, turnY = Math.Sin(step) * damp, x = gain, y = 0;
+            for (int i = 0; i < data.Length; i++)
+            {
+                data[i] += (float)y;
+                double next = x * turnX - y * turnY;
+                y = x * turnY + y * turnX;
+                x = next;
+            }
+        }
+
+        /// <summary>Дерев'яний корпус підсилює кілька смуг.</summary>
+        static float Body(float hz)
+        {
+            float Peak(float at, float width, float gain) => gain * Mathf.Exp(-(hz - at) * (hz - at) / (width * width));
+            return 0.75f + Peak(210f, 90f, 0.5f) + Peak(440f, 150f, 0.45f) + Peak(1100f, 350f, 0.3f) + Peak(2600f, 700f, 0.25f);
+        }
+
+        /// <summary>Плавний початок і кінець ноти.</summary>
+        static void Shape(float[] data, float attack, float release)
+        {
+            for (int i = 0; i < data.Length; i++)
+            {
+                float edge = Mathf.Min(1f, i / (attack * Rate)), tail = Mathf.Min(1f, (data.Length - i) / (release * Rate));
+                data[i] *= edge * edge * (3f - 2f * edge) * tail * tail * (3f - 2f * tail);
+            }
+        }
+
+        /// <summary>Вирівнює гучність ноти за її першою чвертю секунди.</summary>
+        static float[] Level(float[] data, float target)
+        {
+            int count = Mathf.Min(data.Length, Rate / 4);
+            float sum = 1e-9f;
+            for (int i = 0; i < count; i++) sum += data[i] * data[i];
+            float gain = target / Mathf.Sqrt(sum / count);
+            for (int i = 0; i < data.Length; i++) data[i] *= gain;
             return data;
+        }
+
+        /// <summary>
+        /// Смичкові: четверо грають майже в унісон. Кінець ноти накладається на початок наступної,
+        /// тож мелодія тягнеться, а не рветься.
+        /// </summary>
+        float[] Bow(float midi, float seconds, float bright, float attack = 0.06f, float release = 0.22f)
+        {
+            var data = new float[(int)((seconds + release) * Rate)];
+            float[] detune = { 1f, 0.9968f, 1.0029f, 1.0052f }, gains = { 1f, 0.5f, 0.5f, 0.3f }, phases = { 0f, 0.13f, 0.81f, 0.27f }, speed = { 33f, 30f, 35f, 31.5f };
+            float hz = Hz(midi), a = 0f, b = 0f, breath = 0f, slow = 0f;
+            float top = Mathf.Min(6500f, Mathf.Lerp(900f, 2600f, bright) + hz * 2f);
+            for (int i = 0; i < data.Length; i++)
+            {
+                float t = (float)i / Rate, sum = 0f;
+                float depth = 0.0032f * Mathf.Clamp01((t - 0.18f) * 4f); // вібрато лише на довгих нотах
+                for (int v = 0; v < 4; v++)
+                {
+                    float step = hz * detune[v] * (1f + depth * Mathf.Sin(t * speed[v] + v)) / Rate;
+                    phases[v] = (phases[v] + step) % 1f;
+                    sum += gains[v] * Saw(phases[v], step);
+                }
+                breath += (Noise() - breath) * 0.25f;
+                slow += (breath - slow) * 0.05f;
+                sum += (breath - slow) * 0.16f; // шурхіт смичка
+                float press = Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(t / (attack * 2f)));
+                float cutoff = 1f - Mathf.Exp(-2f * Mathf.PI * top * press / Rate);
+                a += (sum - a) * cutoff;
+                b += (a - b) * cutoff;
+                data[i] = b;
+            }
+            Shape(data, attack, release);
+            return Level(data, 0.2f);
+        }
+
+        /// <summary>Пилка зі згладженим зломом, щоб високі ноти не скреготіли.</summary>
+        static float Saw(float phase, float step)
+        {
+            float value = phase * 2f - 1f;
+            if (phase < step) { float x = phase / step; value -= x + x - x * x - 1f; }
+            else if (phase > 1f - step) { float x = (phase - 1f) / step; value -= x * x + x + x + 1f; }
+            return value;
         }
 
         /// <summary>Сопілка: м'який тон, вібрато й трохи подиху.</summary>
@@ -360,7 +449,7 @@ namespace Likhtarnyk.EditorTools
                 float at = bar * 4f * NightBeat;
                 for (int i = 0; i < 8; i++)
                 {
-                    track.Add(Pad(chord[0] - 12 + (riff[i] == 8 ? 1 : riff[i]), NightBeat * 0.42f, 0.13f, 0.02f), at + i * NightBeat / 2f, 0.46f);
+                    track.Add(Bow(chord[0] - 12 + (riff[i] == 8 ? 1 : riff[i]), NightBeat * 0.44f, 0.15f, 0.03f, 0.16f), at + i * NightBeat / 2f, i % 4 == 0 ? 1.05f : 0.88f);
                     if (i % 2 == 1) track.Add(Pluck(chord[1 + i / 2 % 4] + 12, 0.9f, 0.85f), at + i * NightBeat / 2f, 0.16f, i % 4 == 1 ? -0.5f : 0.5f);
                 }
                 track.Add(Pad(chord[1], 4f * NightBeat, 0.06f), at, 0.22f, -0.3f);
@@ -372,7 +461,7 @@ namespace Likhtarnyk.EditorTools
             foreach (var (b, length, midi) in Melody(theme))
             {
                 track.Add(Flute(midi, length * NightBeat * 0.93f), b * NightBeat, 0.11f, 0.15f);
-                track.Add(Pad(midi - 12, length * NightBeat * 0.9f, 0.12f, 0.04f), b * NightBeat, 0.2f, -0.15f);
+                track.Add(Bow(midi - 12, length * NightBeat * 0.97f, 0.35f), b * NightBeat, 0.27f, -0.15f);
             }
             track.Reverb(0.3f);
             return Save("Music Ashes", track, 0.5f);
@@ -466,7 +555,7 @@ namespace Likhtarnyk.EditorTools
                 float at = bar * 4f * beat;
                 for (int i = 0; i < 8; i++)
                 {
-                    track.Add(Pad(chord[0] - 12 + riff[i], beat * 0.4f, 0.16f, 0.015f), at + i * beat / 2f, 0.5f);
+                    track.Add(Bow(chord[0] - 12 + riff[i], beat * 0.44f, 0.3f, 0.022f, 0.13f), at + i * beat / 2f, i % 4 == 0 ? 1.1f : 0.92f);
                     track.Add(Pluck(chord[1 + i % 4] + 12, 0.7f, 0.8f), at + i * beat / 2f, 0.12f, i % 2 == 0 ? -0.5f : 0.5f);
                     track.Add(Shaker(0.09f), at + i * beat / 2f, 0.2f, 0.3f);
                 }
@@ -479,8 +568,8 @@ namespace Likhtarnyk.EditorTools
                 A5:2 F5:1 D5:1 | F5:1 E5:1 D5:2 | C5:1 E5:1 A5:2 | E5:3 R:1 | F5:1 A5:1 C6:2 | A5:1 G5:1 F5:2 | E5:1 F5:1 E5:1 D5:1 | E5:3 R:1";
             foreach (var (b, length, midi) in Melody(theme))
             {
-                track.Add(Pad(midi, length * beat * 0.9f, 0.2f, 0.04f), b * beat, 0.24f, 0.1f);
-                track.Add(Pad(midi - 12, length * beat * 0.9f, 0.14f, 0.04f), b * beat, 0.2f, -0.1f);
+                track.Add(Bow(midi, length * beat * 0.97f, 0.6f, 0.045f, 0.2f), b * beat, 0.3f, 0.1f);
+                track.Add(Bow(midi - 12, length * beat * 0.97f, 0.4f, 0.045f, 0.2f), b * beat, 0.28f, -0.1f);
             }
             track.Reverb(0.22f);
             return Save("Music Boss", track, 0.52f);
