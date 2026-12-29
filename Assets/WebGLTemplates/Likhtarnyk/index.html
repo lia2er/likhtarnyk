@@ -4,20 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>{{{ PRODUCT_NAME }}}</title>
+  <script>
+    // Telegram дописує свої дані до адреси. В інших місцях його скрипт не потрібен, і ми його не вантажимо.
+    if (/tgWebApp/.test(location.hash + location.search) || window.TelegramWebviewProxy)
+      document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+  </script>
   <style>
+    :root { --top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); --bottom: var(--tg-safe-area-inset-bottom, 0px); }
     html, body { margin: 0; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; height: 100%; overflow: hidden; background: #0b0a16; color: #f7edd6; font-family: Georgia, "Times New Roman", serif; }
-    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0b0a16; touch-action: none; }
+    #game { position: fixed; left: 0; top: var(--top); width: 100%; height: calc(100% - var(--top) - var(--bottom)); display: block; outline: none; background: #0b0a16; touch-action: none; }
     #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: radial-gradient(circle at 50% 46%, #3a2716 0, #14101f 34%, #0b0a16 70%); transition: opacity .6s; }
     #cover.done { opacity: 0; pointer-events: none; }
     h1 { margin: 0; font-size: clamp(38px, 8vw, 84px); letter-spacing: .06em; color: #ffcc6b; text-shadow: 0 0 34px rgba(255, 160, 60, .45); }
     #track { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; }
     #fill { width: 0; height: 100%; background: #ffcc6b; transition: width .2s; }
-    #note { margin: 0; min-height: 1.4em; padding: 0 24px; font-size: 18px; text-align: center; color: #b8b3c7; max-width: 640px; }
+    #note { margin: 0; min-height: 1.4em; padding: 0 24px; font-size: 18px; text-align: center; color: #b8b3c7; max-width: 640px; white-space: pre-line; line-height: 1.45; }
+    #note.alert { color: #f7edd6; font-size: 20px; padding: 20px 26px; border: 2px solid #ffcc6b; border-radius: 14px; background: rgba(11, 10, 22, .75); }
+    button { display: none; padding: 14px 30px; border: 0; border-radius: 12px; background: #ffcc6b; color: #1c1420; font: 600 19px Georgia, serif; cursor: pointer; }
+    #turn small { color: #b8b3c7; font-size: 16px; }
     #ai { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; padding: 0 16px; text-align: center; font-size: 14px; color: #8f8aa0; }
     #turn { display: none; position: fixed; inset: 0; z-index: 2; align-items: center; justify-content: center; flex-direction: column; gap: 28px; background: #0b0a16; font-size: 22px; text-align: center; }
     #turn div { width: 62px; height: 108px; border: 4px solid #ffcc6b; border-radius: 12px; animation: turn 2.4s ease-in-out infinite; }
     @keyframes turn { 0%, 25% { transform: rotate(0); } 65%, 100% { transform: rotate(-90deg); } }
     @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
+    @media (orientation: portrait) { .telegram #turn { display: flex; } }
   </style>
 </head>
 <body>
@@ -26,20 +36,21 @@
     <h1 id="title">Ліхтарник</h1>
     <div id="track"><div id="fill"></div></div>
     <p id="note"></p>
+    <button id="reload"></button>
     <p id="ai"></p>
   </div>
-  <div id="turn"><div></div><span id="turnText"></span></div>
+  <div id="turn"><div></div><span id="turnText"></span><small id="turnHint"></small><button id="full"></button></div>
   <script src="Build/{{{ LOADER_FILENAME }}}"></script>
   <script>
-    // Назва, завантаження, запуск із файлу, WebGL, помилка, поворот, згадка про ШІ.
+    // Назва, завантаження, запуск із файлу, WebGL, помилка, поворот, згадка про ШІ, підготовка, немає руху, оновити, на весь екран, автоповорот.
     const texts = {
-      uk: ["Ліхтарник", "Запалюємо ліхтар...", "Браузер не дозволяє запускати гру просто з файлу. Запусти play-web.sh з теки проєкту.", "Браузер не дозволив WebGL. У LibreWolf натисни значок WebGL в адресному рядку, дозволь його й онови сторінку. В інших браузерах увімкни апаратне прискорення.", "Не вдалося запустити гру: ", "Поверни телефон горизонтально", "Гру створено за допомогою штучного інтелекту"],
-      en: ["Lamplighter", "Lighting the lantern...", "Browsers cannot run the game straight from a file. Start play-web.sh in the project folder.", "The browser blocked WebGL. In LibreWolf, click the WebGL icon in the address bar, allow it and reload. In other browsers, turn on hardware acceleration.", "Could not start the game: ", "Turn your phone sideways", "This game was created with the help of artificial intelligence"],
-      pl: ["Latarnik", "Zapalamy latarnię...", "Przeglądarka nie uruchomi gry prosto z pliku. Uruchom play-web.sh w folderze projektu.", "Przeglądarka zablokowała WebGL. Zezwól na niego lub włącz akcelerację sprzętową i odśwież stronę.", "Nie udało się uruchomić gry: ", "Obróć telefon poziomo", "Grę stworzono z pomocą sztucznej inteligencji"],
-      de: ["Laternenanzünder", "Die Laterne wird entzündet...", "Browser können das Spiel nicht direkt aus einer Datei starten. Starte play-web.sh im Projektordner.", "Der Browser hat WebGL blockiert. Erlaube es oder schalte die Hardwarebeschleunigung ein und lade die Seite neu.", "Das Spiel konnte nicht gestartet werden: ", "Dreh dein Handy quer", "Dieses Spiel wurde mithilfe künstlicher Intelligenz erstellt"],
-      fr: ["L'Allumeur", "On allume la lanterne...", "Le navigateur ne peut pas lancer le jeu depuis un fichier. Lance play-web.sh dans le dossier du projet.", "Le navigateur a bloqué WebGL. Autorise-le ou active l'accélération matérielle, puis recharge la page.", "Impossible de lancer le jeu : ", "Tourne ton téléphone à l'horizontale", "Ce jeu a été créé à l'aide de l'intelligence artificielle"],
-      es: ["El Farolero", "Encendiendo el farol...", "El navegador no puede abrir el juego desde un archivo. Ejecuta play-web.sh en la carpeta del proyecto.", "El navegador bloqueó WebGL. Permítelo o activa la aceleración por hardware y recarga la página.", "No se pudo iniciar el juego: ", "Gira el teléfono en horizontal", "Este juego se creó con ayuda de inteligencia artificial"],
-      it: ["Il Lampionaio", "Accendiamo la lanterna...", "Il browser non può avviare il gioco da un file. Avvia play-web.sh nella cartella del progetto.", "Il browser ha bloccato WebGL. Consentilo o attiva l'accelerazione hardware e ricarica la pagina.", "Impossibile avviare il gioco: ", "Ruota il telefono in orizzontale", "Questo gioco è stato creato con l'aiuto dell'intelligenza artificiale"]
+      uk: ["Ліхтарник", "Запалюємо ліхтар...", "Браузер не дозволяє запускати гру просто з файлу. Запусти play-web.sh з теки проєкту.", "Браузер заблокував WebGL, без нього гра не намалюється.\n\nLibreWolf: натисни значок WebGL ліворуч в адресному рядку й дозволь його для цього сайту. Гра продовжить завантаження сама.\nІнші браузери: увімкни апаратне прискорення.", "Не вдалося запустити гру: ", "Поверни телефон горизонтально", "Гру створено за допомогою штучного інтелекту", "Готуємо гру...", "Довго нічого не відбувається. Перевір з'єднання або онови сторінку.", "Оновити сторінку", "На весь екран", "Не обертається? Увімкни автоповорот екрана."],
+      en: ["Lamplighter", "Lighting the lantern...", "Browsers cannot run the game straight from a file. Start play-web.sh in the project folder.", "The browser blocked WebGL, and the game cannot be drawn without it.\n\nLibreWolf: click the WebGL icon on the left of the address bar and allow it for this site. The game will carry on by itself.\nOther browsers: turn on hardware acceleration.", "Could not start the game: ", "Turn your phone sideways", "This game was created with the help of artificial intelligence", "Getting the game ready...", "Nothing has happened for a while. Check your connection or reload the page.", "Reload the page", "Full screen", "Not rotating? Turn on auto-rotate."],
+      pl: ["Latarnik", "Zapalamy latarnię...", "Przeglądarka nie uruchomi gry prosto z pliku. Uruchom play-web.sh w folderze projektu.", "Przeglądarka zablokowała WebGL, a bez niego gry nie da się wyświetlić.\n\nLibreWolf: kliknij ikonę WebGL po lewej stronie paska adresu i zezwól na niego dla tej strony. Gra ruszy dalej sama.\nInne przeglądarki: włącz akcelerację sprzętową.", "Nie udało się uruchomić gry: ", "Obróć telefon poziomo", "Grę stworzono z pomocą sztucznej inteligencji", "Przygotowujemy grę...", "Od dłuższej chwili nic się nie dzieje. Sprawdź połączenie lub odśwież stronę.", "Odśwież stronę", "Pełny ekran", "Ekran się nie obraca? Włącz autoobracanie."],
+      de: ["Laternenanzünder", "Die Laterne wird entzündet...", "Browser können das Spiel nicht direkt aus einer Datei starten. Starte play-web.sh im Projektordner.", "Der Browser hat WebGL blockiert, ohne das sich das Spiel nicht darstellen lässt.\n\nLibreWolf: Klicke links in der Adressleiste auf das WebGL-Symbol und erlaube es für diese Seite. Das Spiel lädt dann von selbst weiter.\nAndere Browser: Schalte die Hardwarebeschleunigung ein.", "Das Spiel konnte nicht gestartet werden: ", "Dreh dein Handy quer", "Dieses Spiel wurde mithilfe künstlicher Intelligenz erstellt", "Das Spiel wird vorbereitet...", "Seit einer Weile passiert nichts. Prüfe die Verbindung oder lade die Seite neu.", "Seite neu laden", "Vollbild", "Dreht sich nichts? Schalte die automatische Drehung ein."],
+      fr: ["L'Allumeur", "On allume la lanterne...", "Le navigateur ne peut pas lancer le jeu depuis un fichier. Lance play-web.sh dans le dossier du projet.", "Le navigateur a bloqué WebGL, indispensable à l'affichage du jeu.\n\nLibreWolf : clique sur l'icône WebGL à gauche de la barre d'adresse et autorise-le pour ce site. Le jeu continuera tout seul.\nAutres navigateurs : active l'accélération matérielle.", "Impossible de lancer le jeu : ", "Tourne ton téléphone à l'horizontale", "Ce jeu a été créé à l'aide de l'intelligence artificielle", "Préparation du jeu...", "Rien ne se passe depuis un moment. Vérifie ta connexion ou recharge la page.", "Recharger la page", "Plein écran", "L'écran ne tourne pas ? Active la rotation automatique."],
+      es: ["El Farolero", "Encendiendo el farol...", "El navegador no puede abrir el juego desde un archivo. Ejecuta play-web.sh en la carpeta del proyecto.", "El navegador bloqueó WebGL y sin él no se puede mostrar el juego.\n\nLibreWolf: pulsa el icono de WebGL a la izquierda de la barra de direcciones y permítelo en este sitio. El juego seguirá cargando solo.\nOtros navegadores: activa la aceleración por hardware.", "No se pudo iniciar el juego: ", "Gira el teléfono en horizontal", "Este juego se creó con ayuda de inteligencia artificial", "Preparando el juego...", "Hace rato que no pasa nada. Comprueba la conexión o recarga la página.", "Recargar la página", "Pantalla completa", "¿No gira? Activa la rotación automática."],
+      it: ["Il Lampionaio", "Accendiamo la lanterna...", "Il browser non può avviare il gioco da un file. Avvia play-web.sh nella cartella del progetto.", "Il browser ha bloccato WebGL, senza cui il gioco non può essere mostrato.\n\nLibreWolf: fai clic sull'icona WebGL a sinistra nella barra degli indirizzi e consentilo per questo sito. Il gioco proseguirà da solo.\nAltri browser: attiva l'accelerazione hardware.", "Impossibile avviare il gioco: ", "Ruota il telefono in orizzontale", "Questo gioco è stato creato con l'aiuto dell'intelligenza artificiale", "Prepariamo il gioco...", "Non succede nulla da un po'. Controlla la connessione o ricarica la pagina.", "Ricarica la pagina", "Schermo intero", "Non ruota? Attiva la rotazione automatica."]
     };
     const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
     const say = texts[lang] || texts.en;
@@ -53,39 +64,149 @@
     // браузер це забороняє, і гра зависає. Без JSPI рушій сам переходить у звичайний режим.
     try { WebAssembly.promising = undefined; WebAssembly.Suspending = undefined; } catch (_) { }
 
-    const canvas = document.getElementById("game");
-    const cover = document.getElementById("cover");
-    const note = document.getElementById("note");
-    const fail = text => { cover.classList.remove("done"); document.getElementById("track").style.display = "none"; note.textContent = text; };
+    const at = id => document.getElementById(id);
+    const canvas = at("game"), cover = at("cover"), note = at("note"), reload = at("reload");
+    const page = window.page = {};
+    at("turnHint").textContent = say[11];
+    reload.textContent = say[9];
+    reload.onclick = () => location.reload();
+    const tell = text => { note.textContent = text; note.classList.remove("alert"); };
+    const fail = text => { cover.classList.remove("done"); at("track").style.display = "none"; note.textContent = text; note.classList.add("alert"); reload.style.display = "block"; };
 
-    if (location.protocol === "file:") {
-      fail(say[2]);
-    } else if (!document.createElement("canvas").getContext("webgl2")) {
-      fail(say[3]);
-    } else {
-      createUnityInstance(canvas, {
-        dataUrl: "Build/{{{ DATA_FILENAME }}}",
-        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
-        codeUrl: "Build/{{{ CODE_FILENAME }}}",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
-        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
-        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-        // Дуже щільні екрани малюємо трохи грубіше, щоб не гальмувало.
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
-      }, progress => { document.getElementById("fill").style.width = Math.round(progress * 100) + "%"; })
-        .then(() => { cover.classList.add("done"); canvas.focus(); })
-        .catch(error => fail(say[4] + error));
-      addEventListener("pointerdown", () => canvas.focus());
-      // На телефоні перший дотик розгортає гру й повертає екран горизонтально, якщо браузер дозволяє.
-      if (matchMedia("(pointer: coarse)").matches)
-        addEventListener("pointerup", async () => {
-          try {
-            await document.documentElement.requestFullscreen();
-            await screen.orientation.lock("landscape");
-          } catch (_) { /* iPhone та деякі браузери цього не вміють — граємо й так */ }
-        }, { once: true });
+    // ---------- Telegram ----------
+
+    const telegram = window.Telegram && Telegram.WebApp && Telegram.WebApp.platform !== "unknown" ? Telegram.WebApp : null;
+    const attempt = action => { try { action(); } catch (_) { /* стара версія Telegram цього не вміє */ } };
+    const knows = version => telegram && telegram.isVersionAtLeast(version);
+
+    function setUpTelegram() {
+      document.documentElement.classList.add("telegram");
+      // Лише для назви місцевого запису; нікуди не надсилається.
+      const user = telegram.initDataUnsafe && telegram.initDataUnsafe.user;
+      if (user) page.account = "-" + user.id;
+      attempt(() => telegram.ready());
+      attempt(() => telegram.expand());
+      if (knows("6.1")) attempt(() => { telegram.setHeaderColor("#0b0a16"); telegram.setBackgroundColor("#0b0a16"); });
+      if (knows("6.2")) attempt(() => telegram.enableClosingConfirmation());
+      // Інакше рух стіка вниз згортав би гру.
+      if (knows("7.7")) attempt(() => telegram.disableVerticalSwipes());
+      if (!knows("8.0")) return;
+      const full = at("full");
+      full.textContent = say[10];
+      full.onclick = () => attempt(() => telegram.requestFullscreen());
+      const refresh = () => {
+        full.style.display = telegram.isFullscreen ? "none" : "block";
+        // Повернули телефон — тримаємо горизонтально до кінця гри.
+        if (telegram.isFullscreen && innerWidth > innerHeight && matchMedia("(pointer: coarse)").matches && !telegram.isOrientationLocked) attempt(() => telegram.lockOrientation());
+      };
+      attempt(() => telegram.onEvent("fullscreenChanged", refresh));
+      addEventListener("resize", refresh);
+      attempt(() => telegram.requestFullscreen());
+      refresh();
     }
+
+    // Хмарне збереження: значення до 4096 символів, тому текст ділиться на частини save0, save1...
+    const PART = 4000, PARTS = 8;
+    function loadCloud() {
+      if (!knows("6.9")) return Promise.resolve();
+      return new Promise(done => {
+        setTimeout(done, 8000); // без хмари гра теж має запуститися
+        attempt(() => telegram.CloudStorage.getItems([...Array(PARTS).keys()].map(i => "save" + i), (error, values) => {
+          if (!error && values && page.cloudSave === undefined && !page.started) {
+            page.cloudSave = [...Array(PARTS).keys()].map(i => values["save" + i] || "").join("");
+            page.cloudReady = true;
+          }
+          done();
+        }));
+      });
+    }
+    let waiting, latest;
+    function flushCloud() {
+      clearTimeout(waiting);
+      if (!latest) return;
+      const text = latest;
+      latest = null;
+      if (text.length > PART * PARTS) return;
+      for (let i = 0; i < PARTS; i++) {
+        const part = text.slice(i * PART, (i + 1) * PART);
+        attempt(() => part ? telegram.CloudStorage.setItem("save" + i, part) : telegram.CloudStorage.removeItem("save" + i));
+      }
+    }
+    page.saveToCloud = text => {
+      // Не прочитали хмару — не пишемо в неї, щоб не затерти справжній прогрес.
+      if (!page.cloudReady) return;
+      latest = JSON.stringify(JSON.parse(text));
+      clearTimeout(waiting);
+      waiting = setTimeout(flushCloud, 1500);
+    };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) flushCloud(); });
+
+    // ---------- Запуск ----------
+
+    const hasWebGL = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (_) { return false; } };
+
+    /** LibreWolf дозволяє WebGL лише після згоди: чекаємо на неї й продовжуємо самі. */
+    async function waitForWebGL() {
+      if (hasWebGL()) return;
+      fail(say[3]);
+      while (!hasWebGL()) await new Promise(next => setTimeout(next, 1000));
+      note.classList.remove("alert");
+      at("track").style.display = reload.style.display = "";
+      tell(say[1]);
+    }
+
+    async function start() {
+      if (location.protocol === "file:") { fail(say[2]); reload.style.display = "none"; return; }
+      if (telegram) setUpTelegram();
+      await waitForWebGL();
+      await loadCloud();
+      page.started = true;
+
+      let moved = Date.now(), last = -1;
+      const watch = setInterval(() => {
+        if (Date.now() - moved < 40000) return;
+        note.textContent = say[8];
+        reload.style.display = "block";
+      }, 2000);
+      try {
+        await createUnityInstance(canvas, {
+          dataUrl: "Build/{{{ DATA_FILENAME }}}",
+          frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+          codeUrl: "Build/{{{ CODE_FILENAME }}}",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+          showBanner: (message, type) => { console.warn(message); if (type === "error") fail(say[4] + message); },
+          // Дуже щільні екрани малюємо трохи грубіше, щоб не гальмувало.
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+        }, progress => {
+          if (progress === last) return;
+          last = progress;
+          moved = Date.now();
+          reload.style.display = "";
+          at("fill").style.width = Math.round(progress * 100) + "%";
+          tell(progress < 0.9 ? say[1] + " " + Math.round(progress / 0.9 * 100) + "%" : say[7]);
+        });
+        cover.classList.add("done");
+        canvas.focus();
+      } catch (error) {
+        fail(say[4] + error);
+      } finally {
+        clearInterval(watch);
+      }
+    }
+
+    addEventListener("pointerdown", () => canvas.focus());
+    // На телефоні перший дотик розгортає гру й повертає екран горизонтально, якщо браузер дозволяє.
+    if (!telegram && matchMedia("(pointer: coarse)").matches)
+      addEventListener("pointerup", async () => {
+        try {
+          await document.documentElement.requestFullscreen();
+          await screen.orientation.lock("landscape");
+        } catch (_) { /* iPhone та деякі браузери цього не вміють — граємо й так */ }
+      }, { once: true });
+    start();
   </script>
 </body>
 </html>

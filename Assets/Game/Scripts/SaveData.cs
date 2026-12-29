@@ -35,6 +35,11 @@ namespace Likhtarnyk
         public bool finished;
         /// <summary>Скільки баєк уже розповів кобзар.</summary>
         public int tales;
+        /// <summary>
+        /// Котрий це запис. Із двох копій береться довша історія, а не пізніша:
+        /// щойно створене збереження на новому пристрої не переможе справжнього.
+        /// </summary>
+        public int revision;
         public Options options = new Options();
 
         /// <summary>save.json лежить поруч із грою (у редакторі — у корені проєкту).</summary>
@@ -61,6 +66,7 @@ namespace Likhtarnyk
 
         public void Save()
         {
+            revision++;
             try
             {
                 Write(JsonUtility.ToJson(this, true));
@@ -73,12 +79,21 @@ namespace Likhtarnyk
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         // У браузері файлів поруч із грою немає: прогрес лежить у сховищі сторінки.
-        static string Read() => PlayerPrefs.GetString("save", "");
+        // У Telegram є ще хмарна копія, спільна для всіх пристроїв гравця.
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern string PageCloudLoad();
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void PageCloudSave(string text);
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern string PageAccount();
+
+        // Акаунти Telegram на одному телефоні не повинні ділити прогрес.
+        static string Key => "save" + PageAccount();
+
+        static string Read() => Pick(PlayerPrefs.GetString(Key, ""), PageCloudLoad());
 
         static void Write(string text)
         {
-            PlayerPrefs.SetString("save", text);
+            PlayerPrefs.SetString(Key, text);
             PlayerPrefs.Save();
+            PageCloudSave(text);
         }
 #else
         static string Read() => File.Exists(FilePath) ? File.ReadAllText(FilePath) : "";
@@ -93,8 +108,18 @@ namespace Likhtarnyk
         }
 #endif
 
+        /// <summary>Довше з двох збережень; зіпсоване або порожнє програє.</summary>
+        public static string Pick(string local, string cloud) => Length(cloud) > Length(local) ? cloud : local;
+
+        static int Length(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return -1;
+            try { return JsonUtility.FromJson<SaveData>(text)?.revision ?? -1; }
+            catch (ArgumentException) { return -1; }
+        }
+
         /// <summary>Стирає прогрес, але лишає налаштування.</summary>
-        public SaveData Wiped() => new SaveData { options = options };
+        public SaveData Wiped() => new SaveData { options = options, revision = revision };
 
         public bool IsDone(ChallengeDef challenge) => challenges.Contains(challenge.id);
 

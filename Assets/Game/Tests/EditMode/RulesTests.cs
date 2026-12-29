@@ -173,6 +173,18 @@ public class RulesTests
         Assert.IsFalse(new SaveData().TryUnlock(HeroId.Cossack), "Без монет героя не купити");
     }
 
+    [Test]
+    public void LongerOfTwoSavesWins()
+    {
+        const string old = "{\"coins\":1,\"revision\":10}", fresh = "{\"coins\":2,\"revision\":20}";
+        Assert.AreEqual(fresh, SaveData.Pick(old, fresh));
+        Assert.AreEqual(fresh, SaveData.Pick(fresh, old));
+        Assert.AreEqual(old, SaveData.Pick(old, ""));
+        Assert.AreEqual(old, SaveData.Pick(old, "{ зіпсовано"));
+        Assert.AreEqual(old, SaveData.Pick("", old));
+        Assert.AreEqual(20, new SaveData { revision = 20 }.Wiped().revision, "Стертий прогрес не повертається з хмари");
+    }
+
     /// <summary>Збереження, зроблене до появи світів і шинку, не губить прогресу.</summary>
     [Test]
     public void SaveFromOlderVersionIsUpgraded()
