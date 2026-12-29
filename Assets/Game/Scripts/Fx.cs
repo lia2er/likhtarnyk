@@ -167,6 +167,9 @@ namespace Likhtarnyk
             }
         }
 
+        /// <summary>Повітря світу; погода його стишує або здіймає вітром.</summary>
+        public ParticleSystem Ambient => ambient;
+
         public void FollowAmbient(Vector3 position) => ambient.transform.position = position + Vector3.up * 1.5f;
 
         ParticleSystem CreateParticles(string name, int max, float minSpeed, float maxSpeed, float gravity,
@@ -197,7 +200,7 @@ namespace Likhtarnyk
         {
             if (ambient) Object.Destroy(ambient.gameObject);
             bool snow = biome == BiomeId.Frost, ash = biome == BiomeId.Ashes, swamp = biome == BiomeId.Swamp;
-            var system = NewSystem("Ambient", snow ? 420 : 200);
+            var system = NewSystem("Ambient", snow ? Weather.Scaled(420) : 200);
             var main = system.main;
             main.loop = true;
             main.prewarm = true;
@@ -210,7 +213,7 @@ namespace Likhtarnyk
                 : swamp ? new ParticleSystem.MinMaxGradient(new Color(0.45f, 0.8f, 0.25f, 0.6f), new Color(0.25f, 0.6f, 0.4f, 0.6f))
                 : new ParticleSystem.MinMaxGradient(new Color(1f, 0.85f, 0.3f, 0.9f), new Color(0.4f, 1f, 0.45f, 0.9f));
             var emission = system.emission;
-            emission.rateOverTime = snow ? 62f : ash ? 26f : swamp ? 18f : 12f;
+            emission.rateOverTime = snow ? Weather.Scaled(62) : ash ? 26f : swamp ? 18f : 12f;
             var shape = system.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(34f, 2f, 26f);
@@ -227,11 +230,11 @@ namespace Likhtarnyk
             ambient = system;
         }
 
-        ParticleSystem NewSystem(string name, int max)
+        public ParticleSystem NewSystem(string name, int max, Transform parent = null)
         {
             var go = new GameObject(name);
             go.SetActive(false);
-            go.transform.SetParent(root, false);
+            go.transform.SetParent(parent ? parent : root, false);
             var system = go.AddComponent<ParticleSystem>();
             var main = system.main;
             main.simulationSpace = ParticleSystemSimulationSpace.World;

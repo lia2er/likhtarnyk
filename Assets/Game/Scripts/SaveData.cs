@@ -33,6 +33,16 @@ namespace Likhtarnyk
         public int rescued;
         /// <summary>Сонце повернуто: історію пройдено.</summary>
         public bool finished;
+        /// <summary>Фінал додивилися до кінця. Якщо гру закрили посеред нього, він чекатиме в шинку.</summary>
+        public bool endingSeen;
+        /// <summary>Скільки спогадів жарин уже показано.</summary>
+        public int memories;
+        /// <summary>Про скільки з них у шинку вже говорили.</summary>
+        public int discussed;
+        /// <summary>Скільки сюжетних розповідей уже почуто від кобзаря.</summary>
+        public int kobzarStory;
+        /// <summary>У шинку вже привітали сонце.</summary>
+        public bool epilogue;
         /// <summary>Скільки баєк уже розповів кобзар.</summary>
         public int tales;
         /// <summary>
@@ -175,9 +185,17 @@ namespace Likhtarnyk
 
         public bool HasAllEmbers => EmberCount == embers.Length;
 
+        /// <summary>
+        /// Сонце повернуто, а фіналу ще не бачили. Так буває й зі старим збереженням:
+        /// тоді історія кінчалася інакше, тож нову розв'язку варто показати.
+        /// </summary>
+        public bool EndingDue => finished && !endingSeen;
+
         /// <summary>Що робити далі — одним рядком для шинку.</summary>
-        public string Quest => finished ? L.T("Сонце повернуто. Ночі ще кличуть")
-            : HasAllEmbers ? L.T("Здолай Вія, щоб повернути сонце") : L.F("Збери жарини світанку: {0} з {1}", EmberCount, embers.Length);
+        public string Quest => finished ? L.T("Сонце на місці. Ночі ще кличуть")
+            : HasAllEmbers ? L.T("Жарини вдома. Виходь до Вія")
+            : EmberCount > 0 ? L.F("Жарин удома: {0} з {1}", EmberCount, embers.Length)
+            : L.T(nights == 0 ? "Вийди в ніч і засвіти ліхтарі" : "Повне сяйво підніме першу жарину");
 
         SaveData Repair()
         {
@@ -185,6 +203,9 @@ namespace Likhtarnyk
             if (slain == null || slain.Length != Defs.Enemies.Length) Array.Resize(ref slain, Defs.Enemies.Length);
             if (embers == null || embers.Length != Biomes.All.Length) Array.Resize(ref embers, Biomes.All.Length);
             rescued = Mathf.Max(0, rescued);
+            memories = Mathf.Clamp(memories, 0, EmberCount);
+            discussed = Mathf.Clamp(discussed, 0, memories);
+            kobzarStory = Mathf.Clamp(kobzarStory, 0, Tales.KobzarStory.Length);
             worlds[0] = true;
             startWorld = Mathf.Clamp(startWorld, 0, Biomes.All.Length - 1);
             if (!worlds[startWorld]) startWorld = 0;

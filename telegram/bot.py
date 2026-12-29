@@ -19,12 +19,12 @@ URL = os.environ.get("GAME_URL", "https://lia2er.github.io/likhtarnyk/")
 
 # Кнопка, короткий опис (до 120), опис (до 512), відповідь на /start, пояснення команди.
 TEXTS = {
-    "uk": ("Грати", "Рогалик-виживання за мотивами українського фольклору. Поверни сонце, яке проковтнув Вій.",
-           "Сто років тому Вій проковтнув сонце. Ти ліхтарник, і лише чотири жарини ще пам'ятають світанок.\n\n"
+    "uk": ("Грати", "Рогалик-виживання за мотивами українського фольклору. Поверни сонце, що запалося під землю.",
+           "Того Великодня Вій глянув на сонце, і воно запалося під землю. Лишилося чотири жарини. Ти ліхтарник, і шукати їх тобі.\n\n"
            "Запалюй ліхтарі, відганяй нетель і доживи до ранку.\n\nГру створено за допомогою штучного інтелекту.",
            "Ніч довга. Не дай вогню згаснути.\n\nНайзручніше грати, повернувши телефон горизонтально.", "Почати гру"),
-    "en": ("Play", "A survivor roguelite inspired by Ukrainian folklore. Bring back the sun that Viy swallowed.",
-           "A hundred years ago Viy swallowed the sun. You are the lamplighter, and only four embers still remember the dawn.\n\n"
+    "en": ("Play", "A survivor roguelite inspired by Ukrainian folklore. Bring back the sun that sank into the earth.",
+           "One Easter morning Viy looked at the sun, and it sank into the earth. Four embers are left. You are the lamplighter, and they are yours to find.\n\n"
            "Light the lanterns, chase off the moths and live to see the morning.\n\nThis game was created with the help of artificial intelligence.",
            "The night is long. Don't let the fire die.\n\nTurn your phone sideways for the best view.", "Start the game"),
 }

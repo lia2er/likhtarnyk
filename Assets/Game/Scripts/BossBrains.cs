@@ -172,7 +172,7 @@ namespace Likhtarnyk
             return Vector3.zero;
         }
 
-        // Змій: три голови дихають вогнем, вогняний дощ, розгін, поклик чортів.
+        // Шаркань: три голови дихають вогнем, вогняний дощ, розгін, поклик чортів.
         Vector3 Zmii(Enemy boss, Vector3 toward, float distance, bool furious, float dt)
         {
             if (boss.state == 1 || boss.state == 2) return enemies.Lunge(boss, toward, distance, dt, 99f, 0.8f, 0.55f, 16f, 2.2f);
@@ -196,8 +196,8 @@ namespace Likhtarnyk
                     boss.stateTime = windup + 0.4f;
                     boss.dir = toward;
                     run.audio.Play(Sound.Telegraph, 1f, 0.6f);
-                    AddCone(boss.position, toward, windup, 11.5f, 20f, 1.9f, DebuffId.Burn);
-                    foreach (float angle in furious ? new[] { -52f, 52f, 180f } : new[] { -52f, 52f }) AddCone(boss.position, Quaternion.Euler(0f, angle, 0f) * toward, windup, 11.5f, 20f, 1.9f, DebuffId.Burn);
+                    AddCone(boss.position, toward, windup, 11.5f, 20f, 0.95f, DebuffId.Burn);
+                    foreach (float angle in new[] { -52f, 52f }) AddCone(boss.position, Quaternion.Euler(0f, angle, 0f) * toward, windup, 11.5f, 20f, 0.95f, DebuffId.Burn);
                     break;
                 case 1:
                     run.audio.Play(Sound.Roar, 1f, 0.9f);

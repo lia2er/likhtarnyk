@@ -24,6 +24,7 @@ namespace Likhtarnyk
         public readonly Transform root;
         public World world { get; private set; }
         public readonly Fx fx;
+        public readonly Weather weather;
         public readonly Loadout loadout;
         public readonly Hero hero;
         public readonly Enemies enemies;
@@ -36,6 +37,20 @@ namespace Likhtarnyk
         public readonly Strays strays;
         /// <summary>Жарини, здобуті цієї ночі: по одній за кожен світ із повним сяйвом.</summary>
         public readonly List<BiomeId> Embers = new List<BiomeId>();
+        /// <summary>
+        /// Чи зійде сонце, якщо цю ніч виграти: кожна жарина або вже вдома, або здобута щойно.
+        /// Єдине джерело правди про «світанок чи треті півні».
+        /// </summary>
+        public bool SunComes
+        {
+            get
+            {
+                if (rules.embersHome == null) return false;
+                foreach (var biome in Biomes.All)
+                    if (!rules.embersHome[(int)biome.id] && !Embers.Contains(biome.id)) return false;
+                return true;
+            }
+        }
         /// <summary>Скільки людей виведено до світла.</summary>
         public int Rescued { get; set; }
         public readonly float[] damageBy = new float[Defs.Weapons.Length];
@@ -98,7 +113,8 @@ namespace Likhtarnyk
             world = new World(art, root, seed, rules.startBiome, rules.gates);
             visited.Add(world.Biome);
             fx = new Fx(art, root);
-            fx.SetBiome(world.Biome);
+            weather = new Weather(art, fx, root, seed, rules.mode == GameMode.Challenge);
+            weather.Enter(Biome);
             if (!rules.unarmed) loadout.AddWeapon(heroDef.weapon);
             Stats = HeroStats.Compute(heroDef, meta, loadout, rules);
             PendingGifts = rules.gifts;
@@ -143,7 +159,7 @@ namespace Likhtarnyk
             world = new World(art, root, seed + visited.Count * 7919, biome, true);
             beacons = new Beacons(this);
             gate = new Gate(this, world.GateSpot, NextWorld());
-            fx.SetBiome(biome);
+            weather.Enter(Biome);
             hero.Arrive(new Vector3(0f, 0f, -2.2f));
             strays.OnCrossing();
             hero.Heal(Stats.maxHp * 0.2f);
@@ -195,11 +211,14 @@ namespace Likhtarnyk
             gate?.Tick(dt);
             fx.Tick(dt);
             fx.FollowAmbient(hero.Position);
+            weather.Tick(hero.Position, Outcome == Outcome.Won, dt);
         }
 
         /// <summary>Сяйво світу повне: хвиля світла, скриня й жарина світанку.</summary>
         public void TakeEmber()
         {
+            // Жарина у світу одна: якщо її вже знайдено, вона лише озивається.
+            bool known = Embers.Contains(world.Biome) || (rules.embersHome != null && rules.embersHome[(int)world.Biome]);
             Embers.Add(world.Biome);
             var gold = new Color(2.4f, 1.6f, 0.5f, 1f);
             Flash(gold);
@@ -213,7 +232,21 @@ namespace Likhtarnyk
             hero.Protect(1.5f);
             enemies.HurtAround(hero.Position, 26f, 150f + NightTime, 12f);
             pickups.Drop(PickupKind.Chest, hero.Position + Vector3.back * 1.8f, 0);
-            Announce("Жарина світанку!", "Вій слабшає, а ліхтарі тут уже не згаснуть");
+            // Лише після Flash: він чистить чергу оголошень.
+            if (known) Announce("Жарина озвалася!", "Та, що вдома в печі, гріє тебе й тут");
+            else Announce("Жарина світанку!", EmberTale(world.Biome));
+            Announce("Вій слабшає", "А ліхтарі в цих краях уже не згаснуть");
+        }
+
+        static string EmberTale(BiomeId biome)
+        {
+            switch (biome)
+            {
+                case BiomeId.Swamp: return "Спливла сама. Потопельники дивляться їй услід";
+                case BiomeId.Frost: return "Крига тріснула, і в тріщині засвітилося";
+                case BiomeId.Ashes: return "Серед вугілля одна не пекла, а гріла";
+                default: return "Лежала під корінням, тепла, як хліб";
+            }
         }
 
         public void GainXp(int amount)

@@ -37,7 +37,7 @@ namespace Likhtarnyk
 
         /// <summary>Бій із Вієм наприкінці звичайної ночі: годинник стоїть.</summary>
         public bool FinalBattle { get; private set; }
-        public Mood Mood => run.Outcome == Outcome.Won ? Mood.Dawn : run.enemies.Boss != null ? Mood.Boss : Mood.Night;
+        public Mood Mood => run.Outcome == Outcome.Won ? (run.SunComes ? Mood.Dawn : Mood.Cockcrow) : run.enemies.Boss != null ? Mood.Boss : Mood.Night;
 
         /// <summary>Хвилини понад звичайну ніч (лише безкінечний режим).</summary>
         float Overtime => Mathf.Max(0f, run.NightTime - Defs.NightLength) / 60f;
@@ -75,9 +75,9 @@ namespace Likhtarnyk
 
         void Greet()
         {
-            if (run.rules.IsEndless) run.Announce("Безкінечна ніч", "Світанку не буде. Скільки протримаєшся?");
+            if (run.rules.IsEndless) run.Announce("Безкінечна ніч", "Півні не заспівають. Скільки протримаєшся?");
             else if (run.rules.challenge != null) run.Announce(run.rules.challenge.name, run.rules.challenge.goalText);
-            else run.Announce("Поверни світло в ці краї", "Запали ліхтарі, збери сяйво й доживи до світанку");
+            else run.Announce("Засвіти ліхтарі", "Повне сяйво підніме жарину з-під землі");
         }
 
         // ---------- Мета ----------
@@ -108,7 +108,7 @@ namespace Likhtarnyk
         {
             get
             {
-                if (run.Outcome == Outcome.Won) return L.T(run.rules.goal == Goal.Dawn ? "Світанок" : "Виконано!");
+                if (run.Outcome == Outcome.Won) return L.T(run.rules.goal != Goal.Dawn ? "Виконано!" : run.SunComes ? "Світанок" : "Треті півні");
                 if (FinalBattle) return L.T("Остання мить");
                 switch (run.rules.goal)
                 {
@@ -128,7 +128,7 @@ namespace Likhtarnyk
                 int need = Mathf.RoundToInt(run.rules.goalValue);
                 switch (run.rules.goal)
                 {
-                    case Goal.Dawn: return L.T("до світанку");
+                    case Goal.Dawn: return L.T(run.SunComes ? "до світанку" : "до третіх півнів");
                     case Goal.Survive: return L.T("протримайся");
                     case Goal.Bosses: return L.F("боси: {0} з {1}", run.BossesKilled, need);
                     case Goal.Lanterns: return L.F("ліхтарі: {0} з {1}", run.beacons.LitCount, need);
@@ -263,7 +263,7 @@ namespace Likhtarnyk
             run.Announce(Defs.Of(kind).name, BossHint(kind));
         }
 
-        static string BossHint(EnemyKind kind)
+        string BossHint(EnemyKind kind)
         {
             switch (kind)
             {
@@ -272,7 +272,7 @@ namespace Likhtarnyk
                 case EnemyKind.Vodianyk: return "Коли стрибає — тікай з кола";
                 case EnemyKind.Khuha: return "Не підпускай холод п'ять разів";
                 case EnemyKind.Zmii: return "Три голови — три полум'я. Шукай щілину";
-                default: return "«Підніміть мені повіки...»";
+                default: return run.SunComes ? "«Кажуть, воно грає. Підніміть мені повіки...»" : "«Підніміть мені повіки...»";
             }
         }
 
@@ -280,7 +280,21 @@ namespace Likhtarnyk
         {
             run.gate?.OnBossKilled();
             if (kind == EnemyKind.Viy && run.rules.goal == Goal.Dawn) run.Finish(Outcome.Won);
-            else run.Announce(L.F("{0}: подолано", Defs.Of(kind).name), "Забери скриню");
+            else run.Announce(L.F("{0}: подолано", Defs.Of(kind).name), Farewell(kind));
+        }
+
+        /// <summary>Боси не гинуть, а відступають, тому й повертаються щоночі.</summary>
+        static string Farewell(EnemyKind kind)
+        {
+            switch (kind)
+            {
+                case EnemyKind.WolfKing: return "Глянув по-людськи й пішов у хащу";
+                case EnemyKind.Mara: return "Сонце, яке вона показувала, погасло. Воно й не гріло";
+                case EnemyKind.Vodianyk: return "Бурчить, пірнає й відпускає браму";
+                case EnemyKind.Khuha: return "Завія стихла. Десь під кригою крапнуло";
+                case EnemyKind.Zmii: return "Почув людський голос. У попелі шурхнула мала ящірка";
+                default: return "Опустив повіки й пішов під землю";
+            }
         }
     }
 }

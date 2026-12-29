@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace Likhtarnyk
 {
     /// <summary>
-    /// Сенсорне керування: стік з'являється там, де торкнулися лівої половини екрана,
-    /// ривок і пауза — кнопками праворуч.
+    /// Сенсорне керування: стік ліворуч унизу, ривок і пауза — кнопками праворуч.
+    /// За бажанням стік з'являється там, де торкнулися лівої половини екрана (Options.fixedStick).
     /// </summary>
     public sealed class TouchControls
     {
@@ -131,6 +131,8 @@ namespace Likhtarnyk
     public sealed class TouchStick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler, IInitializePotentialDragHandler
     {
         const float DeadZone = 0.16f;
+        /// <summary>У скільки разів ширше за сам стік його можна схопити: наосліп палець рідко влучає точно.</summary>
+        const float Grip = 2f;
 
         RectTransform area, stick, knob;
         CanvasGroup group;
@@ -156,10 +158,14 @@ namespace Likhtarnyk
         public void OnPointerDown(PointerEventData eventData)
         {
             if (finger.HasValue) return;
+            bool still = Options.Active.fixedStick;
+            // Рахується місце, де палець торкнувся екрана: далі він може заїхати куди завгодно.
+            if (still && (Local(eventData, eventData.pressPosition) - home).magnitude > radius * Grip) return;
             finger = eventData.pointerId;
-            center = Local(eventData);
+            var point = Local(eventData, eventData.position);
+            center = still ? home : point;
             group.alpha = 1f;
-            Place(center);
+            Place(point);
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -167,10 +173,10 @@ namespace Likhtarnyk
             // Палець міг лишитися на екрані, поки гравець обирав картку: підхоплюємо його знову.
             if (!finger.HasValue) OnPointerDown(eventData);
             if (finger != eventData.pointerId) return;
-            var point = Local(eventData);
-            // Якщо палець пішов далеко, стік тягнеться за ним — напрямок легко змінити.
+            var point = Local(eventData, eventData.position);
+            // Якщо палець пішов далеко, рухомий стік тягнеться за ним — напрямок легко змінити.
             var offset = point - center;
-            if (offset.magnitude > radius) center = point - offset.normalized * radius;
+            if (!Options.Active.fixedStick && offset.magnitude > radius) center = point - offset.normalized * radius;
             Place(point);
         }
 
@@ -198,9 +204,9 @@ namespace Likhtarnyk
             Value = strength < DeadZone ? Vector2.zero : offset.normalized * Mathf.Clamp01((strength - DeadZone) / 0.5f);
         }
 
-        Vector2 Local(PointerEventData eventData)
+        Vector2 Local(PointerEventData eventData, Vector2 position)
         {
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(area, eventData.position, eventData.pressEventCamera, out var point);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(area, position, eventData.pressEventCamera, out var point);
             return point - area.rect.min;
         }
     }

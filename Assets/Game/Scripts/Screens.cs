@@ -104,7 +104,7 @@ namespace Likhtarnyk
             UiKit.SetLabel(unlock, L.F("Покликати: {0}", hero.price));
             record.text = save.nights == 0
                 ? L.T("Перша ніч попереду")
-                : L.F("Ночей: {0}   Світанків: {1}   Викликів: {2}/{3}", save.nights, save.wins, save.challenges.Count, Challenges.All.Length)
+                : L.F("Ночей: {0}   Перемог: {1}   Викликів: {2}/{3}", save.nights, save.wins, save.challenges.Count, Challenges.All.Length)
                   + (save.endlessTime > 0f ? "   " + L.F("Безкінечна: {0}", UiKit.Clock(save.endlessTime)) : "");
         }
     }
@@ -407,7 +407,7 @@ namespace Likhtarnyk
             bool won = run.Outcome == Outcome.Won;
             var challenge = run.rules.challenge;
             title.text = L.T(challenge != null ? (won ? "Виклик здолано!" : run.TimedOut ? "Час вийшов" : "Ще не цього разу")
-                : won ? "Світанок!" : record ? (run.rules.IsEndless ? "Новий рекорд" : "Найдовша ніч") : "Вогонь згас");
+                : won ? (run.SunComes ? "Світанок!" : "Треті півні!") : record ? (run.rules.IsEndless ? "Новий рекорд" : "Найдовша ніч") : "Вогонь згас");
             var lines = new List<string>();
             if (challenge != null) lines.Add($"<color=#FFCC6B>{challenge.name}</color>");
             lines.Add(L.F("Вистояно: {0}", UiKit.Clock(run.Time)));
@@ -415,7 +415,9 @@ namespace Likhtarnyk
             lines.Add(L.F("Нечисті подолано: {0}", run.Kills));
             if (run.BossesKilled > 0) lines.Add(L.F("Босів: {0}", run.BossesKilled));
             lines.Add(L.F("Ліхтарів засвічено: {0}", run.TotalLit));
-            if (run.Embers.Count > 0) lines.Add(L.F("Жарин здобуто: {0}", run.Embers.Count));
+            // Жарина, що лише озвалася, вже вдома.
+            int embers = run.Embers.Distinct().Count(world => run.rules.embersHome == null || !run.rules.embersHome[(int)world]);
+            if (embers > 0) lines.Add(L.F("Жарин здобуто: {0}", embers));
             if (run.Rescued > 0) lines.Add(L.F("Людей врятовано: {0}", run.Rescued));
             if (run.Crossings > 0) lines.Add(L.F("Світів пройдено: {0}", run.WorldsSeen));
             if (game.FoundWorlds != "") lines.Add($"<color=#FFCC6B>{L.F("Знайдено дорогу: {0}", game.FoundWorlds)}</color>");

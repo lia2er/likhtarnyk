@@ -573,52 +573,5 @@ namespace Likhtarnyk.EditorTools
             });
             return SaveEnemy(m.root);
         }
-
-        GameObject Zmii()
-        {
-            var m = NewModel("Zmii");
-            Part(m, "Body", V(0, 1.25f, 0), k =>
-            {
-                k.Ball(Vector3.zero, V(1.05f, 0.95f, 1.45f), 2, Pal.Scale, 0.05f, 163, Pal.ScaleDark).Ball(V(0, -0.22f, 0.35f), V(0.8f, 0.75f, 1.15f), 1, Pal.ScaleBelly, 0.04f, 164);
-                for (int i = 0; i < 6; i++) k.Tube(V(0, 0.78f - Mathf.Abs(i - 2) * 0.07f, 0.85f - i * 0.4f), V(0, 1.24f - Mathf.Abs(i - 2) * 0.12f, 0.62f - i * 0.4f), 0.17f, 0.01f, 4, Pal.ScaleDark);
-                k.Gem(V(0, -0.1f, 1.48f), V(0.4f, 0.55f, 0.14f), Pal.GlowLava);
-            });
-            Head(m, "HeadL", V(-0.62f, 1.75f, 1f), -26f, 0.88f);
-            Head(m, "Head", V(0, 1.95f, 1.1f), 0f, 1.08f);
-            Head(m, "HeadR", V(0.62f, 1.75f, 1f), 26f, 0.88f);
-            Part(m, "Tail", V(0, 1.1f, -1.2f), k => k.Tube(V(0, 0, 0.15f), V(0, -0.35f, -0.95f), 0.6f, 0.36f, 7, Pal.Scale).Tube(V(0, -0.35f, -0.95f), V(0.1f, -0.6f, -1.9f), 0.36f, 0.14f, 6, Pal.Scale)
-                .Tube(V(0.1f, -0.6f, -1.9f), V(0.16f, -0.35f, -2.5f), 0.14f, 0.04f, 5, Pal.ScaleDark).Gem(V(0.17f, -0.28f, -2.62f), V(0.4f, 0.3f, 0.6f), Pal.GlowLava));
-            foreach (int side in Sides)
-            {
-                Part(m, side < 0 ? "WingL" : "WingR", V(side * 0.7f, 1.95f, -0.1f), k =>
-                {
-                    k.Tube(Vector3.zero, V(side * 1.25f, 0.75f, -0.1f), 0.13f, 0.08f, 5, Pal.ScaleDark).Tube(V(side * 1.25f, 0.75f, -0.1f), V(side * 2.5f, 0.3f, -0.5f), 0.08f, 0.015f, 5, Pal.ScaleDark);
-                    k.Sheet(Pal.Scale, V(0, 0, 0.05f), V(side * 1.25f, 0.75f, -0.1f), V(side * 1.35f, 0.1f, -1.35f), V(0, -0.1f, -1f));
-                    k.Sheet(Pal.ScaleDark, V(side * 1.25f, 0.75f, -0.1f), V(side * 2.5f, 0.3f, -0.5f), V(side * 2.15f, 0.05f, -1.3f), V(side * 1.35f, 0.1f, -1.35f));
-                });
-                foreach (bool front in new[] { true, false })
-                    Part(m, (side < 0 ? "LegL" : "LegR") + (front ? "" : "2"), V(side * 0.78f, 0.95f, front ? 0.7f : -0.65f), k =>
-                    {
-                        k.Tube(V(0, 0.12f, 0), V(side * 0.14f, -0.45f, 0.06f), 0.36f, 0.24f, 6, Pal.Scale).Tube(V(side * 0.14f, -0.45f, 0.06f), V(side * 0.14f, -0.88f, 0.02f), 0.22f, 0.2f, 6, Pal.ScaleDark);
-                        for (int c = -1; c <= 1; c++) k.Tube(V(side * 0.14f + c * 0.12f, -0.86f, 0.12f), V(side * 0.14f + c * 0.16f, -0.93f, 0.46f), 0.08f, 0.01f, 4, Pal.Bone);
-                    });
-            }
-            return SaveEnemy(m.root);
-        }
-
-        void Head(Model m, string name, Vector3 pivot, float yaw, float s) => Part(m, name, pivot, k =>
-        {
-            k.At(Vector3.zero, V(0, yaw, 0), s);
-            k.Tube(V(0, -0.2f, -0.25f), V(0, 0.62f, 0.42f), 0.36f, 0.25f, 7, Pal.Scale).Tube(V(0, 0.62f, 0.42f), V(0, 1.1f, 0.72f), 0.25f, 0.2f, 7, Pal.Scale);
-            for (int i = 0; i < 4; i++) k.Tube(V(0, 0.2f + i * 0.25f, 0f + i * 0.16f), V(0, 0.46f + i * 0.25f, -0.24f + i * 0.16f), 0.09f, 0.005f, 4, Pal.ScaleDark);
-            k.Ball(V(0, 1.2f, 0.86f), V(0.31f, 0.27f, 0.34f), 1, Pal.Scale, 0.04f, 165, Pal.ScaleDark);
-            k.Tube(V(0, 1.2f, 1.02f), V(0, 1.12f, 1.56f), 0.24f, 0.15f, 6, Pal.Scale).Tube(V(0, 1.02f, 0.92f), V(0, 0.9f, 1.42f), 0.18f, 0.1f, 6, Pal.ScaleBelly).Gem(V(0, 1.02f, 1.36f), V(0.2f, 0.12f, 0.4f), Pal.GlowFlame);
-            foreach (int side in Sides)
-            {
-                k.Tube(V(side * 0.16f, 1.38f, 0.74f), V(side * 0.34f, 1.78f, 0.4f), 0.085f, 0.008f, 5, Pal.Bone).Tube(V(side * 0.1f, 1.08f, 1.5f), V(side * 0.1f, 0.92f, 1.52f), 0.035f, 0.004f, 3, Pal.Bone);
-                k.Gem(V(side * 0.21f, 1.31f, 1.04f), V(0.1f, 0.13f, 0.18f), Pal.GlowYellow);
-            }
-            k.Reset();
-        });
     }
 }

@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace Likhtarnyk
 {
-    public enum Mood { Night, Boss, Dawn, Tavern }
+    public enum Mood { Night, Boss, Dawn, Cockcrow, Tavern }
 
-    /// <summary>Місячне світло, туман і небо: у кожного світу власні, а світанок для всіх один.</summary>
+    /// <summary>Місячне світло, туман і небо: у кожного світу власні, а ранок, із сонцем чи без, для всіх один.</summary>
     public sealed class Atmosphere : MonoBehaviour
     {
         struct Look
@@ -49,6 +49,8 @@ namespace Likhtarnyk
             new Look(C(0.15f, 0.03f, 0.015f), C(0.29f, 0.14f, 0.12f), C(1f, 0.4f, 0.2f), 0.8f, 18f, 44f, 40f)
         };
         static readonly Look Dawn = new Look(C(1f, 0.63f, 0.36f), C(0.58f, 0.5f, 0.52f), C(1f, 0.66f, 0.36f), 3f, 19f, 70f, 24f);
+        // Треті півні: уже видно, та сонця нема. Розсіяне сильніше за пряме, щоб тіней майже не було, а імла близько й з'їдає барви.
+        static readonly Look Cockcrow = new Look(C(0.65f, 0.68f, 0.72f), C(0.85f, 0.89f, 0.95f), C(0.78f, 0.84f, 0.92f), 0.7f, 8f, 46f, 60f);
         static readonly Look Tavern = new Look(C(0.035f, 0.024f, 0.03f), C(0.30f, 0.23f, 0.22f), C(0.55f, 0.6f, 1f), 0.16f, 24f, 60f, 60f);
 
         public Light moon;
@@ -65,18 +67,29 @@ namespace Likhtarnyk
 
         /// <param name="night">Частка ночі, що минула: 0..1.</param>
         /// <param name="gloom">Додаткова темрява виклику: 1 — звичайна ніч, менше — темніше.</param>
-        public void Tick(BiomeId biome, float night, Mood mood, float gloom, float dt)
+        /// <param name="weather">Погода лягає поверх ночі й кольорів боса; ранку вона не торкається.</param>
+        public void Tick(BiomeId biome, float night, Mood mood, float gloom, float dt, Weather weather = null)
         {
             int i = (int)biome;
-            var target = mood == Mood.Dawn ? Dawn : mood == Mood.Tavern ? Tavern : mood == Mood.Boss ? BossLook[i] : Blend(Dusk[i], Midnight[i], Mathf.Clamp01(night * 2.2f));
+            var target = mood == Mood.Dawn ? Dawn : mood == Mood.Cockcrow ? Cockcrow : mood == Mood.Tavern ? Tavern : mood == Mood.Boss ? BossLook[i] : Blend(Dusk[i], Midnight[i], Mathf.Clamp01(night * 2.2f));
             if (mood == Mood.Night || mood == Mood.Boss)
             {
                 target.ambient *= gloom;
                 target.moonPower *= gloom;
                 target.fog *= gloom;
+                if (weather != null) target = Under(weather.Now, target);
             }
             current = Blend(current, target, 1f - Mathf.Exp(-1.1f * dt));
             Apply();
+        }
+
+        static Look Under(Weather.Air air, Look look)
+        {
+            look.fog *= air.sky;
+            look.moonPower *= air.light;
+            look.fogStart += air.near;
+            look.fogEnd += air.far;
+            return look;
         }
 
         void Apply()

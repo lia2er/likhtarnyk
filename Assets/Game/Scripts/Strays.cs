@@ -74,7 +74,7 @@ namespace Likhtarnyk
             left -= dt;
             if (left > 0f) return;
             run.fx.Burst(Position.Value + Vector3.up * 0.8f, new Color(0.35f, 0.35f, 0.5f), 16);
-            run.Announce("Крик стих", "Когось цієї ночі не дочекаються");
+            run.Announce("Зоря впала", "Когось цієї ночі не дочекаються");
             Remove();
         }
 
@@ -107,7 +107,7 @@ namespace Likhtarnyk
             run.audio.Play(Sound.Heal);
             run.pickups.Drop(PickupKind.Food, at + Vector3.right * 0.6f, 0);
             for (int i = 0; i < 8; i++) run.pickups.Drop(PickupKind.Coin, at + run.OnCircle(Vector3.zero, 1.2f), 3);
-            run.Announce("Врятовано!", "Він чекатиме на тебе в шинку");
+            run.Announce("Врятовано!", "Чекатиме на тебе в шинку");
             Remove();
         }
 

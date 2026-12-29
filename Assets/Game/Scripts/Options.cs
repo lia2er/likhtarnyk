@@ -33,6 +33,8 @@ namespace Likhtarnyk
         public float shake = 1f;
         public bool numbers = true, flashes = true, pointers = true, pauseInBackground = true, autoPick, rumble = true;
         public float hudScale = 1f;
+        /// <summary>Стік на екрані стоїть на місці; інакше з'являється там, де торкнулися.</summary>
+        public bool fixedStick = true;
 
         /// <summary>Перепризначені клавіші за порядком KeySlot; порожній рядок — типова.</summary>
         public string[] keys = new string[Enum.GetValues(typeof(KeySlot)).Length];

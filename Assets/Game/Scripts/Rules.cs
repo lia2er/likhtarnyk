@@ -51,6 +51,8 @@ namespace Likhtarnyk
         /// <summary>Чи є в цій ночі мандрівні брами й скільки ліхтарів відчиняє першу з них.</summary>
         public bool gates;
         public int gateLanterns = 3;
+        /// <summary>Які жарини вже вдома на початку ночі (порядок BiomeId); null у викликах.</summary>
+        public bool[] embersHome;
         /// <summary>Власний розклад подій; null — звичайний.</summary>
         public NightEvent[] events;
 
@@ -172,7 +174,7 @@ namespace Likhtarnyk
             },
             new ChallengeDef
             {
-                id = "short", name = "Коротка ніч", reward = 300, goalText = "Дожити до світанку",
+                id = "short", name = "Коротка ніч", reward = 300, goalText = "Дожити до третіх півнів",
                 description = "Уся ніч разом із Вієм удвічі швидше.",
                 rules = () => new RunRules { goal = Goal.Dawn, pace = 2f, xp = 2.1f, gifts = 2 }
             },
@@ -200,7 +202,7 @@ namespace Likhtarnyk
             },
             new ChallengeDef
             {
-                id = "dragon", name = "Зміїне лігво", reward = 250, goalText = "Здолати Змія Горинича",
+                id = "dragon", name = "Зміїне лігво", reward = 250, goalText = "Здолати Шарканя",
                 description = "Він прокидається на другій хвилині. На початку — 4 картки.",
                 rules = () => new RunRules
                 {

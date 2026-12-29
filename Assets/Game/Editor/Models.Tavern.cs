@@ -12,14 +12,14 @@ namespace Likhtarnyk.EditorTools
         void BuildTavern()
         {
             var room = new GameObject("Tavern");
+            var windows = new[] { (V(-3.7f, 1.75f, 4.4f), 0f), (V(7.3f, 1.75f, -2.2f), 90f), (V(-7.3f, 1.75f, -1.6f), -90f) };
             Part(room.transform, "Tavern", "Room", Vector3.zero, k =>
             {
                 Walls(k);
                 Door(k, V(5.5f, 0, 4.4f));
-                NightWindow(k, V(-3.7f, 1.75f, 4.4f), 0f);
-                NightWindow(k, V(7.3f, 1.75f, -2.2f), 90f);
-                NightWindow(k, V(-7.3f, 1.75f, -1.6f), -90f);
+                foreach (var (at, yaw) in windows) NightWindow(k, at, yaw);
             });
+            Part(room.transform, "Tavern", "Day", Vector3.zero, k => { foreach (var (at, yaw) in windows) DayWindow(k, at, yaw); }, false).SetActive(false);
             Part(room.transform, "Tavern", "Furniture", Vector3.zero, k =>
             {
                 Rug(k, V(0.9f, 0f, -1.1f), 1.95f, 1.15f);
@@ -119,6 +119,18 @@ namespace Likhtarnyk.EditorTools
                 for (int i = 0; i < 3; i++) k.Box(V(side * 0.66f, -0.62f + i * 0.13f, -0.2f), V(0.24f, 0.05f, 0.02f), i == 1 ? Pal.Black : Pal.Red);
             }
             k.Box(V(0, 0.68f, -0.17f), V(1.6f, 0.2f, 0.09f), Pal.Linen).Box(V(0, 0.62f, -0.22f), V(1.56f, 0.05f, 0.02f), Pal.Red);
+            k.Reset();
+        }
+
+        /// <summary>День після фіналу: лягає поверх нічної шибки. Сонце стоїть над вербою, як каже шинкар.</summary>
+        static void DayWindow(MeshKit k, Vector3 at, float yaw)
+        {
+            k.At(at, V(0, yaw, 0));
+            k.Box(V(0, 0, -0.13f), V(1.12f, 1.12f, 0.02f), Pal.GlowDress).Box(V(0, -0.41f, -0.137f), V(1.12f, 0.3f, 0.02f), Pal.Grass2);
+            k.Box(V(-0.26f, -0.2f, -0.145f), V(0.06f, 0.26f, 0.012f), Pal.Trunk).Ball(V(-0.26f, 0.02f, -0.148f), V(0.2f, 0.16f, 0.012f), 1, Pal.Leaf3);
+            foreach (float x in new[] { -0.4f, -0.31f, -0.2f, -0.12f }) k.Box(V(x, -0.12f, -0.148f), V(0.045f, 0.22f, 0.012f), Pal.Leaf3);
+            k.Ball(V(-0.24f, 0.36f, -0.148f), V(0.13f, 0.13f, 0.014f), 1, Pal.GlowYellow);
+            k.Box(V(0, 0, -0.16f), V(0.07f, 1.16f, 0.05f), Pal.Beam).Box(V(0, 0, -0.16f), V(1.16f, 0.07f, 0.05f), Pal.Beam);
             k.Reset();
         }
 
@@ -333,7 +345,9 @@ namespace Likhtarnyk.EditorTools
             Part(m, "Head", V(0, 1.02f, 0.02f), k =>
             {
                 k.Ball(V(0, 0.15f, 0), V(0.19f, 0.21f, 0.19f), 1, Pal.Skin);
-                Face(k, 0.15f, 0.17f);
+                // Кобзар сліпий: замість очей — опущені повіки.
+                k.Box(V(0f, 0.13f, 0.2f), V(0.05f, 0.07f, 0.07f), Pal.SkinDark);
+                foreach (int side in Sides) k.Box(V(side * 0.075f, 0.175f, 0.172f), V(0.07f, 0.014f, 0.03f), Pal.SkinDark, V(0, 0, side * -8f));
                 k.Ball(V(0, 0.24f, -0.05f), V(0.215f, 0.17f, 0.19f), 1, Pal.White, 0.06f, 211);
                 foreach (int side in Sides) k.Tube(V(side * 0.02f, 0.08f, 0.2f), V(side * 0.13f, -0.16f, 0.2f), 0.045f, 0.01f, 5, Pal.White).Tube(V(side * 0.17f, 0.2f, -0.02f), V(side * 0.19f, -0.06f, -0.04f), 0.07f, 0.03f, 5, Pal.White);
                 k.Tube(V(0, 0.02f, 0.14f), V(0, -0.2f, 0.2f), 0.1f, 0.02f, 6, Pal.White);

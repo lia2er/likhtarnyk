@@ -22,6 +22,8 @@ namespace Likhtarnyk
     public sealed class Tavern
     {
         const float Reach = 1.45f;
+        /// <summary>Звідки чути врятованого.</summary>
+        const float Earshot = 1.1f;
         const float Speed = 4.6f;
         const float HalfWidth = 7.1f, Front = -4.1f, Back = 4.1f;
 
@@ -69,13 +71,17 @@ namespace Likhtarnyk
         public Vector3 Position { get; private set; } = new Vector3(0.9f, 0f, -0.6f);
         public Vector3 Facing { get; private set; } = Vector3.back;
         public Station Near { get; private set; }
+        /// <summary>Місце врятованого, що стоїть поруч, або –1.</summary>
+        public int NearVillager { get; private set; }
         /// <summary>На широкому екрані видно всю кімнату, тож камера лише трохи хилиться за героєм; на вузькому йде за ним.</summary>
         public Vector3 CameraFocus(float aspect) => new Vector3(Position.x * Mathf.Lerp(0.8f, 0.35f, Mathf.InverseLerp(1.1f, 1.75f, aspect)), 0f, Position.z * 0.3f);
 
-        public Tavern(Art art, AudioHub audio, HeroId selected, int rescued, Transform parent)
+        /// <param name="sun">Сонце повернулося: у вікнах день.</param>
+        public Tavern(Art art, AudioHub audio, HeroId selected, int rescued, bool sun, Transform parent)
         {
             this.audio = audio;
             go = Object.Instantiate(art.tavern, parent);
+            go.transform.Find("Day").gameObject.SetActive(sun);
             fire = go.transform.Find("Fire").GetComponentInChildren<Light>();
             firePower = fire.intensity;
             hero = Person(art.heroes[(int)selected]);
@@ -175,6 +181,15 @@ namespace Likhtarnyk
                 if (distance >= best) continue;
                 best = distance;
                 Near = station;
+            }
+            NearVillager = -1;
+            best = Earshot;
+            for (int i = 0; i < villagers.Count; i++)
+            {
+                float distance = Vector3.Distance(villagers[i].root.position, Position);
+                if (distance >= best) continue;
+                best = distance;
+                NearVillager = i;
             }
         }
 

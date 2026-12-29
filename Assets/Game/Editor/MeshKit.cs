@@ -50,7 +50,7 @@ namespace Likhtarnyk.EditorTools
             [Pal.Snow] = C(0xE6EEF8), [Pal.SnowShade] = C(0xAFC2DC), [Pal.Ice] = C(0x9FD4F0), [Pal.IceDark] = C(0x5E93C2), [Pal.Pine] = C(0x2F5A5C), [Pal.PineDark] = C(0x213F47), [Pal.DryGrass] = C(0xA9A58C),
             [Pal.Ash] = C(0x6A6266), [Pal.AshDark] = C(0x443E44), [Pal.Char] = C(0x262226), [Pal.Basalt] = C(0x3B363C), [Pal.BasaltLight] = C(0x585058), [Pal.Brick] = C(0x9A4B35), [Pal.BrickDark] = C(0x6A3228),
             [Pal.Leech] = C(0x5B2A3C), [Pal.LeechLight] = C(0x8F4658), [Pal.Drowned] = C(0x7FA8A0), [Pal.DrownedDark] = C(0x4F7A78), [Pal.Kelp] = C(0x3A6A48), [Pal.Imp] = C(0x8A3428), [Pal.ImpDark] = C(0x4E2220),
-            [Pal.Vodianyk] = C(0x3F7A5A), [Pal.VodianykDark] = C(0x2A5546), [Pal.VodianykBelly] = C(0xA8C48A), [Pal.Scale] = C(0x9C3A2A), [Pal.ScaleDark] = C(0x5E2424), [Pal.ScaleBelly] = C(0xE0A860), [Pal.Hag] = C(0x5E4A78),
+            [Pal.Vodianyk] = C(0x3F7A5A), [Pal.VodianykDark] = C(0x2A5546), [Pal.VodianykBelly] = C(0xA8C48A), [Pal.Scale] = C(0x6C7694), [Pal.ScaleDark] = C(0x343A50), [Pal.ScaleBelly] = C(0xFFB01E), [Pal.Hag] = C(0x5E4A78),
             [Pal.Plaster] = C(0xE2D5BC), [Pal.PlasterDark] = C(0xB8A88C), [Pal.Plank] = C(0x8A6340), [Pal.PlankDark] = C(0x6E4C32), [Pal.Beam] = C(0x4A3224), [Pal.Tile] = C(0x4F7FB0), [Pal.Night] = C(0x1C2A50), [Pal.Beer] = C(0xD89A34),
             [Pal.GlowTeal] = C(0x3CFFD0), [Pal.GlowIce] = C(0xA8E4FF), [Pal.GlowLava] = C(0xFF5A1E), [Pal.GlowPurple] = C(0xC060FF)
         };

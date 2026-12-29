@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Likhtarnyk;
 using Likhtarnyk.Autoplay;
@@ -13,13 +14,13 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-/// <summary>Грає у справжній сцені: віртуальною клавіатурою або ботом.</summary>
-public class NightTests
+/// <summary>Справжня сцена, віртуальна клавіатура й чисте збереження для кожного тесту.</summary>
+public abstract class SceneTests
 {
-    const float Dt = 1f / 60f;
+    protected const float Dt = 1f / 60f;
 
-    Keyboard keyboard;
-    Game game;
+    protected Keyboard keyboard;
+    protected Game game;
     string realSave;
 
     [UnitySetUp]
@@ -41,6 +42,101 @@ public class NightTests
         yield return null;
     }
 
+    [TearDown]
+    public void TearDown()
+    {
+        InputSystem.RemoveDevice(keyboard);
+        Time.captureDeltaTime = 0f;
+        Time.timeScale = 1f;
+        File.Delete(SaveData.FilePath);
+        SaveData.FilePath = realSave;
+    }
+
+    /// <summary>Та сама гра після перезапуску: сцена нова, збереження те саме.</summary>
+    protected IEnumerator Reload()
+    {
+        yield return SceneManager.LoadSceneAsync("Main");
+        game = GameObject.Find("Game").GetComponent<Game>();
+        game.NextSeed = 7;
+        yield return Hold(2);
+    }
+
+    protected bool IsOpen(string screen) => game.Canvas.transform.Find(screen).gameObject.activeSelf;
+
+    /// <summary>Щойно відкрита сторінка оповіді якийсь час не приймає натискань.</summary>
+    protected const float PageLock = 1.05f;
+
+    protected IEnumerator TurnPage(Key key = Key.Enter)
+    {
+        yield return new WaitForSecondsRealtime(PageLock);
+        yield return Hold(2, key);
+        yield return Hold(2);
+    }
+
+    protected static T Private<T>(object from, string field) => (T)from.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(from);
+
+    /// <summary>Поле розмови в шинку.</summary>
+    protected TavernScreen Talk => Private<TavernScreen>(game, "tavernScreen");
+
+    /// <summary>Збереження, в якому вдома вже стільки жарин; п'ять — історію пройдено.</summary>
+    protected static SaveData Stage(int stage) => new SaveData
+    {
+        nights = 4, embers = Biomes.All.Select((_, i) => i < stage).ToArray(), memories = Mathf.Min(4, stage), finished = stage > 4, endingSeen = stage > 4
+    };
+
+    /// <summary>Усе, що будь-коли кажуть у шинку, крім привітань за підсумками ночі.</summary>
+    protected static IEnumerable<(string who, string text)> EveryLine()
+    {
+        var lines = new List<(string who, string text)>(Tales.Welcome(new SaveData(), null, HeroId.Lamplighter));
+        for (int stage = 0; stage <= 5; stage++)
+        {
+            var save = Stage(stage);
+            foreach (var hero in Defs.Heroes)
+            {
+                lines.Add(Tales.Friend(hero.id, save));
+                lines.AddRange(Tales.Welcome(save, null, hero.id));
+            }
+            for (int i = 0; i < 7; i++) lines.Add(Tales.Villager(i, save));
+            lines.AddRange(Tales.KobzarStory[stage].Select(text => (Tales.Bard, text)));
+        }
+        lines.AddRange(Tales.Kobzar.Select(text => (Tales.Bard, text)));
+        return lines.Distinct();
+    }
+
+    /// <summary>Чекає, доки екран повністю проявиться (він живе за справжнім часом).</summary>
+    protected IEnumerator Settle()
+    {
+        float until = Time.realtimeSinceStartup + 0.5f;
+        while (Time.realtimeSinceStartup < until) yield return Hold(1);
+    }
+
+    protected IEnumerator Hold(int frames, params Key[] keys)
+    {
+        for (int i = 0; i < frames; i++)
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+            yield return null;
+        }
+    }
+
+    protected static void Finger(Touchscreen screen, int id, UnityEngine.InputSystem.TouchPhase phase, Vector2 position) =>
+        InputSystem.QueueStateEvent(screen, new TouchState { touchId = id, phase = phase, position = position, pressure = 1f });
+
+    protected static IEnumerator Pad(Gamepad pad, int frames, Vector2 stick = default, params GamepadButton[] buttons)
+    {
+        for (int i = 0; i < frames; i++)
+        {
+            var state = new GamepadState { leftStick = stick };
+            foreach (var button in buttons) state = state.WithButton(button);
+            InputSystem.QueueStateEvent(pad, state);
+            yield return null;
+        }
+    }
+}
+
+/// <summary>Грає у справжній сцені: віртуальною клавіатурою або ботом.</summary>
+public class NightTests : SceneTests
+{
     [UnityTest]
     public IEnumerator FirstLaunchAsksForLanguageOnce()
     {
@@ -74,16 +170,6 @@ public class NightTests
         yield return Hold(1, Key.Escape);
         yield return Hold(2);
         Assert.IsTrue(IsOpen("Menu"));
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        InputSystem.RemoveDevice(keyboard);
-        Time.captureDeltaTime = 0f;
-        Time.timeScale = 1f;
-        File.Delete(SaveData.FilePath);
-        SaveData.FilePath = realSave;
     }
 
     [UnityTest]
@@ -322,6 +408,8 @@ public class NightTests
         foreach (var station in Tavern.Stations)
         {
             game.Visit(station);
+            // Шинкар спершу договорює, що почав, а вже потім торгує.
+            for (int i = 0; i < 9 && station.id == StationId.Barkeep && !IsOpen("Shop"); i++) game.Visit(station);
             yield return Hold(3);
             CheckEnglish(station.id.ToString());
             if (station.id == StationId.Stove) { game.OrderMeal(MealId.Honey); CheckEnglish("страва"); }
@@ -329,6 +417,40 @@ public class NightTests
             yield return Hold(2);
         }
         for (int i = 0; i < Tales.Kobzar.Length * 2; i++) { game.Visit(Tavern.Stations[(int)StationId.Kobzar]); yield return Hold(2); CheckEnglish("байка " + i); }
+
+        // Уся оповідь: репліки до останньої літери, спогади й обидва фінали.
+        foreach (var (who, text) in EveryLine())
+        {
+            Talk.Say((who, text));
+            Talk.Hurry(who);
+            yield return Hold(1);
+            CheckEnglish(who);
+        }
+        foreach (int rescued in new[] { 0, 5 })
+        {
+            game.OpenMenu();
+            for (int i = 0; i < 4; i++) game.Save.embers[i] = true;
+            game.Save.memories = rescued == 0 ? 0 : 4;
+            game.Save.rescued = rescued;
+            game.Save.finished = true;
+            game.Save.endingSeen = false;
+            game.OpenTavern();
+            for (int i = 0; i < 8 && game.State != GameState.Tavern; i++) { CheckEnglish("сторінка " + i); yield return TurnPage(); }
+            Assert.AreEqual(GameState.Tavern, game.State);
+        }
+        foreach (int viy in new[] { 3, 4 })
+        {
+            game.OpenMenu();
+            for (int i = 0; i < 4; i++) game.Save.embers[i] = i < viy;
+            game.StartRun();
+            game.Run.Finish(Outcome.Won);
+            for (int i = 0; i < 60 * 7 && game.State == GameState.Playing; i++) { yield return null; if (i % 30 == 0) CheckEnglish("ранок"); }
+            CheckEnglish("підсумки ранку");
+            game.OpenTavern();
+            Talk.Hurry(Tales.Host);
+            yield return Hold(1);
+            CheckEnglish("привітання");
+        }
 
         foreach (var challenge in Challenges.All)
         {
@@ -354,8 +476,6 @@ public class NightTests
         game.Pause();
         CheckEnglish("пауза");
     }
-
-    bool IsOpen(string screen) => game.Canvas.transform.Find(screen).gameObject.activeSelf;
 
     [UnityTest]
     public IEnumerator GateOpensByLanternsAndLeadsToAnotherWorld()
@@ -410,6 +530,22 @@ public class NightTests
         run.enemies.HurtAround(boss.position, 3f, 1000000f, 0f);
         for (int i = 0; i < 5; i++) { run.hero.Protect(1f); run.Tick(default, Dt); }
         Assert.IsTrue(run.gate.IsUsable);
+        yield return null;
+    }
+
+    /// <summary>Навіть у люті вогонь іде лише туди, куди дивляться три голови: за спиною безпечно.</summary>
+    [UnityTest]
+    public IEnumerator SharkanBreathesOnlyWhereItsHeadsLook()
+    {
+        game.StartRun();
+        var run = game.Run;
+        var boss = run.enemies.Spawn(EnemyKind.Zmii, new Vector3(0f, 0f, 6f));
+        boss.hp = boss.maxHp * 0.4f;
+        for (int i = 0; i < 60 * 5 && boss.state != 3; i++) { run.hero.Protect(1f); run.Tick(default, Dt); }
+        Assert.AreEqual(3, boss.state, "Набирає вогню");
+        foreach (float angle in new[] { 0f, -52f, 52f })
+            Assert.IsTrue(run.enemies.WillStrike(boss.position + Quaternion.Euler(0f, angle, 0f) * boss.dir * 6f), angle.ToString());
+        Assert.IsFalse(run.enemies.WillStrike(boss.position - boss.dir * 6f), "Позаду вогню немає");
         yield return null;
     }
 
@@ -547,6 +683,8 @@ public class NightTests
     public IEnumerator AllEmbersAndViyBringTheEnding()
     {
         for (int i = 1; i < 4; i++) game.Save.embers[i] = true;
+        // Спогади перед фіналом перевіряє StoryTests, тут вони вже показані.
+        game.Save.memories = 4;
         for (int attempt = 0; attempt < 2; attempt++)
         {
             game.StartRun();
@@ -804,6 +942,51 @@ public class NightTests
     }
 
     [UnityTest]
+    public IEnumerator StickStandsStillByDefaultAndFloatsByChoice()
+    {
+        var screen = InputSystem.AddDevice<Touchscreen>();
+        int id = 20;
+        try
+        {
+            Assert.IsTrue(game.Save.options.fixedStick, "Типово нерухомий");
+            game.StartRun();
+            yield return null;
+            // Перший дотик лише вмикає сенсорні кнопки.
+            var aside = new Vector2(UnityEngine.Screen.width * 0.7f, UnityEngine.Screen.height * 0.5f);
+            Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Began, aside);
+            yield return Hold(2);
+            Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Ended, aside);
+            yield return Hold(2);
+            var home = Center("Safe Area/Touch/Stick");
+            var far = home + Vector2.up * UnityEngine.Screen.height * 0.4f;
+            var right = Vector2.right * UnityEngine.Screen.width * 0.06f;
+
+            foreach (var (still, at, stick, moves) in new[] { (true, far, home, false), (true, home, home, true), (false, far, far, true) })
+            {
+                string where = $"нерухомий: {still}, дотик {(at == far ? "далеко" : "на стіку")}";
+                game.Save.options.fixedStick = still;
+                id++;
+                Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Began, at);
+                yield return Hold(3);
+                Assert.Less(Vector2.Distance(stick, Center("Safe Area/Touch/Stick")), 2f, where);
+                float x = game.Run.hero.Position.x;
+                for (int i = 1; i <= 20; i++)
+                {
+                    Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Moved, at + right * Mathf.Min(1f, i / 4f));
+                    game.Run.hero.Protect(1f);
+                    yield return null;
+                }
+                float moved = game.Run.hero.Position.x - x;
+                if (moves) Assert.Greater(moved, 0.6f, where); else Assert.AreEqual(0f, moved, 0.05f, where);
+                Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Ended, at + right);
+                yield return Hold(30);
+                Assert.Less(Vector2.Distance(home, Center("Safe Area/Touch/Stick")), 2f, "Відпущений повертається на місце");
+            }
+        }
+        finally { InputSystem.RemoveDevice(screen); }
+    }
+
+    [UnityTest]
     public IEnumerator TouchWorksInTavern()
     {
         var screen = InputSystem.AddDevice<Touchscreen>();
@@ -853,20 +1036,6 @@ public class NightTests
         }
         Assert.Fail("Немає " + path);
         return default;
-    }
-
-    static void Finger(Touchscreen screen, int id, UnityEngine.InputSystem.TouchPhase phase, Vector2 position) =>
-        InputSystem.QueueStateEvent(screen, new TouchState { touchId = id, phase = phase, position = position, pressure = 1f });
-
-    static IEnumerator Pad(Gamepad pad, int frames, Vector2 stick = default, params GamepadButton[] buttons)
-    {
-        for (int i = 0; i < frames; i++)
-        {
-            var state = new GamepadState { leftStick = stick };
-            foreach (var button in buttons) state = state.WithButton(button);
-            InputSystem.QueueStateEvent(pad, state);
-            yield return null;
-        }
     }
 
     [UnityTest]
@@ -1180,12 +1349,14 @@ public class NightTests
         Snapshot.Take(game, folder + "62-ember.jpg");
         game.Save.rescued = 7;
         game.Save.embers[0] = game.Save.embers[2] = true;
+        game.Save.memories = 2; // спогади, фінал і сірий ранок знімає StoryTests.GalleryStory
         game.OpenTavern();
         yield return Settle();
         yield return Settle();
         yield return Settle();
         Snapshot.Take(game, folder + "63-tavern-full.jpg");
         for (int i = 0; i < 4; i++) game.Save.embers[i] = true;
+        game.Save.memories = 4;
         game.StartRun();
         game.Run.enemies.Spawn(EnemyKind.Viy, new Vector3(0f, 0f, 8f));
         yield return Play(null, 0.2f);
@@ -1333,6 +1504,22 @@ public class NightTests
                 game.CloseScreen();
                 yield return Hold(2);
             }
+            // Найдовше, що кажуть цією мовою, і найдовший спогад.
+            var longest = EveryLine().OrderByDescending(line => L.T(line.text).Length).Take(3).ToList();
+            for (int i = 0; i < longest.Count; i++)
+            {
+                Talk.Say(longest[i]);
+                Talk.Hurry(longest[i].who);
+                yield return Settle();
+                Snapshot.Take(game, $"{folder}10-talk{i}.jpg");
+            }
+            for (int i = 0; i < 4; i++) game.Save.embers[i] = i < 3;
+            game.Save.memories = 2;
+            game.OpenMenu();
+            game.OpenTavern();
+            yield return Settle();
+            Snapshot.Take(game, folder + "11-memory.jpg");
+            game.Save.memories = 3;
             game.NextSeed = 11;
             game.StartRun();
             yield return Hold(40);
@@ -1358,21 +1545,5 @@ public class NightTests
         // Співвідношення сторін телефона.
         Snapshot.Take(game, "Logs/Shots/lang/touch.jpg", 2000, 900);
         InputSystem.RemoveDevice(screen);
-    }
-
-    /// <summary>Чекає, доки екран повністю проявиться (він живе за справжнім часом).</summary>
-    IEnumerator Settle()
-    {
-        float until = Time.realtimeSinceStartup + 0.5f;
-        while (Time.realtimeSinceStartup < until) yield return Hold(1);
-    }
-
-    IEnumerator Hold(int frames, params Key[] keys)
-    {
-        for (int i = 0; i < frames; i++)
-        {
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
-            yield return null;
-        }
     }
 }

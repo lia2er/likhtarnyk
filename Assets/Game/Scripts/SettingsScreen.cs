@@ -10,7 +10,7 @@ namespace Likhtarnyk
     {
         const float RowHeight = 74f, FirstRow = -186f;
 
-        sealed class Tab { public Button button; public GameObject page; public int rows; }
+        sealed class Tab { public Button button; public GameObject page; public int rows; public float step; }
 
         readonly Transform panel;
         readonly List<Tab> tabs = new List<Tab>();
@@ -61,9 +61,11 @@ namespace Likhtarnyk
             Toggle(play, "Автовибір карток (безкінечна ніч)", () => Options.autoPick, v => Options.autoPick = v);
             wipe = WideButton(play, "", Wipe);
 
-            var keys = AddTab("Керування");
+            // Рядків тут найбільше, тож вони трохи тісніші.
+            var keys = AddTab("Керування", 66f);
             string[] names = { "Вгору", "Вниз", "Вліво", "Вправо", "Ривок", "Пауза", "Інші картки" };
             foreach (KeySlot slot in Enum.GetValues(typeof(KeySlot))) KeyRow(keys, names[(int)slot], slot);
+            Toggle(keys, "Нерухомий джойстик на екрані", () => Options.fixedStick, v => Options.fixedStick = v);
             Toggle(keys, "Вібрація геймпада", () => Options.rumble, v => Options.rumble = v);
             WideButton(keys, "Повернути типові клавіші", () =>
             {
@@ -82,15 +84,15 @@ namespace Likhtarnyk
 
         // ---------- Побудова рядків ----------
 
-        Tab AddTab(string name)
+        Tab AddTab(string name, float step = RowHeight)
         {
             var page = ui.Group(panel, name).gameObject;
-            var tab = new Tab { page = page };
+            var tab = new Tab { page = page, step = step };
             tabs.Add(tab);
             return tab;
         }
 
-        float NextY(Tab tab) => FirstRow - RowHeight * tab.rows++;
+        float NextY(Tab tab) => FirstRow - tab.step * tab.rows++;
 
         Button Row(Tab tab, string label, Func<string> value, Action<int> change)
         {

@@ -203,12 +203,39 @@ public class RulesTests
             Assert.AreEqual(Defs.Enemies.Length, save.slain.Length);
             Assert.IsTrue(save.IsOpen(BiomeId.Forest));
             Assert.IsFalse(save.IsOpen(BiomeId.Ashes));
+            Assert.AreEqual(0, save.memories + save.kobzarStory);
+            Assert.IsFalse(save.finished || save.epilogue || save.EndingDue);
+
+            // Жарини здобуто ще до появи спогадів: вони чекають на перший вхід у шинок.
+            File.WriteAllText(SaveData.FilePath, "{\"nights\":9,\"embers\":[true,false,true,true]}");
+            save = SaveData.Load();
+            Assert.AreEqual(3, save.EmberCount);
+            Assert.AreEqual(0, save.memories);
+
+            File.WriteAllText(SaveData.FilePath, "{\"embers\":[true,false,true,false],\"memories\":9,\"kobzarStory\":99}");
+            save = SaveData.Load();
+            Assert.AreEqual(2, save.memories, "Спогадів не більше, ніж жарин");
+            Assert.AreEqual(6, save.kobzarStory);
         }
         finally
         {
             File.Delete(SaveData.FilePath);
             SaveData.FilePath = original;
         }
+    }
+
+    [Test]
+    public void GuestsTalkChangesWithEmbersAndEnding()
+    {
+        SaveData Save(int home, bool finished = false) => new SaveData { embers = Biomes.All.Select((_, i) => i < home).ToArray(), finished = finished };
+        int[] Stages(System.Func<SaveData, string> talk)
+        {
+            var seen = new List<string>();
+            var saves = new[] { Save(0), Save(1), Save(2), Save(3), Save(4), Save(4, true) };
+            return saves.Select(talk).Select(text => { if (!seen.Contains(text)) seen.Add(text); return seen.IndexOf(text); }).ToArray();
+        }
+        for (int i = 0; i < 7; i++) CollectionAssert.AreEqual(new[] { 0, 0, 0, 1, 1, 2 }, Stages(save => Tales.Villager(i, save).text));
+        foreach (var hero in Defs.Heroes) CollectionAssert.AreEqual(new[] { 0, 0, 1, 1, 2, 3 }, Stages(save => Tales.Friend(hero.id, save).text), hero.name);
     }
 
     [Test]

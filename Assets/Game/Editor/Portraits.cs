@@ -38,7 +38,7 @@ namespace Likhtarnyk.EditorTools
                 art.heroPortraits[i] = icons.Portrait("Hero " + (HeroId)i, Shoot(camera, target, art.heroes[i], new Color(0.17f, 0.13f, 0.12f)), Size * 2);
             art.enemyPortraits = new Sprite[art.enemies.Length];
             for (int i = 0; i < art.enemies.Length; i++)
-                art.enemyPortraits[i] = icons.Portrait("Enemy " + (EnemyKind)i, Shoot(camera, target, art.enemies[i], Backdrop((EnemyKind)i)), Size * 2);
+                art.enemyPortraits[i] = icons.Portrait("Enemy " + (EnemyKind)i, Shoot(camera, target, art.enemies[i], Backdrop((EnemyKind)i), (EnemyKind)i == EnemyKind.Zmii), Size * 2);
 
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
@@ -64,7 +64,8 @@ namespace Likhtarnyk.EditorTools
             light.gameObject.AddComponent<UniversalAdditionalLightData>().renderingLayers = Models.AllLights;
         }
 
-        static Color[] Shoot(Camera camera, RenderTexture target, GameObject prefab, Color back)
+        /// <param name="sprawling">Низьке й широке чудовисько: спереду й згори, інакше три голови не вміщаються.</param>
+        static Color[] Shoot(Camera camera, RenderTexture target, GameObject prefab, Color back, bool sprawling = false)
         {
             var model = Object.Instantiate(prefab);
             foreach (var light in model.GetComponentsInChildren<Light>()) light.enabled = false;
@@ -75,7 +76,14 @@ namespace Likhtarnyk.EditorTools
             float side = Mathf.Max(bounds.extents.x, bounds.extents.z);
             float reach = Mathf.Max(bounds.extents.y, Mathf.Min(side * 0.78f, bounds.extents.y * 2.1f)) * 1.12f;
             var direction = Quaternion.Euler(12f, 205f, 0f) * Vector3.forward;
-            camera.transform.position = bounds.center - direction * (reach / Mathf.Tan(12f * Mathf.Deg2Rad));
+            var center = bounds.center;
+            if (sprawling)
+            {
+                direction = Quaternion.Euler(40f, 180f, 0f) * Vector3.forward;
+                center += Vector3.forward * (bounds.extents.z * 0.3f);
+                reach = bounds.extents.x;
+            }
+            camera.transform.position = center - direction * (reach / Mathf.Tan(12f * Mathf.Deg2Rad));
             camera.transform.rotation = Quaternion.LookRotation(direction);
             camera.backgroundColor = back;
             // Перший кадр нової сцени ще без світла, тому малюємо двічі.

@@ -9,6 +9,8 @@ namespace Likhtarnyk
     /// <summary>Підписи над столами, підказка дії та розмова. Кнопок у фокусі тут немає: герой ходить сам.</summary>
     public sealed class TavernScreen : Screen
     {
+        /// <summary>Скільки чекати після сказаного, перш ніж заговорить наступний.</summary>
+        const float Breath = 2f;
         const float TalkFade = 5f;
 
         readonly RectTransform[] signs = new RectTransform[Tavern.Stations.Length];
@@ -17,11 +19,14 @@ namespace Likhtarnyk
         readonly Text coins, prompt, speaker, speech, meal;
         readonly GameObject promptBox, mealBox;
         readonly Text quest;
+        readonly RectTransform questBox;
         readonly Image[] embers = new Image[Biomes.All.Length];
         readonly Image mealIcon;
         readonly CanvasGroup talk;
-        string fullSpeech = "";
-        float spoken, talkLeft;
+        readonly Queue<(string who, string text)> lines = new Queue<(string who, string text)>();
+        string speaking = "", fullSpeech = "";
+        /// <summary>Скільки літер уже видно та скільки секунд минуло, відколи видно всі.</summary>
+        float spoken, silence;
 
         public TavernScreen(Game game, UiKit ui, Transform canvas) : base(game, ui, canvas, "Tavern")
         {
@@ -46,6 +51,8 @@ namespace Likhtarnyk
 
             var title = UiKit.Shadowed(ui.Label(root, "Title", "Шинок «Під ліхтарем»", 44, TextAnchor.UpperLeft, UiKit.TopLeft, new Vector2(250f, -40f), new Vector2(700f, 60f), UiKit.Gold, true));
             title.alignment = TextAnchor.MiddleLeft;
+            // Без підкладки напис губиться на світлій стіні.
+            questBox = ui.Panel(root, "Quest Box", UiKit.TopLeft, new Vector2(238f, -94f), new Vector2(240f, 54f), new Color(0.055f, 0.06f, 0.11f, 0.72f)).rectTransform;
             for (int i = 0; i < embers.Length; i++) embers[i] = ui.Icon(root, "Ember", ui.art.emberIcon, UiKit.TopLeft, new Vector2(250f + i * 50f, -98f), new Vector2(46f, 46f), Color.white);
             quest = UiKit.Shadowed(ui.Label(root, "Quest", "", 28, TextAnchor.MiddleLeft, UiKit.TopLeft, new Vector2(464f, -98f), new Vector2(760f, 46f), UiKit.Cream));
             var menu = ui.Button(root, "Меню", UiKit.TopLeft, new Vector2(40f, -36f), new Vector2(180f, 62f), game.OpenMenu, 28);
@@ -69,18 +76,35 @@ namespace Likhtarnyk
             return colors;
         }
 
-        /// <summary>Чи саме ця людина ще не договорила.</summary>
-        public bool IsTalking(string who) => talkLeft > 0f && spoken < fullSpeech.Length && speaker.text == who;
+        /// <summary>Хтось говорить або щойно договорив: іншим ще зарано озиватися.</summary>
+        public bool IsBusy => spoken < fullSpeech.Length || lines.Count > 0 || silence < Breath;
 
-        public void Say(string who, string text)
+        /// <summary>Нова розмова: недоказане з попередньої вже ні до чого.</summary>
+        public void Say(params (string who, string text)[] talk)
         {
-            speaker.text = who;
-            fullSpeech = L.T(text);
-            spoken = 0f;
-            talkLeft = TalkFade + fullSpeech.Length * 0.06f;
+            lines.Clear();
+            foreach (var line in talk) lines.Enqueue(line);
+            NextLine();
         }
 
-        public void FinishSpeech() => spoken = fullSpeech.Length;
+        void NextLine()
+        {
+            string text;
+            (speaking, text) = lines.Dequeue();
+            speaker.text = L.T(speaking);
+            fullSpeech = L.T(text);
+            spoken = silence = 0f;
+        }
+
+        /// <summary>Натиснули біля людини: якщо говорить вона, то спершу додруковує, потім гортає. Інакше false.</summary>
+        public bool Hurry(string who)
+        {
+            bool typing = spoken < fullSpeech.Length;
+            if (speaking != who || !typing && lines.Count == 0) return false;
+            if (typing) spoken = fullSpeech.Length;
+            else NextLine();
+            return true;
+        }
 
         public override void Show()
         {
@@ -88,6 +112,7 @@ namespace Likhtarnyk
             UiKit.Focus(null);
             coins.text = game.Save.coins.ToString();
             quest.text = game.Save.Quest;
+            questBox.sizeDelta = new Vector2(250f + Mathf.Min(quest.preferredWidth, quest.rectTransform.sizeDelta.x), questBox.sizeDelta.y);
             for (int i = 0; i < embers.Length; i++) embers[i].color = game.Save.embers[i] ? Color.white : new Color(0.25f, 0.25f, 0.35f, 0.6f);
             bool fed = game.Save.meal != (int)MealId.None;
             mealBox.SetActive(fed);
@@ -118,13 +143,11 @@ namespace Likhtarnyk
             promptBox.SetActive(tavern.Near != null && game.Input.Scheme != ControlScheme.Touch);
             if (tavern.Near != null) prompt.text = $"{game.Input.UsePrompt} — {tavern.Near.action}";
 
-            if (talkLeft > 0f)
-            {
-                spoken = Mathf.Min(fullSpeech.Length, spoken + dt * 55f);
-                speech.text = fullSpeech.Substring(0, Mathf.FloorToInt(spoken));
-                talkLeft -= dt;
-            }
-            talk.alpha = Mathf.MoveTowards(talk.alpha, talkLeft > 0f ? 1f : 0f, dt * 5f);
+            if (spoken >= fullSpeech.Length) silence += dt;
+            if (lines.Count > 0 && silence >= Breath) NextLine();
+            spoken = Mathf.Min(fullSpeech.Length, spoken + dt * 55f);
+            speech.text = fullSpeech.Substring(0, Mathf.FloorToInt(spoken));
+            talk.alpha = Mathf.MoveTowards(talk.alpha, silence < TalkFade + fullSpeech.Length * 0.04f ? 1f : 0f, dt * 5f);
         }
     }
 
@@ -194,7 +217,7 @@ namespace Likhtarnyk
                 card.chosen.enabled = open && save.startWorld == (int)card.def.id;
             }
             note.enabled = !all;
-            darkness.text = save.darknessOpen == 0 ? L.T("Темніші ночі — після світанку")
+            darkness.text = save.darknessOpen == 0 ? L.T("Темніші ночі — після перемоги над Вієм")
                 : save.darkness == 0 ? L.T("Звичайна ніч") : L.F("Темрява {0}: +{1:0}% монет", save.darkness, (Defs.DarknessGold(save.darkness) - 1f) * 100f);
             lighter.interactable = save.darkness > 0;
             darker.interactable = save.darkness < save.darknessOpen;

@@ -534,12 +534,24 @@ namespace Likhtarnyk
                     break;
                 case EnemyKind.Zmii:
                     enemy.phase += dt * (2f + pace);
-                    enemy.rig.Walk(enemy.phase, Mathf.Clamp01(pace / 2f));
-                    enemy.rig.Flap(enemy.phase * 1.3f);
-                    enemy.rig.Turn("HeadL", Mathf.Sin(enemy.phase * 0.9f) * 9f, Mathf.Sin(enemy.phase * 0.6f) * 14f);
-                    enemy.rig.Turn("Head", Mathf.Sin(enemy.phase * 0.8f + 2f) * 9f, Mathf.Sin(enemy.phase * 0.5f + 1f) * 14f);
-                    enemy.rig.Turn("HeadR", Mathf.Sin(enemy.phase * 1f + 4f) * 9f, Mathf.Sin(enemy.phase * 0.7f + 3f) * 14f);
+                    float stride = Mathf.Clamp01(pace / 2f);
+                    // Тіло низьке: від звичайного погойдування лапи провалювалися б під землю.
+                    enemy.rig.Walk(enemy.phase, stride * 0.3f);
+                    // Лапи йдуть навхрест: уперед — у повітрі, назад — по землі, а тіло вигинається слідом.
+                    for (int leg = 0; leg < 4; leg++)
+                    {
+                        float side = leg % 2 == 0 ? -1f : 1f, step = enemy.phase + (leg == 0 || leg == 3 ? 0f : Mathf.PI);
+                        enemy.rig.Turn(leg == 0 ? "LegL" : leg == 1 ? "LegR" : leg == 2 ? "LegL2" : "LegR2", 0f, -side * Mathf.Sin(step) * 24f * stride, side * Mathf.Max(0f, Mathf.Cos(step)) * 16f * stride);
+                    }
+                    enemy.rig.Turn("Body", 0f, Mathf.Sin(enemy.phase) * 5f * stride);
                     enemy.rig.Turn("Tail", 0f, Mathf.Sin(enemy.phase * 0.7f) * 18f);
+                    // Перед подихом голови завмирають точно вздовж конусів і закидаються, а з вогнем б'ють уперед.
+                    // 1.45 с — увесь стан подиху в BossBrains.Zmii, вогонь виходить за 0.4 с до кінця.
+                    float breath = enemy.state == 3 ? Mathf.Clamp01((1.45f - enemy.stateTime) / 0.3f) * Mathf.Clamp01(enemy.stateTime / 0.2f) : 0f;
+                    float nod = Mathf.Lerp(4f, -16f, (enemy.stateTime - 0.35f) / 0.12f) * breath, sway = 1f - 0.9f * breath;
+                    enemy.rig.Turn("HeadL", nod + Mathf.Sin(enemy.phase * 0.9f) * 7f * sway, Mathf.Sin(enemy.phase * 0.6f) * 9f * sway);
+                    enemy.rig.Turn("Head", nod + Mathf.Sin(enemy.phase * 0.8f + 2f) * 7f * sway, Mathf.Sin(enemy.phase * 0.5f + 1f) * 9f * sway);
+                    enemy.rig.Turn("HeadR", nod + Mathf.Sin(enemy.phase + 4f) * 7f * sway, Mathf.Sin(enemy.phase * 0.7f + 3f) * 9f * sway);
                     break;
                 case EnemyKind.Mara:
                     enemy.phase += dt * 2.6f;
