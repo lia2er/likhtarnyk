@@ -1,0 +1,395 @@
+uk	en	pl	de	fr	es	it
+Усі ліхтарі горять!	All lanterns are lit!	Wszystkie latarnie płoną!	Alle Laternen brennen!	Toutes les lanternes brûlent !	¡Todos los faroles arden!	Tutte le lanterne sono accese!
+Скриня чекає на тебе	A chest awaits you	Skrzynia czeka na ciebie	Eine Truhe wartet auf dich	Un coffre t'attend	Un cofre te espera	Un forziere ti aspetta
+Ліхтар засвічено: {0} з {1}	Lantern lit: {0} of {1}	Zapalone latarnie: {0} z {1}	Laterne entzündet: {0} von {1}	Lanterne allumée : {0} sur {1}	Farol encendido: {0} de {1}	Lanterna accesa: {0} di {1}
+Світлячки	Fireflies	Świetliki	Glühwürmchen	Lucioles	Luciérnagas	Lucciole
+Жар-птиця	Firebird	Żar-ptak	Feuervogel	Oiseau de feu	Pájaro de fuego	Uccello di fuoco
+Вогники самі летять до найближчого ворога	Sparks that seek the nearest enemy	Ogniki same lecą do najbliższego wroga	Lichter fliegen selbst zum nächsten Feind	Des lueurs qui filent vers l'ennemi le plus proche	Luces que buscan al enemigo más cercano	Luci che cercano il nemico più vicino
+Вогняні птахи вибухають від дотику	Fiery birds explode on contact	Ogniste ptaki wybuchają przy dotyku	Feurige Vögel explodieren bei Berührung	Des oiseaux ardents qui explosent au contact	Aves ardientes que estallan al contacto	Uccelli infuocati che esplodono al contatto
+Шабля	Sabre	Szabla	Säbel	Sabre	Sable	Sciabola
+Вихор	Whirlwind	Wicher	Wirbelwind	Tourbillon	Torbellino	Turbine
+Широкий замах у бік найближчого ворога	A wide swing at the nearest enemy	Szeroki zamach w stronę najbliższego wroga	Weiter Hieb zum nächsten Feind	Un large coup vers l'ennemi le plus proche	Un tajo amplio hacia el enemigo más cercano	Un ampio fendente verso il nemico più vicino
+Рубає все довкола суцільним колом	Cuts everything in a full circle	Tnie wszystko dookoła pełnym kołem	Zerschneidet alles im ganzen Kreis	Tranche tout en un cercle complet	Corta todo en un círculo completo	Taglia tutto in un cerchio completo
+Перунова стріла	Perun's Arrow	Strzała Peruna	Peruns Pfeil	Flèche de Péroun	Flecha de Perún	Freccia di Perun
+Гнів Перуна	Wrath of Perun	Gniew Peruna	Peruns Zorn	Colère de Péroun	Ira de Perún	Ira di Perun
+Блискавка б'є у випадкових ворогів	Lightning strikes random enemies	Piorun uderza w losowych wrogów	Blitze treffen zufällige Feinde	La foudre frappe des ennemis au hasard	El rayo golpea a enemigos al azar	Il fulmine colpisce nemici a caso
+Справжня гроза просто над лісом	A true storm right above the forest	Prawdziwa burza tuż nad lasem	Ein echtes Gewitter über dem Wald	Un véritable orage au-dessus de la forêt	Una auténtica tormenta sobre el bosque	Una vera tempesta sopra il bosco
+Купальське коло	Kupala Circle	Krąg Kupały	Kupala-Kreis	Cercle de Koupala	Círculo de Kupala	Cerchio di Kupala
+Ватра Купала	Kupala Bonfire	Ognisko Kupały	Kupala-Feuer	Brasier de Koupala	Hoguera de Kupala	Falò di Kupala
+Жар довкола тебе палить усіх поруч	Heat around you burns all who come near	Żar wokół ciebie pali wszystkich w pobliżu	Glut um dich verbrennt alle in der Nähe	La chaleur autour de toi brûle tout proche	El calor que te rodea quema a los cercanos	Il calore intorno a te brucia chi è vicino
+Кожен спалений ворог повертає краплю життя	Each burned enemy returns a drop of life	Każdy spalony wróg oddaje kroplę życia	Jeder verbrannte Feind gibt etwas Leben zurück	Chaque ennemi brûlé rend une goutte de vie	Cada enemigo quemado devuelve algo de vida	Ogni nemico bruciato restituisce un po' di vita
+Підкови	Horseshoes	Podkowy	Hufeisen	Fers à cheval	Herraduras	Ferri di cavallo
+Залізний табун	Iron Herd	Żelazny tabun	Eiserne Herde	Horde de fer	Manada de hierro	Mandria di ferro
+Кружляють довкола й відкидають нечисть	Circle you and knock foes back	Krążą wokół i odrzucają wrogów	Umkreisen dich und stoßen Feinde zurück	Tournent autour de toi et repoussent l'ennemi	Giran a tu alrededor y repelen enemigos	Ti girano intorno e respingono i nemici
+Вісім підков мчать щільним колом	Eight horseshoes race in a tight ring	Osiem podków pędzi ciasnym kręgiem	Acht Hufeisen jagen im engen Kreis	Huit fers filent en cercle serré	Ocho herraduras corren en un círculo cerrado	Otto ferri corrono in un cerchio serrato
+Свячена вода	Holy Water	Święcona woda	Weihwasser	Eau bénite	Agua bendita	Acqua santa
+Йорданська злива	Jordan Downpour	Jordańska ulewa	Jordan-Guss	Averse du Jourdain	Aguacero del Jordán	Pioggia del Giordano
+Калюжі, що печуть ворогів	Puddles that scald enemies	Kałuże, które parzą wrogów	Pfützen, die Feinde verbrühen	Des flaques qui brûlent les ennemis	Charcos que abrasan a los enemigos	Pozze che ustionano i nemici
+Величезні калюжі ще й сповільнюють	Huge puddles that also slow	Ogromne kałuże dodatkowo spowalniają	Riesige Pfützen, die auch verlangsamen	D'immenses flaques qui ralentissent aussi	Charcos enormes que además ralentizan	Pozze enormi che inoltre rallentano
+Дзвін	Bell	Dzwon	Glocke	Cloche	Campana	Campana
+Великодній дзвін	Easter Bell	Wielkanocny dzwon	Ostergeläut	Cloche de Pâques	Campana de Pascua	Campana di Pasqua
+Хвиля звуку відштовхує всіх довкола	A wave of sound pushes everyone away	Fala dźwięku odpycha wszystkich wokół	Eine Klangwelle stößt alle ringsum weg	Une onde sonore repousse tout autour	Una onda sonora empuja a todos	Un'onda sonora respinge tutti intorno
+Гул приголомшує нечисть на секунду	The toll stuns foes for a second	Huk ogłusza wrogów na sekundę	Der Klang betäubt Feinde eine Sekunde lang	Le son étourdit l'ennemi une seconde	El tañido aturde un segundo	Il rintocco stordisce per un secondo
+Бартка	Bartka Axe	Bartka	Bartka-Axt	Hache bartka	Hacha bartka	Ascia bartka
+Золота бартка	Golden Bartka	Złota bartka	Goldene Bartka	Bartka d'or	Bartka dorada	Bartka d'oro
+Летить крізь ворогів і повертається	Flies through enemies and returns	Przelatuje przez wrogów i wraca	Fliegt durch Feinde und kehrt zurück	Traverse les ennemis et revient	Atraviesa a los enemigos y vuelve	Attraversa i nemici e ritorna
+Чотири величезні бартки на всі боки	Four huge axes in every direction	Cztery ogromne bartki na wszystkie strony	Vier riesige Äxte in alle Richtungen	Quatre haches immenses en tous sens	Cuatro hachas enormes en todas direcciones	Quattro asce enormi in ogni direzione
+Кресало	Fire Striker	Krzesiwo	Feuerstahl	Briquet à silex	Eslabón	Acciarino
++10% шкоди	+10% damage	+10% obrażeń	+10 % Schaden	+10 % de dégâts	+10 % de daño	+10% danni
+Чоботи-скороходи	Seven-League Boots	Buty siedmiomilowe	Siebenmeilenstiefel	Bottes de sept lieues	Botas de siete leguas	Stivali delle sette leghe
++7% швидкості	+7% speed	+7% szybkości	+7 % Tempo	+7 % de vitesse	+7 % de velocidad	+7% velocità
+Пісковий годинник	Hourglass	Klepsydra	Sanduhr	Sablier	Reloj de arena	Clessidra
+Зброя б'є на 7% частіше	Weapons strike 7% more often	Broń uderza o 7% częściej	Waffen schlagen 7 % öfter zu	Les armes frappent 7 % plus souvent	Las armas golpean un 7 % más a menudo	Le armi colpiscono il 7% più spesso
+Оберіг	Amulet	Amulet	Amulett	Amulette	Amuleto	Amuleto
++15% здоров'я	+15% health	+15% zdrowia	+15 % Leben	+15 % de vie	+15 % de vida	+15% salute
+Вишиванка	Vyshyvanka	Wyszywanka	Wyschywanka	Vychyvanka	Vyshyvanka	Vyshyvanka
+–1 до отриманої шкоди	–1 damage taken	–1 do otrzymywanych obrażeń	–1 erlittener Schaden	–1 dégât subi	–1 al daño recibido	–1 danno subito
+Мамине намисто	Mother's Necklace	Korale mamy	Mutters Halskette	Collier de maman	Collar de mamá	Collana della mamma
++30% радіуса збирання	+30% pickup radius	+30% zasięgu zbierania	+30 % Sammelradius	+30 % de rayon de collecte	+30 % de radio de recogida	+30% raggio di raccolta
+Калина	Kalyna Berries	Kalina	Kalyna-Beeren	Baies de kalyna	Bayas de kalyna	Bacche di kalyna
++0,4 здоров'я за секунду	+0.4 health per second	+0,4 zdrowia na sekundę	+0,4 Leben pro Sekunde	+0,4 vie par seconde	+0,4 de vida por segundo	+0,4 salute al secondo
+Воскова свічка	Wax Candle	Woskowa świeca	Wachskerze	Bougie de cire	Vela de cera	Candela di cera
++9% площі ударів	+9% attack area	+9% obszaru ataków	+9 % Angriffsfläche	+9 % de zone d'attaque	+9 % de área de ataque	+9% area d'attacco
+Тінь	Shade	Cień	Schatten	Ombre	Sombra	Ombra
+Нічниця	Nightwing	Nocnica	Nachtschwinge	Aile-de-nuit	Alanoche	Alanotte
+Упир	Upyr	Upiór	Upyr	Oupyr	Upyr	Upyr
+Болотяник	Bog Dweller	Błotnik	Moorgeist	Esprit des marais	Morador del pantano	Spirito di palude
+Вовкулака	Werewolf	Wilkołak	Werwolf	Loup-garou	Hombre lobo	Lupo mannaro
+Ватажок вовкулак	Werewolf Chieftain	Herszt wilkołaków	Anführer der Werwölfe	Chef des loups-garous	Caudillo de los lobos	Capo dei lupi mannari
+Мара	Mara	Mara	Mara	Mara	Mara	Mara
+Вій	Viy	Wij	Wij	Viï	Viy	Vij
+Ліхтарник	Lamplighter	Latarnik	Laternenmann	Allumeur	Farolero	Lampionaio
+Знає кожну стежку в лісі. Рівновага в усьому.	Knows every path in the forest. Balanced in all things.	Zna każdą ścieżkę w lesie. Równowaga we wszystkim.	Kennt jeden Pfad im Wald. In allem ausgewogen.	Connaît chaque sentier de la forêt. Équilibré en tout.	Conoce cada sendero del bosque. Equilibrado en todo.	Conosce ogni sentiero del bosco. Equilibrato in tutto.
+Козак	Cossack	Kozak	Kosak	Cosaque	Cosaco	Cosacco
++25% здоров'я, +1 броні, але повільніший на 5%.	+25% health, +1 armour, but 5% slower.	+25% zdrowia, +1 pancerza, ale wolniejszy o 5%.	+25 % Leben, +1 Rüstung, aber 5 % langsamer.	+25 % de vie, +1 d'armure, mais 5 % plus lent.	+25 % de vida, +1 de armadura, pero un 5 % más lento.	+25% salute, +1 armatura, ma più lento del 5%.
+Мольфар	Molfar	Mołfar	Molfar	Molfar	Mólfar	Molfar
++15% площі, +10% шкоди, але –15% здоров'я.	+15% area, +10% damage, but –15% health.	+15% obszaru, +10% obrażeń, ale –15% zdrowia.	+15 % Fläche, +10 % Schaden, aber –15 % Leben.	+15 % de zone, +10 % de dégâts, mais –15 % de vie.	+15 % de área, +10 % de daño, pero –15 % de vida.	+15% area, +10% danni, ma –15% salute.
+Міцне коріння	Strong Roots	Mocne korzenie	Starke Wurzeln	Racines solides	Raíces fuertes	Radici salde
++8% здоров'я	+8% health	+8% zdrowia	+8 % Leben	+8 % de vie	+8 % de vida	+8% salute
+Гаряче серце	Burning Heart	Gorące serce	Heißes Herz	Cœur ardent	Corazón ardiente	Cuore ardente
++6% шкоди	+6% damage	+6% obrażeń	+6 % Schaden	+6 % de dégâts	+6 % de daño	+6% danni
+Легкий крок	Light Step	Lekki krok	Leichter Schritt	Pas léger	Paso ligero	Passo leggero
++4% швидкості	+4% speed	+4% szybkości	+4 % Tempo	+4 % de vitesse	+4 % de velocidad	+4% velocità
+Чуйні руки	Gentle Hands	Czułe dłonie	Feine Hände	Mains habiles	Manos sensibles	Mani sensibili
++20% радіуса збирання	+20% pickup radius	+20% zasięgu zbierania	+20 % Sammelradius	+20 % de rayon de collecte	+20 % de radio de recogida	+20% raggio di raccolta
+Щедра доля	Generous Fate	Hojny los	Großzügiges Los	Destin généreux	Destino generoso	Sorte generosa
++12% монет	+12% coins	+12% monet	+12 % Münzen	+12 % de pièces	+12 % de monedas	+12% monete
+Ворожіння	Divination	Wróżby	Wahrsagung	Divination	Adivinación	Divinazione
++1 заміна карток за ніч	+1 card redraw per night	+1 wymiana kart na noc	+1 Kartentausch pro Nacht	+1 échange de cartes par nuit	+1 cambio de cartas por noche	+1 cambio di carte a notte
+Жива вода	Water of Life	Żywa woda	Lebenswasser	Eau vive	Agua de la vida	Acqua della vita
+Одне воскресіння за ніч	One revival per night	Jedno wskrzeszenie na noc	Eine Wiederbelebung pro Nacht	Une résurrection par nuit	Una resurrección por noche	Una resurrezione a notte
+Безкінечна ніч	Endless Night	Noc bez końca	Endlose Nacht	Nuit sans fin	Noche sin fin	Notte senza fine
+Світанку не буде. Скільки протримаєшся?	There will be no dawn. How long can you last?	Świtu nie będzie. Jak długo wytrzymasz?	Es wird nicht dämmern. Wie lange hältst du durch?	L'aube ne viendra pas. Combien de temps tiendras-tu ?	No habrá amanecer. ¿Cuánto aguantarás?	Non ci sarà alba. Quanto resisterai?
+Протримайся до світанку	Survive until dawn	Przetrwaj do świtu	Überlebe bis zum Morgengrauen	Survis jusqu'à l'aube	Sobrevive hasta el alba	Sopravvivi fino all'alba
+Світанок	Dawn	Świt	Morgengrauen	Aube	Amanecer	Alba
+Виконано!	Done!	Gotowe!	Geschafft!	Réussi !	¡Logrado!	Fatto!
+Остання мить	The Last Moment	Ostatnia chwila	Letzter Augenblick	Dernier instant	Último instante	Ultimo istante
+здолай Вія	defeat Viy	pokonaj Wija	besiege den Wij	terrasse Viï	derrota a Viy	sconfiggi Vij
+до світанку	until dawn	do świtu	bis zum Morgen	avant l'aube	hasta el alba	all'alba
+протримайся	hold on	wytrzymaj	halte durch	tiens bon	aguanta	resisti
+боси: {0} з {1}	bosses: {0} of {1}	bossowie: {0} z {1}	Bosse: {0} von {1}	boss : {0} sur {1}	jefes: {0} de {1}	boss: {0} di {1}
+ліхтарі: {0} з {1}	lanterns: {0} of {1}	latarnie: {0} z {1}	Laternen: {0} von {1}	lanternes : {0} sur {1}	faroles: {0} de {1}	lanterne: {0} di {1}
+нечисть: {0} з {1}	foes: {0} of {1}	wrogowie: {0} z {1}	Feinde: {0} von {1}	ennemis : {0} sur {1}	enemigos: {0} de {1}	nemici: {0} di {1}
+монети: {0} з {1}	coins: {0} of {1}	monety: {0} z {1}	Münzen: {0} von {1}	pièces : {0} sur {1}	monedas: {0} de {1}	monete: {0} di {1}
+безкінечна ніч	endless night	noc bez końca	endlose Nacht	nuit sans fin	noche sin fin	notte senza fine
+Щось велике наближається	Something big is coming	Zbliża się coś wielkiego	Etwas Großes naht	Quelque chose de grand approche	Algo grande se acerca	Qualcosa di grosso si avvicina
+У нього скриня	It carries a chest	Ma skrzynię	Es trägt eine Truhe	Il porte un coffre	Lleva un cofre	Porta un forziere
+Зграя нічниць!	A swarm of nightwings!	Chmara nocnic!	Ein Schwarm Nachtschwingen!	Une nuée d'ailes-de-nuit !	¡Un enjambre de alanoches!	Uno sciame di alanotte!
+Тебе оточують!	You are being surrounded!	Otaczają cię!	Du wirst umzingelt!	On t'encercle !	¡Te rodean!	Ti stanno circondando!
+Шукай прогалину	Look for a gap	Szukaj luki	Such eine Lücke	Cherche une brèche	Busca un hueco	Cerca un varco
+Прорвися ривком	Dash through	Przebij się zrywem	Brich per Sprint durch	Perce d'une ruée	Ábrete paso con un impulso	Sfonda con uno scatto
+Не стій на лінії стрибка	Stay out of its leap	Nie stój na linii skoku	Steh nicht in der Sprungbahn	Ne reste pas dans l'axe du bond	No te quedes en la línea del salto	Non restare sulla linea del balzo
+Проскакуй між вогнями	Slip between the flames	Przemykaj między ogniami	Schlüpf zwischen den Lichtern hindurch	Faufile-toi entre les feux	Cuélate entre los fuegos	Passa tra i fuochi
+«Підніміть мені повіки...»	"Raise my eyelids..."	„Podnieście mi powieki...”	„Hebt mir die Lider...“	« Soulevez-moi les paupières... »	«Levantadme los párpados...»	«Sollevatemi le palpebre...»
+{0}: подолано	{0}: defeated	{0}: zwycięstwo	{0}: besiegt	{0} : victoire	{0}: victoria	{0}: vittoria
+Забери скриню	Claim the chest	Zabierz skrzynię	Hol dir die Truhe	Prends le coffre	Recoge el cofre	Prendi il forziere
+Ліворуч — рух, праворуч — ривок	Left side: move, right side: dash	Lewa strona: ruch, prawa: zryw	Links: bewegen, rechts: Sprint	À gauche : bouger, à droite : ruée	Izquierda: mover, derecha: impulso	Sinistra: muovi, destra: scatto
+{0} — рух, {1} — ривок	{0}: move, {1}: dash	{0}: ruch, {1}: zryw	{0}: bewegen, {1}: Sprint	{0} : bouger, {1} : ruée	{0}: mover, {1}: impulso	{0}: muovi, {1}: scatto
+Зброя б'є сама. Збирай іскри, щоб сильнішати	Weapons fire on their own. Gather sparks to grow stronger	Broń uderza sama. Zbieraj iskry, by rosnąć w siłę	Waffen schlagen von selbst zu. Sammle Funken, um stärker zu werden	Les armes frappent seules. Ramasse les étincelles pour progresser	Las armas atacan solas. Recoge chispas para fortalecerte	Le armi colpiscono da sole. Raccogli scintille per rafforzarti
+Картки обираються самі	Cards are now picked for you	Karty wybierają się same	Karten werden automatisch gewählt	Les cartes se choisissent seules	Las cartas se eligen solas	Le carte si scelgono da sole
+Вимкнути можна в налаштуваннях	You can turn this off in settings	Można to wyłączyć w ustawieniach	In den Einstellungen abschaltbar	Désactivable dans les réglages	Se puede desactivar en los ajustes	Si può disattivare nelle impostazioni
+{0:0} к/с	{0:0} FPS	{0:0} kl./s	{0:0} FPS	{0:0} i/s	{0:0} FPS	{0:0} FPS
+Світанок!	Dawn!	Świt!	Morgengrauen!	L'aube !	¡Amanece!	L'alba!
+Виклик здолано!	Challenge complete!	Wyzwanie ukończone!	Herausforderung gemeistert!	Défi relevé !	¡Desafío superado!	Sfida superata!
+Нечисть згоріла в перших променях	The unclean burned in the first rays	Nieczyste siły spłonęły w pierwszych promieniach	Die Unholde verbrannten im ersten Licht	Les créatures ont brûlé aux premiers rayons	Los seres impuros ardieron con los primeros rayos	Le creature sono arse ai primi raggi
+Лівий стік	Left stick	Lewa gałka	Linker Stick	Stick gauche	Stick izquierdo	Levetta sinistra
+Палець ліворуч	Left thumb	Lewy kciuk	Linker Daumen	Pouce gauche	Pulgar izquierdo	Pollice sinistro
+Пробіл	Space	Spacja	Leertaste	Espace	Espacio	Spazio
+Лівий Shift	Left Shift	Lewy Shift	Linke Umschalttaste	Maj gauche	Mayús izquierda	Maiusc sinistro
+Правий Shift	Right Shift	Prawy Shift	Rechte Umschalttaste	Maj droite	Mayús derecha	Maiusc destro
+Стрілка вгору	Up Arrow	Strzałka w górę	Pfeil hoch	Flèche haut	Flecha arriba	Freccia su
+Стрілка вниз	Down Arrow	Strzałka w dół	Pfeil runter	Flèche bas	Flecha abajo	Freccia giù
+Стрілка вліво	Left Arrow	Strzałka w lewo	Pfeil links	Flèche gauche	Flecha izquierda	Freccia sinistra
+Стрілка вправо	Right Arrow	Strzałka w prawo	Pfeil rechts	Flèche droite	Flecha derecha	Freccia destra
+Ще не час помирати	Not your time to die yet	Jeszcze nie czas umierać	Noch ist es nicht Zeit zu sterben	Ce n'est pas encore l'heure de mourir	Aún no es hora de morir	Non è ancora ora di morire
+Рівень {0}	Level {0}	Poziom {0}	Stufe {0}	Niveau {0}	Nivel {0}	Livello {0}
+Шкода {0:0} » {1:0}	Damage {0:0} » {1:0}	Obrażenia {0:0} » {1:0}	Schaden {0:0} » {1:0}	Dégâts {0:0} » {1:0}	Daño {0:0} » {1:0}	Danni {0:0} » {1:0}
++{0} до кількості	+{0} more	+{0} do liczby	+{0} Anzahl	+{0} en nombre	+{0} en cantidad	+{0} di numero
++{0:0}% площі	+{0:0}% area	+{0:0}% obszaru	+{0:0} % Fläche	+{0:0} % de zone	+{0:0} % de área	+{0:0}% area
+На {0:0}% частіше	{0:0}% more often	O {0:0}% częściej	{0:0} % öfter	{0:0} % plus souvent	Un {0:0} % más a menudo	Il {0:0}% più spesso
+Пробиває ворогів: {0}	Pierces enemies: {0}	Przebija wrogów: {0}	Durchdringt Feinde: {0}	Transperce des ennemis : {0}	Atraviesa enemigos: {0}	Trapassa nemici: {0}
+Діє довше	Lasts longer	Działa dłużej	Wirkt länger	Dure plus longtemps	Dura más	Dura di più
++{0:0.0}% швидкості	+{0:0.0}% speed	+{0:0.0}% szybkości	+{0:0.0} % Tempo	+{0:0.0} % de vitesse	+{0:0.0} % de velocidad	+{0:0.0}% velocità
++{0:0}% площі ударів	+{0:0}% attack area	+{0:0}% obszaru ataków	+{0:0} % Angriffsfläche	+{0:0} % de zone d'attaque	+{0:0} % de área de ataque	+{0:0}% area d'attacco
+Голіруч	Bare Hands	Gołymi rękami	Mit bloßen Händen	À mains nues	Sin armas	A mani nude
+Протриматися 2:30	Survive 2:30	Przetrwaj 2:30	Überlebe 2:30	Survivre 2:30	Sobrevive 2:30	Resisti 2:30
+Жодної зброї. Лише ноги, ривок і світло ліхтарів.	No weapons. Only your legs, your dash and lantern light.	Żadnej broni. Tylko nogi, zryw i światło latarni.	Keine Waffen. Nur Beine, Sprint und Laternenlicht.	Aucune arme. Tes jambes, ta ruée et la lueur des lanternes.	Sin armas. Solo piernas, impulso y la luz de los faroles.	Nessuna arma. Solo gambe, scatto e la luce delle lanterne.
+Ліхтарна варта	Lantern Watch	Straż latarni	Laternenwache	La garde des lanternes	Guardia de los faroles	Guardia delle lanterne
+Засвітити всі 6 ліхтарів за 1:15	Light all 6 lanterns in 1:15	Zapal 6 latarni w 1:15	Alle 6 Laternen in 1:15 entzünden	Allumer les 6 lanternes en 1:15	Enciende los 6 faroles en 1:15	Accendi le 6 lanterne in 1:15
+Ліс великий, а часу обмаль.	The forest is vast and time is short.	Las jest wielki, a czasu mało.	Der Wald ist groß, die Zeit ist knapp.	La forêt est vaste et le temps manque.	El bosque es grande y el tiempo escaso.	Il bosco è grande e il tempo è poco.
+Важкі чоботи	Heavy Boots	Ciężkie buty	Schwere Stiefel	Bottes lourdes	Botas pesadas	Stivali pesanti
+Протриматися 5:00	Survive 5:00	Przetrwaj 5:00	Überlebe 5:00	Survivre 5:00	Sobrevive 5:00	Resisti 5:00
+Ривка немає. Думай наперед.	No dash. Think ahead.	Bez zrywu. Myśl z wyprzedzeniem.	Kein Sprint. Denk voraus.	Pas de ruée. Anticipe.	Sin impulso. Piensa por adelantado.	Niente scatto. Pensa in anticipo.
+Одна зброя	One Weapon	Jedna broń	Eine Waffe	Une seule arme	Una sola arma	Una sola arma
+Нової зброї не буде. Бережи ту, що маєш.	No new weapons. Cherish the one you have.	Nowej broni nie będzie. Dbaj o tę, którą masz.	Keine neuen Waffen. Hüte die, die du hast.	Aucune nouvelle arme. Prends soin de la tienne.	No habrá armas nuevas. Cuida la que tienes.	Nessuna nuova arma. Abbi cura di quella che hai.
+Кришталеве серце	Crystal Heart	Kryształowe serce	Kristallherz	Cœur de cristal	Corazón de cristal	Cuore di cristallo
+Протриматися 3:30	Survive 3:30	Przetrwaj 3:30	Überlebe 3:30	Survivre 3:30	Sobrevive 3:30	Resisti 3:30
+Чверть здоров'я, і ніщо не лікує.	A quarter of your health, and nothing heals.	Ćwierć zdrowia i nic nie leczy.	Ein Viertel Leben, und nichts heilt.	Un quart de vie, et rien ne soigne.	Un cuarto de vida y nada cura.	Un quarto di salute e niente cura.
+Дев'ятий вал	The Ninth Wave	Dziewiąta fala	Die neunte Welle	La neuvième vague	La novena ola	La nona onda
+Здолати 2000 за 4:00	Defeat 2000 in 4:00	Pokonaj 2000 w 4:00	2000 in 4:00 besiegen	Vaincre 2000 ennemis en 4:00	Derrota a 2000 en 4:00	Sconfiggi 2000 nemici in 4:00
+Нечисті вдвічі більше, досвіду теж.	Twice the foes, more experience too.	Dwa razy więcej wrogów i więcej doświadczenia.	Doppelt so viele Feinde, auch mehr Erfahrung.	Deux fois plus d'ennemis, et plus d'expérience.	El doble de enemigos y más experiencia.	Il doppio dei nemici e più esperienza.
+Золота лихоманка	Gold Rush	Gorączka złota	Goldrausch	Ruée vers l'or	Fiebre del oro	Febbre dell'oro
+Зібрати 300 монет за 4:00	Collect 300 coins in 4:00	Zbierz 300 monet w 4:00	300 Münzen in 4:00 sammeln	Ramasser 300 pièces en 4:00	Reúne 300 monedas en 4:00	Raccogli 300 monete in 4:00
+Монети сиплються щедро, та їх треба встигнути підібрати.	Coins pour freely, if you can reach them in time.	Monety sypią się hojnie, ale trzeba zdążyć je zebrać.	Münzen regnen reichlich, du musst sie nur rechtzeitig holen.	Les pièces pleuvent, encore faut-il les ramasser à temps.	Llueven monedas, pero hay que llegar a tiempo.	Le monete abbondano, ma bisogna raccoglierle in tempo.
+Сліпа ніч	Blind Night	Ślepa noc	Blinde Nacht	Nuit aveugle	Noche ciega	Notte cieca
+Ліхтар ледь жевріє, місяць сховався.	Your lantern barely glows and the moon is hidden.	Latarnia ledwo się tli, księżyc się schował.	Die Laterne glimmt nur, der Mond ist verborgen.	Ta lanterne vacille et la lune se cache.	El farol apenas brilla y la luna se ha escondido.	La lanterna brilla appena e la luna è nascosta.
+Крила ночі	Wings of Night	Skrzydła nocy	Schwingen der Nacht	Ailes de la nuit	Alas de la noche	Ali della notte
+Протриматися 4:00	Survive 4:00	Przetrwaj 4:00	Überlebe 4:00	Survivre 4:00	Sobrevive 4:00	Resisti 4:00
+Самі нічниці: безліч, прудкі й невтомні.	Only nightwings: countless, quick and tireless.	Same nocnice: niezliczone, szybkie i niestrudzone.	Nur Nachtschwingen: zahllos, flink und unermüdlich.	Rien que des ailes-de-nuit : innombrables et infatigables.	Solo alanoches: incontables, veloces e incansables.	Solo alanotte: innumerevoli, veloci e instancabili.
+Вовча ніч	Wolf Night	Wilcza noc	Wolfsnacht	Nuit des loups	Noche de lobos	Notte dei lupi
+Здолати двох ватажків	Defeat two chieftains	Pokonaj dwóch hersztów	Zwei Anführer besiegen	Vaincre deux chefs	Derrota a dos caudillos	Sconfiggi due capi
+Ліс належить вовкулакам. Слухай виття.	The forest belongs to werewolves. Heed the howling.	Las należy do wilkołaków. Słuchaj wycia.	Der Wald gehört den Werwölfen. Achte auf das Heulen.	La forêt appartient aux loups-garous. Écoute les hurlements.	El bosque es de los hombres lobo. Escucha los aullidos.	Il bosco è dei lupi mannari. Ascolta gli ululati.
+Коротка ніч	Short Night	Krótka noc	Kurze Nacht	Nuit courte	Noche corta	Notte breve
+Дожити до світанку	Live to see the dawn	Dożyj świtu	Bis zum Morgen überleben	Vivre jusqu'à l'aube	Vive hasta el amanecer	Vivi fino all'alba
+Уся ніч разом із Вієм удвічі швидше.	The whole night, Viy included, at double speed.	Cała noc razem z Wijem, dwa razy szybciej.	Die ganze Nacht samt Wij, doppelt so schnell.	Toute la nuit, Viï compris, deux fois plus vite.	Toda la noche, con Viy incluido, al doble de velocidad.	Tutta la notte, Vij compreso, a velocità doppia.
+Три голови	Three Heads	Trzy głowy	Drei Häupter	Trois têtes	Tres cabezas	Tre teste
+Здолати Ватажка, Мару та Вія	Defeat the Chieftain, Mara and Viy	Pokonaj Herszta, Marę i Wija	Anführer, Mara und Wij besiegen	Vaincre le Chef, Mara et Viï	Derrota al Caudillo, a Mara y a Viy	Sconfiggi il Capo, Mara e Vij
+Боси один за одним. На початку — 9 карток.	Bosses one after another. You start with 9 cards.	Boss za bossem. Na początku 9 kart.	Boss auf Boss. Du beginnst mit 9 Karten.	Les boss s'enchaînent. Tu commences avec 9 cartes.	Un jefe tras otro. Empiezas con 9 cartas.	Un boss dopo l'altro. Inizi con 9 carte.
+ЛІХТАРНИК	LAMPLIGHTER	LATARNIK	LATERNENMANN	L'ALLUMEUR	EL FAROLERO	IL LAMPIONAIO
+Ніч довга. Не дай вогню згаснути.	The night is long. Don't let the fire die.	Noc jest długa. Nie daj ogniowi zgasnąć.	Die Nacht ist lang. Lass das Feuer nicht erlöschen.	La nuit est longue. Ne laisse pas mourir le feu.	La noche es larga. No dejes morir el fuego.	La notte è lunga. Non lasciar morire il fuoco.
+Вирушити в ніч	Enter the Night	Wyrusz w noc	In die Nacht ziehen	Partir dans la nuit	Salir a la noche	Entra nella notte
+Виклики	Challenges	Wyzwania	Herausforderungen	Défis	Desafíos	Sfide
+Налаштування	Settings	Ustawienia	Einstellungen	Réglages	Ajustes	Impostazioni
+Вийти	Quit	Wyjdź	Beenden	Quitter	Salir	Esci
+Покликати: {0}	Recruit: {0}	Przywołaj: {0}	Anheuern: {0}	Recruter : {0}	Reclutar: {0}	Recluta: {0}
+Звичайна ніч	Ordinary night	Zwykła noc	Gewöhnliche Nacht	Nuit ordinaire	Noche normal	Notte normale
+Темрява {0}: +{1:0}% монет	Darkness {0}: +{1:0}% coins	Mrok {0}: +{1:0}% monet	Finsternis {0}: +{1:0} % Münzen	Ténèbres {0} : +{1:0} % de pièces	Oscuridad {0}: +{1:0} % de monedas	Oscurità {0}: +{1:0}% monete
+Перша ніч попереду	Your first night awaits	Pierwsza noc przed tobą	Die erste Nacht liegt vor dir	Ta première nuit t'attend	Tu primera noche te espera	La prima notte ti attende
+Ночей: {0}   Світанків: {1}   Викликів: {2}/{3}	Nights: {0}   Dawns: {1}   Challenges: {2}/{3}	Noce: {0}   Świty: {1}   Wyzwania: {2}/{3}	Nächte: {0}   Morgen: {1}   Herausforderungen: {2}/{3}	Nuits : {0}   Aubes : {1}   Défis : {2}/{3}	Noches: {0}   Amaneceres: {1}   Desafíos: {2}/{3}	Notti: {0}   Albe: {1}   Sfide: {2}/{3}
+Безкінечна: {0}	Endless: {0}	Bez końca: {0}	Endlos: {0}	Sans fin : {0}	Sin fin: {0}	Senza fine: {0}
+Те, що здобуто вночі, лишається назавжди	What is won at night stays forever	Co zdobyte nocą, zostaje na zawsze	Was nachts errungen wird, bleibt für immer	Ce qui est gagné la nuit reste pour toujours	Lo ganado de noche se queda para siempre	Ciò che si conquista di notte resta per sempre
+Назад	Back	Wróć	Zurück	Retour	Volver	Indietro
+Досить	Maxed	Maks.	Maximum	Maximum	Máximo	Massimo
+{0} монет	{0} coins	{0} monet	{0} Münzen	{0} pièces	{0} monedas	{0} monete
+{0} з {1}	{0} of {1}	{0} z {1}	{0} von {1}	{0} sur {1}	{0} de {1}	{0} di {1}
+Здолано	Done	Ukończone	Geschafft	Réussi	Superado	Superata
+Обирати за мене надалі	Pick for me from now on	Wybieraj za mnie	Ab jetzt für mich wählen	Choisir à ma place	Elegir por mí en adelante	Scegli tu per me
+Дарунки: {0}	Gifts: {0}	Dary: {0}	Gaben: {0}	Dons : {0}	Regalos: {0}	Doni: {0}
+Останній дарунок	Last gift	Ostatni dar	Letzte Gabe	Dernier don	Último regalo	Ultimo dono
+Скриня	Chest	Skrzynia	Truhe	Coffre	Cofre	Forziere
+Інші картки: {0}	Redraw cards: {0}	Inne karty: {0}	Andere Karten: {0}	Autres cartes : {0}	Otras cartas: {0}	Altre carte: {0}
+Нова зброя	New weapon	Nowa broń	Neue Waffe	Nouvelle arme	Arma nueva	Nuova arma
+Пара: {0}	Pair: {0}	Para: {0}	Paar: {0}	Paire : {0}	Pareja: {0}	Coppia: {0}
+Пробудження	Awakening	Przebudzenie	Erwachen	Éveil	Despertar	Risveglio
+Нова річ	New item	Nowy przedmiot	Neuer Gegenstand	Nouvel objet	Objeto nuevo	Nuovo oggetto
+Монети	Coins	Monety	Münzen	Pièces	Monedas	Monete
++25 монет	+25 coins	+25 monet	+25 Münzen	+25 pièces	+25 monedas	+25 monete
+Перепочинок	Respite	Wytchnienie	Atempause	Répit	Respiro	Tregua
++40 здоров'я	+40 health	+40 zdrowia	+40 Leben	+40 de vie	+40 de vida	+40 salute
+Далі	Continue	Dalej	Weiter	Continuer	Continuar	Continua
+Закінчити ніч	End the night	Zakończ noc	Nacht beenden	Finir la nuit	Terminar la noche	Termina la notte
+{0} — рух	{0}: move	{0}: ruch	{0}: bewegen	{0} : bouger	{0}: mover	{0}: muovi
+Кнопка праворуч — ривок	Right button: dash	Prawy przycisk: zryw	Rechter Knopf: Sprint	Bouton droit : ruée	Botón derecho: impulso	Pulsante destro: scatto
+{0} — ривок	{0}: dash	{0}: zryw	{0}: Sprint	{0} : ruée	{0}: impulso	{0}: scatto
+1, 2, 3 — картки	1, 2, 3: cards	1, 2, 3: karty	1, 2, 3: Karten	1, 2, 3 : cartes	1, 2, 3: cartas	1, 2, 3: carte
+Ще одна ніч	Another night	Jeszcze jedna noc	Noch eine Nacht	Encore une nuit	Otra noche	Un'altra notte
+Час вийшов	Time's up	Czas minął	Die Zeit ist um	Temps écoulé	Se acabó el tiempo	Tempo scaduto
+Ще не цього разу	Not this time	Nie tym razem	Diesmal noch nicht	Pas cette fois	Esta vez no	Non stavolta
+Новий рекорд	New record	Nowy rekord	Neuer Rekord	Nouveau record	Nuevo récord	Nuovo record
+Найдовша ніч	Longest night yet	Najdłuższa noc	Längste Nacht bisher	Ta plus longue nuit	Tu noche más larga	La notte più lunga
+Вогонь згас	The fire went out	Ogień zgasł	Das Feuer ist erloschen	Le feu s'est éteint	El fuego se apagó	Il fuoco si è spento
+Вистояно: {0}	Survived: {0}	Przetrwano: {0}	Überlebt: {0}	Survécu : {0}	Tiempo: {0}	Resistito: {0}
+Рівень: {0}	Level: {0}	Poziom: {0}	Stufe: {0}	Niveau : {0}	Nivel: {0}	Livello: {0}
+Нечисті подолано: {0}	Foes defeated: {0}	Pokonani wrogowie: {0}	Besiegte Feinde: {0}	Ennemis vaincus : {0}	Enemigos derrotados: {0}	Nemici sconfitti: {0}
+Босів: {0}	Bosses: {0}	Bossowie: {0}	Bosse: {0}	Boss : {0}	Jefes: {0}	Boss: {0}
+Темрява: {0}	Darkness: {0}	Mrok: {0}	Finsternis: {0}	Ténèbres : {0}	Oscuridad: {0}	Oscurità: {0}
+Відкрито темнішу ніч	A darker night unlocked	Odblokowano mroczniejszą noc	Dunklere Nacht freigeschaltet	Nuit plus sombre débloquée	Noche más oscura desbloqueada	Notte più buia sbloccata
+Нагорода: {0} монет	Reward: {0} coins	Nagroda: {0} monet	Belohnung: {0} Münzen	Récompense : {0} pièces	Recompensa: {0} monedas	Ricompensa: {0} monete
+Хто скільки накоїв	Damage dealt by	Kto ile narobił	Wer wie viel anrichtete	Qui a fait quoi	Quién hizo cuánto	Chi ha fatto cosa
+Ще спроба	Try again	Jeszcze raz	Noch ein Versuch	Réessayer	Otro intento	Riprova
+Звук	Sound	Dźwięk	Ton	Son	Sonido	Audio
+Загальна гучність	Master volume	Głośność ogólna	Gesamtlautstärke	Volume général	Volumen general	Volume generale
+Музика	Music	Muzyka	Musik	Musique	Música	Musica
+Звуки	Effects	Efekty	Effekte	Effets	Efectos	Effetti
+Графіка	Graphics	Grafika	Grafik	Graphismes	Gráficos	Grafica
+Повний екран	Fullscreen	Pełny ekran	Vollbild	Plein écran	Pantalla completa	Schermo intero
+Роздільність	Resolution	Rozdzielczość	Auflösung	Résolution	Resolución	Risoluzione
+Якість	Quality	Jakość	Qualität	Qualité	Calidad	Qualità
+Низька	Low	Niska	Niedrig	Basse	Baja	Bassa
+Середня	Medium	Średnia	Mittel	Moyenne	Media	Media
+Висока	High	Wysoka	Hoch	Haute	Alta	Alta
+Вертикальна синхронізація	Vertical sync	Synchronizacja pionowa	Vertikale Synchronisation	Synchronisation verticale	Sincronización vertical	Sincronizzazione verticale
+Межа кадрів	Frame limit	Limit klatek	Bildratenlimit	Limite d'images	Límite de fotogramas	Limite fotogrammi
+За монітором	Match display	Jak monitor	Wie Monitor	Selon l'écran	Según monitor	Come il monitor
+Без межі	Unlimited	Bez limitu	Unbegrenzt	Illimité	Sin límite	Illimitato
+Яскравість	Brightness	Jasność	Helligkeit	Luminosité	Brillo	Luminosità
+Лічильник кадрів	FPS counter	Licznik klatek	FPS-Anzeige	Compteur d'images	Contador de FPS	Contatore FPS
+Гра	Game	Gra	Spiel	Jeu	Juego	Gioco
+Мова	Language	Język	Sprache	Langue	Idioma	Lingua
+Трясіння екрана	Screen shake	Wstrząsy ekranu	Bildschirmwackeln	Tremblement de l'écran	Temblor de pantalla	Tremolio dello schermo
+Розмір панелей у грі	HUD size	Rozmiar paneli w grze	Größe der Anzeigen	Taille de l'interface	Tamaño del HUD	Dimensione dell'HUD
+Цифри шкоди	Damage numbers	Liczby obrażeń	Schadenszahlen	Chiffres de dégâts	Números de daño	Numeri dei danni
+Спалахи від ударів	Hit flashes	Błyski trafień	Trefferblitze	Éclairs d'impact	Destellos de golpe	Lampi dei colpi
+Стрілки до ліхтарів і босів	Arrows to lanterns and bosses	Strzałki do latarni i bossów	Pfeile zu Laternen und Bossen	Flèches vers lanternes et boss	Flechas a faroles y jefes	Frecce verso lanterne e boss
+Пауза, коли гра у фоні	Pause in background	Pauza w tle	Pause im Hintergrund	Pause en arrière-plan	Pausa en segundo plano	Pausa in background
+Автовибір карток (безкінечна ніч)	Auto-pick cards (endless night)	Autowybór kart (noc bez końca)	Karten automatisch wählen (endlose Nacht)	Choix auto des cartes (nuit sans fin)	Elegir cartas solo (noche sin fin)	Scelta automatica carte (notte senza fine)
+Керування	Controls	Sterowanie	Steuerung	Commandes	Controles	Comandi
+Вгору	Up	W górę	Hoch	Haut	Arriba	Su
+Вниз	Down	W dół	Runter	Bas	Abajo	Giù
+Вліво	Left	W lewo	Links	Gauche	Izquierda	Sinistra
+Вправо	Right	W prawo	Rechts	Droite	Derecha	Destra
+Ривок	Dash	Zryw	Sprint	Ruée	Impulso	Scatto
+Пауза	Pause	Pauza	Pause	Pause	Pausa	Pausa
+Інші картки	Redraw cards	Inne karty	Andere Karten	Autres cartes	Otras cartas	Altre carte
+Вібрація геймпада	Gamepad vibration	Wibracje pada	Controller-Vibration	Vibration de la manette	Vibración del mando	Vibrazione del controller
+Повернути типові клавіші	Restore default keys	Przywróć domyślne klawisze	Standardtasten wiederherstellen	Rétablir les touches par défaut	Restaurar teclas	Ripristina i tasti
+Типові налаштування	Default settings	Ustawienia domyślne	Standardeinstellungen	Réglages par défaut	Ajustes predeterminados	Impostazioni predefinite
+Готово	Done	Gotowe	Fertig	Terminé	Listo	Fatto
+Так	On	Tak	An	Oui	Sí	Sì
+Ні	Off	Nie	Aus	Non	No	No
+Натисни клавішу...	Press a key...	Naciśnij klawisz...	Taste drücken...	Appuie sur une touche...	Pulsa una tecla...	Premi un tasto...
+Типова	Default	Domyślna	Standard	Par défaut	Predeterminada	Predefinita
+Точно стерти? Натисни ще раз	Really erase? Press again	Na pewno? Naciśnij jeszcze raz	Wirklich löschen? Noch mal drücken	Vraiment effacer ? Appuie encore	¿Seguro? Pulsa otra vez	Sicuro? Premi di nuovo
+Стерти весь прогрес	Erase all progress	Usuń cały postęp	Fortschritt löschen	Effacer la progression	Borrar todo el progreso	Cancella i progressi
+Його світло сповільнює нечисть і знімає чари	Its light slows the unclean and lifts spells	Jej światło spowalnia nieczyste siły i zdejmuje uroki	Ihr Licht bremst die Unholde und löst Zauber	Sa lumière ralentit les créatures et lève les sorts	Su luz frena a los seres impuros y disipa hechizos	La sua luce rallenta le creature e scioglie gli incantesimi
+Темний ліс	Dark Forest	Ciemny las	Dunkler Wald	Forêt sombre	Bosque oscuro	Foresta oscura
+Звідси все починається	Where it all begins	Tu wszystko się zaczyna	Hier beginnt alles	C'est ici que tout commence	Aquí empieza todo	Qui comincia tutto
+Тіні, упирі та вовкулаки. Земля тверда, стежки знайомі.	Shades, upyrs and werewolves. Firm ground, familiar paths.	Cienie, upiory i wilkołaki. Twarda ziemia, znajome ścieżki.	Schatten, Upyre und Werwölfe. Fester Boden, vertraute Pfade.	Ombres, oupyrs et loups-garous. Sol ferme, sentiers connus.	Sombras, upyres y hombres lobo. Suelo firme, sendas conocidas.	Ombre, upyr e lupi mannari. Terreno solido, sentieri noti.
+Чорне болото	Black Swamp	Czarne bagno	Schwarzer Sumpf	Marais noir	Pantano negro	Palude nera
+Трясовина сповільнює, п'явки труять	The mire slows you, leeches poison	Trzęsawisko spowalnia, pijawki trują	Der Morast bremst, Egel vergiften	Le bourbier ralentit, les sangsues empoisonnent	El cieno te frena, las sanguijuelas envenenan	La melma rallenta, le sanguisughe avvelenano
+П'явки труять, потопельники тягнуть у твань. Обходь трясовину.	Leeches poison, the drowned drag you down. Walk around the mire.	Pijawki trują, topielcy ciągną w błoto. Omijaj trzęsawisko.	Egel vergiften, Ertrunkene ziehen dich hinab. Meide den Morast.	Les sangsues empoisonnent, les noyés t'entraînent. Contourne le bourbier.	Las sanguijuelas envenenan, los ahogados te arrastran. Rodea el cieno.	Le sanguisughe avvelenano, gli annegati ti trascinano giù. Aggira la melma.
+Крижані Карпати	Frozen Carpathians	Lodowe Karpaty	Eisige Karpaten	Carpates gelées	Cárpatos helados	Carpazi ghiacciati
+П'ять доторків холоду — і ти замерз	Five touches of cold and you freeze	Pięć dotknięć mrozu i zamarzasz	Fünf Berührungen der Kälte, und du erfrierst	Cinq touches de froid et tu gèles	Cinco toques de frío y te congelas	Cinque tocchi di gelo e sei congelato
+Крижаники б'ють здалеку, завірюхи морозять. На льоду ковзко.	Frostlings strike from afar, blizzards chill. Ice is slippery.	Lodowce biją z daleka, zawieje mrożą. Na lodzie jest ślisko.	Frostlinge treffen von fern, Schneewirbel kühlen dich aus. Eis ist glatt.	Les givrelins frappent de loin, les bourrasques glacent. La glace glisse.	Los gélidos golpean de lejos, las ventiscas hielan. El hielo resbala.	I gelidi colpiscono da lontano, le bufere gelano. Il ghiaccio è scivoloso.
+Пекельне згарище	Infernal Ashes	Piekielne pogorzelisko	Höllische Brandstätte	Cendres infernales	Cenizas infernales	Ceneri infernali
+Ривок збиває полум'я	A dash puts out the flames	Zryw gasi płomienie	Ein Sprint löscht die Flammen	Une ruée éteint les flammes	Un impulso apaga las llamas	Uno scatto spegne le fiamme
+Чорти підпалюють, відьми проклинають, попелюхи вибухають. Лава пече всіх.	Devils ignite, witches curse, cinderlings explode. Lava burns everyone.	Czarty podpalają, wiedźmy przeklinają, popielce wybuchają. Lawa parzy wszystkich.	Teufel zünden, Hexen fluchen, Aschlinge explodieren. Lava verbrennt alle.	Les diables enflamment, les sorcières maudissent, les cendrelins explosent. La lave brûle tout le monde.	Los diablos incendian, las brujas maldicen, los cenicios estallan. La lava quema a todos.	I diavoli incendiano, le streghe maledicono, i ceneriti esplodono. La lava brucia tutti.
+Отрута	Poison	Trucizna	Gift	Poison	Veneno	Veleno
+Відбирає здоров'я, лікування вдвічі слабше	Drains health, healing is halved	Odbiera zdrowie, leczenie o połowę słabsze	Raubt Leben, Heilung wirkt nur halb	Draine la santé, soins réduits de moitié	Quita salud, la curación rinde la mitad	Toglie salute, le cure valgono la metà
+Твань	Mire	Błoto	Morast	Bourbe	Cieno	Melma
+Ноги грузнуть: швидкість на третину менша	Feet sink: a third slower	Nogi grzęzną: prędkość o jedną trzecią mniejsza	Die Füße sinken ein: ein Drittel langsamer	Les pieds s'enlisent : un tiers plus lent	Los pies se hunden: un tercio más lento	I piedi affondano: un terzo più lento
+Холод	Chill	Mróz	Kälte	Froid	Frío	Gelo
+Сповільнює тебе й зброю. П'ять доторків — і ти замерз	Slows you and your weapons. Five touches and you freeze	Spowalnia ciebie i broń. Pięć dotknięć i zamarzasz	Bremst dich und deine Waffen. Fünf Berührungen, und du erfrierst	Ralentit toi et tes armes. Cinq touches et tu gèles	Te frena a ti y a tus armas. Cinco toques y te congelas	Rallenta te e le armi. Cinque tocchi e sei congelato
+Опік	Burn	Oparzenie	Brand	Brûlure	Quemadura	Ustione
+Пече, доки не збити полум'я ривком	Burns until you dash the flames out	Pali, dopóki nie ugasisz płomieni zrywem	Brennt, bis ein Sprint die Flammen löscht	Brûle jusqu'à ce qu'une ruée l'éteigne	Quema hasta que la apagues con un impulso	Brucia finché non la spegni con uno scatto
+Прокляття	Curse	Klątwa	Fluch	Malédiction	Maldición	Maledizione
+Зброя б'є на третину слабше	Weapons hit a third weaker	Broń bije o jedną trzecią słabiej	Waffen treffen um ein Drittel schwächer	Les armes frappent un tiers moins fort	Las armas golpean un tercio más débil	Le armi colpiscono un terzo più piano
+Тінь тих, хто заблукав і не повернувся. Бере числом.	The shade of those who got lost and never returned. Wins by numbers.	Cień tych, którzy zabłądzili i nie wrócili. Bierze liczbą.	Der Schatten jener, die sich verirrten und nie heimkehrten. Siegt durch Überzahl.	L'ombre de ceux qui se sont perdus sans jamais revenir. Gagne par le nombre.	La sombra de quienes se perdieron y no volvieron. Vence por número.	L'ombra di chi si è perso e non è tornato. Vince col numero.
+Літає хвилями, влучити важко. Не ганяйся — чекай.	Flies in waves and is hard to hit. Don't chase it, wait.	Lata falami, trudno trafić. Nie goń, czekaj.	Fliegt in Wellen und ist schwer zu treffen. Jag ihr nicht nach, warte.	Vole en ondulant, difficile à toucher. Ne la poursuis pas, attends.	Vuela en ondas y cuesta acertarle. No la persigas, espera.	Vola a onde ed è difficile da colpire. Non inseguirla, aspetta.
+Повільний, та б'є боляче. Не давай загнати себе в кут.	Slow, but hits hard. Don't let it corner you.	Powolny, ale bije mocno. Nie daj się zapędzić w kąt.	Langsam, aber schlägt hart zu. Lass dich nicht in die Enge treiben.	Lent, mais frappe fort. Ne te laisse pas acculer.	Lento, pero pega fuerte. No dejes que te acorrale.	Lento, ma picchia forte. Non farti mettere all'angolo.
+Тримається осторонь і плюється отрутою.	Keeps its distance and spits poison.	Trzyma się z daleka i pluje trucizną.	Hält Abstand und spuckt Gift.	Garde ses distances et crache du poison.	Se mantiene lejos y escupe veneno.	Resta a distanza e sputa veleno.
+Завмирає на мить — і стрибає. Відходь убік, а не назад.	Freezes for a moment, then leaps. Step aside, not back.	Zamiera na chwilę i skacze. Odejdź w bok, nie do tyłu.	Erstarrt kurz und springt dann. Weich zur Seite aus, nicht zurück.	Se fige un instant, puis bondit. Écarte-toi, ne recule pas.	Se queda quieto un instante y salta. Apártate a un lado, no hacia atrás.	Si blocca un attimo, poi balza. Spostati di lato, non indietro.
+Стрибає тричі поспіль, тоді виє й кличе зграю.	Leaps three times in a row, then howls for the pack.	Skacze trzy razy z rzędu, potem wyje i wzywa watahę.	Springt dreimal hintereinander, dann ruft sein Geheul das Rudel.	Bondit trois fois de suite, puis hurle pour appeler la meute.	Salta tres veces seguidas, luego aúlla y llama a la manada.	Balza tre volte di fila, poi ulula e chiama il branco.
+Зникає й з'являється за спиною. Її вогні проклинають.	Vanishes and appears behind you. Her lights curse.	Znika i pojawia się za plecami. Jej ognie przeklinają.	Verschwindet und taucht hinter dir auf. Ihre Lichter verfluchen.	Disparaît et surgit dans ton dos. Ses feux maudissent.	Desaparece y surge a tu espalda. Sus luces maldicen.	Svanisce e riappare alle tue spalle. Le sue luci maledicono.
+Коли підіймаються повіки, не стій перед його очима.	When the eyelids rise, don't stand before his eyes.	Gdy unoszą się powieki, nie stój przed jego oczami.	Wenn sich die Lider heben, steh nicht vor seinen Augen.	Quand ses paupières se lèvent, ne reste pas devant ses yeux.	Cuando se alcen sus párpados, no estés ante sus ojos.	Quando le palpebre si alzano, non stare davanti ai suoi occhi.
+П'явка	Leech	Pijawka	Egel	Sangsue	Sanguijuela	Sanguisuga
+Слабка, та отрута від кожного укусу додається.	Weak, but the poison of every bite adds up.	Słaba, ale trucizna z każdego ukąszenia się sumuje.	Schwach, doch das Gift jedes Bisses summiert sich.	Faible, mais le poison de chaque morsure s'accumule.	Débil, pero el veneno de cada mordisco se acumula.	Debole, ma il veleno di ogni morso si accumula.
+Потопельник	Drowned One	Topielec	Ertrunkener	Noyé	Ahogado	Annegato
+Хапає мокрими руками й тягне в твань.	Grabs with wet hands and drags you into the mire.	Chwyta mokrymi rękami i wciąga w błoto.	Packt mit nassen Händen und zieht dich in den Morast.	T'agrippe de ses mains mouillées et te tire dans la bourbe.	Agarra con manos mojadas y te arrastra al cieno.	Afferra con mani bagnate e ti trascina nella melma.
+Крижаник	Frostling	Lodowiec	Frostling	Givrelin	Gélido	Gelido
+Кидає крижані скалки здалеку. Підбігай по черзі.	Throws ice shards from afar. Rush them one at a time.	Z daleka rzuca odłamkami lodu. Podbiegaj do nich po kolei.	Wirft Eissplitter aus der Ferne. Nimm sie dir einzeln vor.	Lance des éclats de glace de loin. Fonce sur eux un par un.	Lanza esquirlas de hielo de lejos. Ve a por ellos uno a uno.	Lancia schegge di ghiaccio da lontano. Affrontali uno alla volta.
+Завірюха	Blizzard Wisp	Zawieja	Schneewirbel	Bourrasque	Ventisca	Bufera
+Кожен дотик — два кроки до того, щоб замерзнути.	Every touch is two steps closer to freezing.	Każde dotknięcie to dwa kroki do zamarznięcia.	Jede Berührung bringt dich dem Erfrieren zwei Schritte näher.	Chaque contact te rapproche de deux pas du gel.	Cada toque te acerca dos pasos a congelarte.	Ogni tocco ti avvicina di due passi al congelamento.
+Чорт	Devil	Czart	Teufel	Diable	Diablo	Diavolo
+Стрибає на вила й підпалює. Ривок збиває полум'я.	Lunges with a pitchfork and sets you alight. Dash to put it out.	Rzuca się z widłami i podpala. Zryw gasi płomienie.	Springt mit der Mistgabel zu und setzt dich in Brand. Ein Sprint löscht das Feuer.	Bondit fourche en avant et t'enflamme. Une ruée éteint le feu.	Se lanza con la horca y te prende fuego. Un impulso lo apaga.	Si avventa col forcone e ti incendia. Uno scatto spegne il fuoco.
+Попелюх	Cinderling	Popielec	Aschling	Cendrelin	Cenicio	Cenerite
+Вибухає, коли гине. Нечисті поруч теж дістанеться.	Explodes when it dies. Foes nearby suffer too.	Wybucha, gdy ginie. Oberwą też stwory w pobliżu.	Explodiert beim Tod. Auch Unholde in der Nähe trifft es.	Explose en mourant. Les créatures proches trinquent aussi.	Estalla al morir. Los seres cercanos también lo sufren.	Esplode quando muore. Ne fanno le spese anche le creature vicine.
+Відьма	Witch	Wiedźma	Hexe	Sorcière	Bruja	Strega
+Літає в ступі й малює під тобою коло прокляття.	Flies in a mortar and draws a cursed circle beneath you.	Lata w moździerzu i kreśli pod tobą krąg klątwy.	Fliegt im Mörser und zeichnet einen Fluchkreis unter dich.	Vole dans un mortier et trace sous toi un cercle maudit.	Vuela en un mortero y traza bajo ti un círculo maldito.	Vola in un mortaio e traccia sotto di te un cerchio maledetto.
+Водяник	Vodianyk	Wodnik	Wodjanyk	Vodianyk	Vodianyk	Vodianyk
+Господар болота. Стрибає туди, де ти щойно стояв.	Master of the swamp. Leaps to where you just stood.	Pan bagna. Skacze tam, gdzie przed chwilą stałeś.	Herr des Sumpfes. Springt dorthin, wo du eben standest.	Maître du marais. Bondit là où tu te tenais.	Señor del pantano. Salta adonde estabas hace un instante.	Signore della palude. Balza dove eri un attimo fa.
+Хуга	Khuha the Snowstorm	Chuha, pani zamieci	Chuha, die Schneefrau	Khouha la Tempête	Juha, la Nevasca	Khuha, la Tormenta
+Мати завірюх. Крутить спіралі скалок і морозить землю.	Mother of blizzards. Spins spirals of shards and freezes the ground.	Matka zawiei. Kręci spirale odłamków i mrozi ziemię.	Mutter der Schneewirbel. Dreht Splitterspiralen und gefriert den Boden.	Mère des bourrasques. Fait tournoyer les éclats et gèle le sol.	Madre de las ventiscas. Gira espirales de esquirlas y hiela el suelo.	Madre delle bufere. Fa roteare spirali di schegge e gela il suolo.
+Змій Горинич	Zmii the Dragon	Żmij Horynycz	Drache Horynytsch	Dragon Horynytch	Dragón Horýnych	Drago Horynych
+Три голови дихають вогнем разом. Ставай між струменями.	Three heads breathe fire at once. Stand between the streams.	Trzy głowy zieją ogniem naraz. Stań między strumieniami.	Drei Köpfe speien zugleich Feuer. Stell dich zwischen die Strahlen.	Trois têtes crachent le feu ensemble. Place-toi entre les jets.	Tres cabezas escupen fuego a la vez. Colócate entre los chorros.	Tre teste sputano fuoco insieme. Mettiti tra i getti.
+Полин	Wormwood	Piołun	Wermut	Absinthe	Ajenjo	Assenzio
+Чари тримаються на 15% менше	Spells on you last 15% less	Uroki trwają 15% krócej	Zauber halten 15 % kürzer	Les sorts durent 15 % de moins	Los hechizos duran un 15 % menos	Gli incantesimi durano il 15% in meno
+Борщ	Borscht	Barszcz	Borschtsch	Bortsch	Borsch	Borsch
++25% здоров'я на одну ніч	+25% health for one night	+25% zdrowia na jedną noc	+25 % Leben für eine Nacht	+25 % de santé pour une nuit	+25 % de salud por una noche	+25% salute per una notte
+Узвар	Uzvar	Uzwar	Uswar	Ouzvar	Uzvar	Uzvar
++0,6 здоров'я за секунду на одну ніч	+0.6 health per second for one night	+0,6 zdrowia na sekundę na jedną noc	+0,6 Leben pro Sekunde für eine Nacht	+0,6 santé par seconde pour une nuit	+0,6 de salud por segundo por una noche	+0,6 salute al secondo per una notte
+Медовуха	Mead	Miód pitny	Met	Hydromel	Hidromiel	Idromele
++15% шкоди, та чари тримаються на 25% довше	+15% damage, but spells on you last 25% longer	+15% obrażeń, ale uroki trwają 25% dłużej	+15 % Schaden, aber Zauber halten 25 % länger	+15 % de dégâts, mais les sorts durent 25 % de plus	+15 % de daño, pero los hechizos duran un 25 % más	+15% danni, ma gli incantesimi durano il 25% in più
+Вареники	Varenyky	Pierogi	Warenyky	Varenyky	Varénikis	Varenyky
+Зайва картка на самому початку ночі	An extra card at the very start of the night	Dodatkowa karta na samym początku nocy	Eine zusätzliche Karte gleich zu Beginn der Nacht	Une carte de plus au tout début de la nuit	Una carta extra al comenzar la noche	Una carta in più all'inizio della notte
+Засвіти три ліхтарі, щоб відчинити браму	Light three lanterns to open the gate	Zapal trzy latarnie, by otworzyć bramę	Entzünde drei Laternen, um das Tor zu öffnen	Allume trois lanternes pour ouvrir le portail	Enciende tres faroles para abrir el portal	Accendi tre lanterne per aprire il portale
+світи: {0} з {1}	worlds: {0} of {1}	światy: {0} z {1}	Welten: {0} von {1}	mondes : {0} sur {1}	mundos: {0} de {1}	mondi: {0} di {1}
+Летить зграя!	A swarm is coming!	Nadlatuje rój!	Ein Schwarm kommt!	Une nuée arrive !	¡Viene un enjambre!	Arriva uno sciame!
+Коли стрибає — тікай з кола	When he leaps, get out of the circle	Gdy skacze, uciekaj z kręgu	Wenn er springt, raus aus dem Kreis	Quand il bondit, sors du cercle	Cuando salte, sal del círculo	Quando balza, esci dal cerchio
+Не підпускай холод п'ять разів	Don't let the cold touch you five times	Nie daj się dotknąć mrozowi pięć razy	Lass dich nicht fünfmal von der Kälte berühren	Ne laisse pas le froid te toucher cinq fois	No dejes que el frío te toque cinco veces	Non farti toccare dal gelo cinque volte
+Три голови — три полум'я. Шукай щілину	Three heads, three flames. Find the gap	Trzy głowy, trzy płomienie. Szukaj szczeliny	Drei Köpfe, drei Flammen. Such die Lücke	Trois têtes, trois flammes. Trouve la faille	Tres cabezas, tres llamas. Busca el hueco	Tre teste, tre fiamme. Cerca il varco
+Шинкар	Innkeeper	Karczmarz	Wirt	Aubergiste	Tabernero	Oste
+Кобзар	Kobzar	Kobziarz	Kobsar	Kobzar	Kobzar	Kobzar
+Брама відчинилась	The gate has opened	Brama się otworzyła	Das Tor steht offen	Le portail s'est ouvert	El portal se ha abierto	Il portale si è aperto
+Брама: {0} з {1}	Gate: {0} of {1}	Brama: {0} z {1}	Tor: {0} von {1}	Portail : {0} sur {1}	Portal: {0} de {1}	Portale: {0} di {1}
+Бос тримає браму	A boss holds the gate	Boss trzyma bramę	Ein Boss hält das Tor	Un boss tient le portail	Un jefe cierra el portal	Un boss blocca il portale
+Грузьке болото	Deep Mire	Grząskie bagno	Tiefer Morast	Marais mouvant	Cieno profundo	Palude profonda
+Чорне болото від першої хвилини. Дивись під ноги.	The Black Swamp from minute one. Watch your step.	Czarne bagno od pierwszej minuty. Patrz pod nogi.	Der Schwarze Sumpf von Beginn an. Achte auf deine Schritte.	Le Marais noir dès la première minute. Regarde où tu marches.	El Pantano negro desde el principio. Mira dónde pisas.	La Palude nera dal primo minuto. Guarda dove metti i piedi.
+Лютий мороз	Bitter Frost	Siarczysty mróz	Grimmiger Frost	Froid mordant	Helada feroz	Gelo feroce
+Крижані Карпати не пробачають зупинок.	The Frozen Carpathians don't forgive standing still.	Lodowe Karpaty nie wybaczają postojów.	Die Eisigen Karpaten verzeihen keinen Stillstand.	Les Carpates gelées ne pardonnent pas l'arrêt.	Los Cárpatos helados no perdonan las pausas.	I Carpazi ghiacciati non perdonano le soste.
+Зміїне лігво	Dragon's Lair	Żmijowe leże	Drachenhort	Antre du dragon	Guarida del dragón	Tana del drago
+Здолати Змія Горинича	Defeat Zmii the Dragon	Pokonaj Żmija Horynycza	Besiege den Drachen Horynytsch	Vaincre le dragon Horynytch	Vence al dragón Horýnych	Sconfiggi il drago Horynych
+Він прокидається на другій хвилині. На початку — 4 картки.	He wakes in the second minute. You start with 4 cards.	Budzi się w drugiej minucie. Na początku 4 karty.	Er erwacht in der zweiten Minute. Du beginnst mit 4 Karten.	Il s'éveille à la deuxième minute. 4 cartes au départ.	Despierta en el segundo minuto. Empiezas con 4 cartas.	Si sveglia al secondo minuto. Inizi con 4 carte.
+Чотири світи	Four Worlds	Cztery światy	Vier Welten	Quatre mondes	Cuatro mundos	Quattro mondi
+Побувати в усіх світах за 7:00	Visit every world within 7:00	Odwiedź wszystkie światy w 7:00	Besuche alle Welten in 7:00	Visite tous les mondes en 7:00	Visita todos los mundos en 7:00	Visita tutti i mondi in 7:00
+Брами відчиняються вже від двох ліхтарів.	Gates open after only two lanterns.	Bramy otwierają się już po dwóch latarniach.	Tore öffnen sich schon nach zwei Laternen.	Les portails s'ouvrent dès deux lanternes.	Los portales se abren con solo dos faroles.	I portali si aprono già con due lanterne.
+До шинку	To the Inn	Do karczmy	Zur Schenke	À l'auberge	A la taberna	Alla locanda
+Одразу в ніч	Straight into the Night	Prosto w noc	Gleich in die Nacht	Droit dans la nuit	Directo a la noche	Subito nella notte
+Крамниця шинкаря	Innkeeper's Shop	Sklepik karczmarza	Laden des Wirts	Boutique de l'aubergiste	Tienda del tabernero	Bottega dell'oste
+Куплене в шинку тут не діє. Нагорода — за перше виконання.	Inn purchases don't work here. Reward for the first completion only.	Zakupy z karczmy tu nie działają. Nagroda za pierwsze ukończenie.	Käufe aus der Schenke wirken hier nicht. Belohnung nur beim ersten Mal.	Les achats de l'auberge n'agissent pas ici. Récompense à la première réussite.	Lo comprado en la taberna aquí no vale. Premio solo la primera vez.	Gli acquisti della locanda qui non valgono. Premio solo la prima volta.
+Ліхтарів засвічено: {0}	Lanterns lit: {0}	Zapalone latarnie: {0}	Entzündete Laternen: {0}	Lanternes allumées : {0}	Faroles encendidos: {0}	Lanterne accese: {0}
+Світів пройдено: {0}	Worlds visited: {0}	Odwiedzone światy: {0}	Besuchte Welten: {0}	Mondes visités : {0}	Mundos visitados: {0}	Mondi visitati: {0}
+Знайдено дорогу: {0}	Path found: {0}	Znaleziono drogę: {0}	Weg gefunden: {0}	Chemin trouvé : {0}	Camino hallado: {0}	Strada trovata: {0}
+Кажуть, колись ліхтарі горіли від лісу до самих гір. Засвітиш три за ніч — і стара брама згадає дорогу.	They say lanterns once burned from the forest to the mountains. Light three in a night, and the old gate will remember the way.	Mówią, że latarnie płonęły kiedyś od lasu aż po góry. Zapal trzy jednej nocy, a stara brama przypomni sobie drogę.	Man sagt, einst brannten Laternen vom Wald bis zu den Bergen. Entzünde drei in einer Nacht, und das alte Tor erinnert sich an den Weg.	On dit que jadis les lanternes brûlaient de la forêt aux montagnes. Allumes-en trois en une nuit, et le vieux portail retrouvera le chemin.	Dicen que antaño los faroles ardían del bosque a las montañas. Enciende tres en una noche y el viejo portal recordará el camino.	Dicono che un tempo le lanterne ardevano dal bosco fino ai monti. Accendine tre in una notte e il vecchio portale ricorderà la strada.
+Одна брама веде в болото, друга в сніги, третя — туди, де горить сама земля. Скрізь тобі віддячать скринею.	One gate leads to the swamp, another to the snows, a third to where the earth itself burns. Each will repay you with a chest.	Jedna brama wiedzie na bagna, druga w śniegi, trzecia tam, gdzie płonie sama ziemia. Każda odwdzięczy się skrzynią.	Ein Tor führt in den Sumpf, eines in den Schnee, das dritte dorthin, wo die Erde selbst brennt. Jedes dankt es dir mit einer Truhe.	Un portail mène au marais, un autre aux neiges, le troisième là où la terre elle-même brûle. Chacun t'offrira un coffre.	Un portal lleva al pantano, otro a las nieves, el tercero adonde arde la propia tierra. Todos te lo pagarán con un cofre.	Un portale porta alla palude, un altro alle nevi, il terzo dove brucia la terra stessa. Ognuno ti ripagherà con un forziere.
+Стій у світлі ліхтаря, коли труїть чи пече. Нечисті чари світла не терплять.	Stand in lantern light when poison or fire bites. Unclean spells can't bear the light.	Stań w świetle latarni, gdy truje lub pali. Nieczyste uroki nie znoszą światła.	Stell dich ins Laternenlicht, wenn Gift oder Feuer quält. Unreine Zauber ertragen kein Licht.	Reste dans la lumière d'une lanterne quand le poison ou le feu te ronge. Les sorts impurs ne la supportent pas.	Quédate a la luz de un farol cuando el veneno o el fuego muerdan. Los hechizos impuros no la soportan.	Resta alla luce di una lanterna quando veleno o fuoco mordono. Gli incantesimi impuri non la sopportano.
+Змій має три голови, та між ними завжди є щілина. Мій дід у ній вистояв. А кум — ні.	The dragon has three heads, but there's always a gap between them. My grandfather stood in it. His friend did not.	Żmij ma trzy głowy, ale między nimi zawsze jest szczelina. Mój dziad w niej ustał. A jego kum nie.	Der Drache hat drei Köpfe, doch dazwischen ist immer eine Lücke. Mein Großvater stand darin. Sein Freund nicht.	Le dragon a trois têtes, mais il reste toujours une faille entre elles. Mon grand-père s'y est tenu. Son ami, non.	El dragón tiene tres cabezas, pero siempre hay un hueco entre ellas. Mi abuelo aguantó en él. Su compadre, no.	Il drago ha tre teste, ma tra loro c'è sempre un varco. Mio nonno ci restò in piedi. Il suo compare no.
+Хочеш, щоб зброя прокинулася? Доведи її до п'ятого рівня й знайди їй пару.	Want your weapon to awaken? Raise it to level five and find its pair.	Chcesz, by broń się przebudziła? Doprowadź ją do piątego poziomu i znajdź jej parę.	Soll deine Waffe erwachen? Bring sie auf Stufe fünf und finde ihr Gegenstück.	Tu veux éveiller ton arme ? Monte-la au niveau cinq et trouve sa paire.	¿Quieres que tu arma despierte? Súbela al nivel cinco y encuentra su pareja.	Vuoi che la tua arma si risvegli? Portala al quinto livello e trova la sua coppia.
+Попелюха не бий, коли він поруч. Бий, коли він поруч зі своїми.	Don't strike a cinderling when it's near you. Strike when it's near its own.	Nie bij popielca, gdy jest przy tobie. Bij, gdy jest przy swoich.	Schlag keinen Aschling, wenn er bei dir steht. Schlag, wenn er bei den Seinen steht.	Ne frappe pas un cendrelin près de toi. Frappe-le quand il est près des siens.	No golpees a un cenicio cuando esté junto a ti. Golpéalo cuando esté junto a los suyos.	Non colpire un cenerite quando è vicino a te. Colpiscilo quando è vicino ai suoi.
+На льоду не спиняйся різко — лід цього не вміє.	Don't stop short on ice. Ice doesn't know how.	Na lodzie nie hamuj gwałtownie, lód tego nie potrafi.	Bleib auf Eis nicht plötzlich stehen, das Eis kann das nicht.	Ne t'arrête pas net sur la glace : elle ne sait pas faire.	No frenes en seco sobre el hielo: el hielo no sabe.	Non fermarti di colpo sul ghiaccio: il ghiaccio non sa farlo.
+Поки бос живий, брама мовчить. Він тримає її, як пес хвіртку.	While a boss lives, the gate stays silent. He guards it like a dog guards a yard.	Póki boss żyje, brama milczy. Trzyma ją jak pies furtkę.	Solange ein Boss lebt, schweigt das Tor. Er bewacht es wie ein Hund den Hof.	Tant qu'un boss vit, le portail se tait. Il le garde comme un chien sa cour.	Mientras viva un jefe, el portal calla. Lo guarda como un perro su patio.	Finché un boss è vivo, il portale tace. Lo sorveglia come un cane il cortile.
+Вій старший за ліс. Не ховайся від нього, ховайся від його очей.	Viy is older than the forest. Don't hide from him, hide from his eyes.	Wij jest starszy niż las. Nie kryj się przed nim, kryj się przed jego oczami.	Wij ist älter als der Wald. Versteck dich nicht vor ihm, sondern vor seinen Augen.	Viï est plus vieux que la forêt. Ne te cache pas de lui, cache-toi de ses yeux.	Viy es más viejo que el bosque. No te escondas de él, escóndete de sus ojos.	Vij è più vecchio del bosco. Non nasconderti da lui, nasconditi dai suoi occhi.
+Кожна брама забирає спокій: нечисть за нею міцніша. Зате й монети там дзвінкіші.	Every gate takes some peace away: foes beyond it are tougher. But the coins ring louder too.	Każda brama odbiera spokój: stwory za nią są twardsze. Za to i monety dźwięczą tam głośniej.	Jedes Tor nimmt dir etwas Ruhe: Dahinter sind die Unholde zäher. Dafür klingen dort auch die Münzen heller.	Chaque portail ôte un peu de paix : au-delà, les créatures sont plus coriaces. Mais les pièces y tintent mieux.	Cada portal quita algo de paz: los seres del otro lado son más duros. Pero allí las monedas suenan mejor.	Ogni portale toglie un po' di pace: oltre, le creature sono più dure. Ma lì anche le monete suonano meglio.
+Заходь, грійся. Двері праворуч ведуть у ніч, та спершу роздивися. Борщ на печі, книга в кутку.	Come in, warm up. The door on the right leads into the night, but look around first. Borscht on the stove, a book in the corner.	Wejdź, ogrzej się. Drzwi po prawej prowadzą w noc, ale najpierw się rozejrzyj. Barszcz na piecu, księga w kącie.	Komm rein, wärm dich. Die Tür rechts führt in die Nacht, aber sieh dich erst um. Borschtsch auf dem Ofen, ein Buch in der Ecke.	Entre, réchauffe-toi. La porte de droite mène à la nuit, mais regarde d'abord autour de toi. Bortsch sur le poêle, livre dans le coin.	Pasa, caliéntate. La puerta de la derecha da a la noche, pero primero echa un vistazo. Borsch en el horno, un libro en el rincón.	Entra, scaldati. La porta a destra dà sulla notte, ma prima guardati intorno. Borsch sulla stufa, un libro nell'angolo.
+О, знайоме обличчя! Твоє місце біля вогню вільне.	Ah, a familiar face! Your seat by the fire is free.	O, znajoma twarz! Twoje miejsce przy ogniu jest wolne.	Ah, ein bekanntes Gesicht! Dein Platz am Feuer ist frei.	Ah, un visage connu ! Ta place près du feu est libre.	¡Ah, una cara conocida! Tu sitio junto al fuego está libre.	Ah, una faccia nota! Il tuo posto accanto al fuoco è libero.
+Живий! І світанок з собою привів. Сьогодні всі п'ють за тебе.	Alive! And you brought the dawn with you. Tonight everyone drinks to you.	Żywy! I świt ze sobą przyprowadził. Dziś wszyscy piją za ciebie.	Du lebst! Und bringst die Morgendämmerung mit. Heute trinken alle auf dich.	Vivant ! Et tu as ramené l'aube. Ce soir, tous boivent à ta santé.	¡Vivo! Y has traído el amanecer. Hoy todos beben a tu salud.	Vivo! E hai portato con te l'alba. Stasera tutti bevono alla tua salute.
+Чую, ти ходив крізь браму. Покажи черевики... так і знав, не наша то земля.	I hear you went through the gate. Show me your boots... just as I thought, that's not our soil.	Słyszę, że chodziłeś przez bramę. Pokaż buty... tak myślałem, to nie nasza ziemia.	Ich höre, du warst jenseits des Tors. Zeig die Stiefel... dachte ich's mir, das ist nicht unsere Erde.	J'entends que tu as franchi le portail. Montre tes bottes... je le savais, ce n'est pas notre terre.	Dicen que cruzaste el portal. Enséñame las botas... lo sabía, esa tierra no es la nuestra.	Sento che hai varcato il portale. Fammi vedere gli stivali... lo sapevo, non è terra nostra.
+Швидко ти. Сідай, поїж. Голодному й стежка коротша.	That was quick. Sit down, eat. A hungry man's path is a short one.	Szybko ci poszło. Siadaj, zjedz. Głodnemu i ścieżka krótsza.	Das ging schnell. Setz dich, iss. Wer hungert, kommt nicht weit.	Tu n'as pas traîné. Assieds-toi, mange. Ventre vide ne va pas loin.	Qué rápido. Siéntate, come. Con hambre no se llega lejos.	Hai fatto presto. Siediti, mangia. A pancia vuota non si va lontano.
+Добре тримався. Ніч нікуди не дінеться, а борщ вистигне.	You held on well. The night will wait, but the borscht will get cold.	Dobrze się trzymałeś. Noc nie ucieknie, a barszcz wystygnie.	Gut durchgehalten. Die Nacht läuft nicht weg, aber der Borschtsch wird kalt.	Tu as bien tenu. La nuit attendra, mais le bortsch refroidit.	Aguantaste bien. La noche no se va a ir, pero el borsch se enfría.	Hai resistito bene. La notte non scappa, ma il borsch si raffredda.
+Двері в ніч	Door to the Night	Drzwi w noc	Tür zur Nacht	Porte de la nuit	Puerta a la noche	Porta sulla notte
+Вийти в ніч	Go out into the night	Wyjdź w noc	In die Nacht hinaus	Sortir dans la nuit	Salir a la noche	Esci nella notte
+Поторгуватися	Trade	Pohandluj	Handeln	Marchander	Comerciar	Commercia
+Піч	Stove	Piec	Ofen	Poêle	Horno	Stufa
+Замовити страву	Order a meal	Zamów danie	Ein Gericht bestellen	Commander un plat	Pedir un plato	Ordina un piatto
+Дошка викликів	Challenge Board	Tablica wyzwań	Tafel der Herausforderungen	Tableau des défis	Tablón de desafíos	Bacheca delle sfide
+Почитати	Read	Poczytaj	Lesen	Lire	Leer	Leggi
+Книга нечисті	Book of the Unclean	Księga nieczystych	Buch der Unholde	Livre des créatures	Libro de los impuros	Libro delle creature
+Погортати	Leaf through	Przejrzyj	Blättern	Feuilleter	Hojear	Sfoglia
+Товариство	Company	Kompania	Gefährten	Compagnie	Compañía	Compagnia
+Підсісти	Sit down	Dosiądź się	Dazusetzen	S'asseoir	Sentarse	Siediti
+Послухати	Listen	Posłuchaj	Zuhören	Écouter	Escuchar	Ascolta
+Шинок «Під ліхтарем»	The Lantern Inn	Karczma „Pod Latarnią”	Schenke „Zur Laterne“	Auberge « À la lanterne »	Taberna «El Farol»	Locanda «Alla Lanterna»
+Меню	Menu	Menu	Menü	Menu	Menú	Menu
+На дорогу: {0}	For the road: {0}	Na drogę: {0}	Für den Weg: {0}	Pour la route : {0}	Para el camino: {0}	Per la strada: {0}
+Куди цієї ночі?	Where to tonight?	Dokąd tej nocy?	Wohin heute Nacht?	Où aller cette nuit ?	¿Adónde esta noche?	Dove si va stanotte?
+Нові світи відкриваються, коли пройдеш крізь браму	New worlds unlock once you pass through a gate	Nowe światy odkryjesz, przechodząc przez bramę	Neue Welten öffnen sich, wenn du durch ein Tor gehst	De nouveaux mondes s'ouvrent en passant un portail	Los nuevos mundos se abren al cruzar un portal	I nuovi mondi si aprono varcando un portale
+Дорогу ще не знайдено	Path not found yet	Drogi jeszcze nie znaleziono	Weg noch nicht gefunden	Chemin pas encore trouvé	Camino aún no hallado	Strada non ancora trovata
+Темніші ночі — після світанку	Darker nights come after a dawn	Ciemniejsze noce po pierwszym świcie	Dunklere Nächte erst nach einem Morgengrauen	Des nuits plus sombres après une aube	Noches más oscuras tras un amanecer	Notti più buie dopo un'alba
+Що на печі	On the Stove	Co na piecu	Auf dem Ofen	Sur le poêle	En el horno	Sulla stufa
+Одна страва на одну ніч. У викликах не діє.	One meal for one night. Doesn't work in challenges.	Jedno danie na jedną noc. Nie działa w wyzwaniach.	Ein Gericht für eine Nacht. Wirkt nicht in Herausforderungen.	Un plat pour une nuit. Sans effet dans les défis.	Un plato para una noche. No vale en los desafíos.	Un piatto per una notte. Non vale nelle sfide.
+Замовлено	Ordered	Zamówione	Bestellt	Commandé	Pedido	Ordinato
+Хто йде в ніч	Who Goes into the Night	Kto idzie w noc	Wer geht in die Nacht	Qui part dans la nuit	Quién sale a la noche	Chi va nella notte
+Готовий іти	Ready to go	Gotowy do drogi	Bereit	Prêt à partir	Listo para salir	Pronto a partire
+Покликати з собою	Take along	Zabierz ze sobą	Mitnehmen	Emmener	Llevar contigo	Porta con te
+Подолано: {0}	Defeated: {0}	Pokonane: {0}	Besiegt: {0}	Vaincus : {0}	Vencidos: {0}	Sconfitti: {0}
+Здолай, щоб дізнатися більше	Defeat it to learn more	Pokonaj, by dowiedzieć się więcej	Besiege es, um mehr zu erfahren	Bats-le pour en savoir plus	Véncelo para saber más	Sconfiggilo per saperne di più

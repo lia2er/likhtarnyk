@@ -1,0 +1,207 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Likhtarnyk;
+using NUnit.Framework;
+
+public class RulesTests
+{
+    [Test]
+    public void DefinitionsMatchEnumOrder()
+    {
+        for (int i = 0; i < Defs.Weapons.Length; i++) Assert.AreEqual(i, (int)Defs.Weapons[i].id);
+        for (int i = 0; i < Defs.Passives.Length; i++) Assert.AreEqual(i, (int)Defs.Passives[i].id);
+        for (int i = 0; i < Defs.Enemies.Length; i++) Assert.AreEqual(i, (int)Defs.Enemies[i].kind);
+        for (int i = 0; i < Defs.Heroes.Length; i++) Assert.AreEqual(i, (int)Defs.Heroes[i].id);
+        for (int i = 0; i < Defs.Meta.Length; i++) Assert.AreEqual(i, (int)Defs.Meta[i].id);
+        Assert.AreEqual(Defs.Weapons.Length, Defs.Weapons.Select(w => w.evolvesWith).Distinct().Count(), "Кожна зброя має власну пару");
+        Assert.IsTrue(Defs.Weapons.All(w => w.levels.Length == Defs.MaxWeaponLevel + 1));
+    }
+
+    [Test]
+    public void EveryWeaponUpgradeIsDescribed()
+    {
+        foreach (var weapon in Defs.Weapons)
+            for (int level = 1; level <= Defs.MaxWeaponLevel; level++)
+                Assert.IsNotEmpty(Loadout.DescribeUpgrade(weapon.id, level), $"{weapon.name} {level}");
+    }
+
+    [Test]
+    public void OffersAreUniqueAndRespectSlots()
+    {
+        for (int seed = 0; seed < 60; seed++)
+        {
+            var random = new System.Random(seed);
+            var loadout = new Loadout();
+            loadout.AddWeapon(WeaponId.Saber);
+            for (int step = 0; step < 70; step++)
+            {
+                var offers = loadout.MakeOffers(random, 3);
+                Assert.IsNotEmpty(offers);
+                Assert.AreEqual(offers.Count, offers.Select(o => (o.type, o.id)).Distinct().Count());
+                loadout.Apply(offers[random.Next(offers.Count)]);
+                Assert.LessOrEqual(loadout.WeaponOrder.Count, Defs.WeaponSlots);
+                Assert.LessOrEqual(loadout.PassiveOrder.Count, Defs.PassiveSlots);
+                Assert.IsTrue(loadout.WeaponOrder.All(w => loadout.Weapon(w) <= Defs.MaxWeaponLevel));
+                Assert.IsTrue(loadout.PassiveOrder.All(p => loadout.Passive(p) <= Defs.MaxPassiveLevel));
+            }
+        }
+    }
+
+    [Test]
+    public void EndlessHasNoLimitsOnSkillsOrLevels()
+    {
+        var random = new System.Random(3);
+        var loadout = new Loadout(RunRules.Endless(0));
+        for (int step = 0; step < 1000; step++)
+        {
+            var offers = loadout.MakeOffers(random, 3);
+            Assert.AreEqual(3, offers.Count);
+            Assert.IsTrue(offers.All(o => o.type != OfferType.Heal && o.type != OfferType.Gold), "Завжди є що покращити");
+            loadout.Apply(offers[random.Next(3)]);
+        }
+        Assert.AreEqual(Defs.Weapons.Length, loadout.WeaponOrder.Count);
+        Assert.AreEqual(Defs.Passives.Length, loadout.PassiveOrder.Count);
+        foreach (var weapon in Defs.Weapons)
+        {
+            Assert.Greater(loadout.Weapon(weapon.id), 20, weapon.name);
+            Assert.IsTrue(loadout.IsEvolved(weapon.id), weapon.name);
+        }
+    }
+
+    [Test]
+    public void WeaponsKeepGrowingWithEveryLevel()
+    {
+        foreach (var weapon in Defs.Weapons)
+            foreach (bool evolved in new[] { false, true })
+                for (int level = 6; level < 200; level++)
+                {
+                    Assert.Greater(Defs.WeaponAt(weapon.id, level, evolved).damage, Defs.WeaponAt(weapon.id, level - 1, evolved).damage, $"{weapon.name} {level}");
+                    Assert.IsNotEmpty(Loadout.DescribeUpgrade(weapon.id, level, evolved));
+                }
+    }
+
+    const string Cyrillic = "[А-Яа-яІіЇїЄєҐґ]";
+
+    [Test]
+    public void EveryTextIsTranslatedToEveryLanguage()
+    {
+        var lines = File.ReadAllLines("Assets/Game/Localization/strings.txt");
+        CollectionAssert.AreEqual(L.All.Select(l => l.code), lines[0].Split('\t'));
+        var rows = lines.Skip(1).Where(l => l != "").Select(l => l.Split('\t')).ToList();
+        foreach (var row in rows)
+        {
+            Assert.AreEqual(L.All.Length, row.Length, row[0]);
+            var slots = Slots(row[0]);
+            for (int i = 1; i < row.Length; i++)
+            {
+                Assert.IsNotEmpty(row[i], $"{row[0]} — {L.All[i].code}");
+                Assert.IsFalse(Regex.IsMatch(row[i], Cyrillic), row[i]);
+                CollectionAssert.AreEqual(slots, Slots(row[i]), $"Підстановки: {row[i]}");
+            }
+        }
+        Assert.AreEqual(rows.Count, rows.Select(r => r[0]).Distinct().Count(), "Повторів немає");
+
+        // Кожен український рядок із коду має бути в таблиці.
+        var known = new HashSet<string>(rows.Select(r => r[0]));
+        foreach (var file in Directory.GetFiles("Assets/Game/Scripts", "*.cs").Where(f => !f.EndsWith("/L.cs")))
+            foreach (var line in File.ReadAllLines(file))
+            {
+                if (Regex.IsMatch(line, @"^\s*//|Debug\.Log|\[Header|\[Tooltip")) continue;
+                foreach (Match match in Regex.Matches(Regex.Replace(line, @"\s//.*$", ""), "\"((?:[^\"\\\\]|\\\\.)*)\""))
+                    if (Regex.IsMatch(match.Groups[1].Value, Cyrillic)) Assert.IsTrue(known.Contains(match.Groups[1].Value), $"{Path.GetFileName(file)}: {match.Groups[1].Value}");
+            }
+    }
+
+    static List<string> Slots(string text) => Regex.Matches(text, @"\{\d[^}]*\}").Cast<Match>().Select(m => m.Value).OrderBy(v => v).ToList();
+
+    [Test]
+    public void LanguageChangesTextsAndNumbers()
+    {
+        L.Load(File.ReadAllText("Assets/Game/Localization/strings.txt"));
+        try
+        {
+            L.Use("en");
+            Assert.AreEqual("Sabre", Defs.Of(WeaponId.Saber).name);
+            Assert.AreEqual("12.5K", UiKit.Short(12500f));
+            L.Use("de");
+            Assert.AreEqual("12,5k", UiKit.Short(12500f));
+            L.Use("uk");
+            Assert.AreEqual("Шабля", Defs.Of(WeaponId.Saber).name);
+        }
+        finally { L.Use("uk"); }
+    }
+
+    [Test]
+    public void ChallengesAreUniqueAndWellFormed()
+    {
+        Assert.AreEqual(Challenges.All.Length, Challenges.All.Select(c => c.id).Distinct().Count());
+        foreach (var challenge in Challenges.All)
+        {
+            var rules = challenge.CreateRules();
+            Assert.AreEqual(GameMode.Challenge, rules.mode);
+            Assert.IsTrue(rules.ignoreHut);
+            Assert.Greater(challenge.reward, 0);
+            Assert.IsTrue(rules.goal == Goal.Dawn || rules.goalValue > 0f, challenge.name);
+        }
+    }
+
+    [Test]
+    public void EvolutionNeedsMaxLevelAndPair()
+    {
+        var loadout = new Loadout();
+        for (int i = 0; i < Defs.MaxWeaponLevel; i++) loadout.AddWeapon(WeaponId.Bell);
+        Assert.IsFalse(loadout.CanEvolve(WeaponId.Bell));
+        loadout.AddPassive(Defs.Of(WeaponId.Bell).evolvesWith);
+        Assert.IsTrue(loadout.CanEvolve(WeaponId.Bell));
+        loadout.Evolve(WeaponId.Bell);
+        Assert.IsTrue(loadout.IsEvolved(WeaponId.Bell));
+        Assert.IsFalse(loadout.CanEvolve(WeaponId.Bell));
+    }
+
+    [Test]
+    public void ShopChargesOnceAndStopsAtMaximum()
+    {
+        var save = new SaveData { coins = 10000 };
+        var def = Defs.Of(MetaId.Speed);
+        int spent = 0;
+        for (int i = 0; i < def.maxLevel; i++) { spent += def.PriceFor(i); Assert.IsTrue(save.TryBuy(def.id)); }
+        Assert.IsFalse(save.TryBuy(def.id));
+        Assert.AreEqual(10000 - spent, save.coins);
+        Assert.IsFalse(new SaveData().TryUnlock(HeroId.Cossack), "Без монет героя не купити");
+    }
+
+    [Test]
+    public void SaveSurvivesReloadAndCorruption()
+    {
+        string original = SaveData.FilePath;
+        SaveData.FilePath = Path.Combine(Path.GetFullPath("Temp"), "save-test.json");
+        try
+        {
+            var save = new SaveData { coins = 123, hero = 1 };
+            save.heroes[1] = true;
+            save.meta[(int)MetaId.Power] = 99;
+            save.options.brightness = 3;
+            save.options.keys[(int)KeySlot.Dash] = "<Keyboard>/f";
+            save.challenges.Add("glass");
+            save.Save();
+            var loaded = SaveData.Load();
+            Assert.AreEqual(123, loaded.coins);
+            Assert.AreEqual(1, loaded.hero);
+            Assert.AreEqual(3, loaded.options.brightness);
+            Assert.AreEqual("<Keyboard>/f", loaded.options.keys[(int)KeySlot.Dash]);
+            CollectionAssert.AreEqual(new[] { "glass" }, loaded.challenges);
+            Assert.AreEqual(Defs.Of(MetaId.Power).maxLevel, loaded.MetaLevel(MetaId.Power), "Неможливий рівень обрізано");
+
+            UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
+            File.WriteAllText(SaveData.FilePath, "{ зіпсовано");
+            Assert.AreEqual(0, SaveData.Load().coins);
+        }
+        finally
+        {
+            File.Delete(SaveData.FilePath);
+            SaveData.FilePath = original;
+        }
+    }
+}
