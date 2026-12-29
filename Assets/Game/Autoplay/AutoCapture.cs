@@ -51,6 +51,7 @@ namespace Likhtarnyk.Autoplay
             Log($"{SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceName} якість {QualitySettings.names[QualitySettings.GetQualityLevel()]}");
             yield return null;
             var game = GameObject.Find("Game").GetComponent<Game>();
+            game.ChooseLanguage(L.Current.code);
             for (int i = 0; i < 200; i++) yield return null;
             Shot(game, "1-menu");
             game.Save.options.quality = 2;

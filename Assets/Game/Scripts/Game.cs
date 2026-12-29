@@ -40,6 +40,7 @@ namespace Likhtarnyk
         PauseScreen pause;
         ResultScreen results;
         EndingScreen ending;
+        LanguageScreen languages;
         bool endingDue;
         Screen[] screens;
         Camera view;
@@ -101,7 +102,12 @@ namespace Likhtarnyk
             atmosphere.Snap(BiomeId.Forest);
         }
 
-        void Start() => OpenMenu();
+        void Start()
+        {
+            OpenMenu();
+            // Перший запуск: спершу мова, далі меню. Хто вже грав, того не турбуємо.
+            if (Save.options.language == "" && Save.nights == 0) OpenLanguages();
+        }
 
         void OnDestroy()
         {
@@ -154,8 +160,9 @@ namespace Likhtarnyk
             pause = new PauseScreen(this, ui, root);
             results = new ResultScreen(this, ui, root);
             ending = new EndingScreen(this, ui, root);
+            languages = new LanguageScreen(this, ui, root);
             fps = UiKit.Shadowed(ui.Label(root, "FPS", "", 24, TextAnchor.LowerRight, UiKit.BottomRight, new Vector2(-16f, 10f), new Vector2(200f, 30f), UiKit.Muted));
-            screens = new Screen[] { menu, tavernScreen, expedition, meals, heroes, bestiary, shop, challenges, settings, levelUp, pause, results, ending };
+            screens = new Screen[] { menu, tavernScreen, expedition, meals, heroes, bestiary, shop, challenges, settings, levelUp, pause, results, ending, languages };
         }
 
         /// <summary>Частина екрана без вирізів і заокруглень телефона.</summary>
@@ -174,6 +181,20 @@ namespace Likhtarnyk
 
         // ---------- Мова ----------
 
+        public void OpenLanguages()
+        {
+            ShowOnly(languages);
+            languages.Show();
+        }
+
+        public void ChooseLanguage(string code)
+        {
+            Save.options.language = code;
+            L.Use(code);
+            Save.Save();
+            RebuildUi();
+        }
+
         public void NextLanguage()
         {
             StepLanguage(1);
@@ -182,11 +203,7 @@ namespace Likhtarnyk
 
         public void StepLanguage(int step)
         {
-            int index = (L.IndexOf(L.Current.code) + step + L.All.Length) % L.All.Length;
-            Save.options.language = L.All[index].code;
-            L.Use(Save.options.language);
-            Save.Save();
-            RebuildUi();
+            ChooseLanguage(L.All[(L.IndexOf(L.Current.code) + step + L.All.Length) % L.All.Length].code);
         }
 
         /// <summary>Будує інтерфейс заново іншою мовою, лишаючись на тому самому екрані.</summary>
@@ -684,6 +701,8 @@ namespace Likhtarnyk
                         if (input.TabStep != 0) settings.StepTab(input.TabStep);
                         if (input.Back) settings.onClose();
                     }
+                    // «Назад» погоджується з мовою, яка вже стоїть.
+                    else if (languages.Visible) { if (input.Back) ChooseLanguage(L.Current.code); }
                     else if (menu.Visible) { if (input.TabStep != 0) CycleHero(input.TabStep); }
                     else if (input.Back) OpenMenu();
                     break;

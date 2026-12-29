@@ -61,7 +61,7 @@ namespace Likhtarnyk
             ui.Icon(root, "Coin", ui.art.coinIcon, UiKit.TopRight, new Vector2(-60f, -50f), new Vector2(48f, 48f), Color.white);
             coins = UiKit.Shadowed(ui.Label(root, "Coins", "", 42, TextAnchor.MiddleRight, UiKit.TopRight, new Vector2(-122f, -50f), new Vector2(300f, 48f), UiKit.Cream, true));
 
-            language = ui.Button(root, L.Current.name, UiKit.TopRight, new Vector2(-60f, -122f), new Vector2(250f, 62f), game.NextLanguage, 28);
+            language = ui.Button(root, L.Current.name, UiKit.TopRight, new Vector2(-60f, -122f), new Vector2(250f, 62f), game.OpenLanguages, 28);
 
             var card = ui.Panel(root, "Hero", UiKit.BottomRight, new Vector2(-90f, 70f), new Vector2(640f, 270f), UiKit.Dark).transform;
             heroName = ui.Label(card, "Name", "", 46, TextAnchor.UpperCenter, UiKit.Top, new Vector2(0f, -20f), new Vector2(440f, 56f), UiKit.Gold, true);

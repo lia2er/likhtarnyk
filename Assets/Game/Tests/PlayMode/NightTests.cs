@@ -36,6 +36,44 @@ public class NightTests
         game = GameObject.Find("Game").GetComponent<Game>();
         game.NextSeed = 7;
         yield return null;
+        // Більшість тестів починає з меню, а перший запуск питає мову.
+        if (IsOpen("Languages")) game.ChooseLanguage(L.Current.code);
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator FirstLaunchAsksForLanguageOnce()
+    {
+        File.Delete(SaveData.FilePath);
+        yield return SceneManager.LoadSceneAsync("Main");
+        game = GameObject.Find("Game").GetComponent<Game>();
+        yield return Hold(3);
+        Assert.IsTrue(IsOpen("Languages"));
+        Assert.IsFalse(IsOpen("Menu"));
+        string first = L.Current.code;
+        // Стрілкою до сусідньої мови й Enter.
+        yield return Hold(2, L.IndexOf(first) % 3 == 2 ? Key.LeftArrow : Key.RightArrow);
+        yield return Hold(2);
+        yield return Hold(2, Key.Enter);
+        yield return Hold(3);
+        Assert.IsTrue(IsOpen("Menu"));
+        Assert.AreEqual(GameState.Menu, game.State, "Те саме натискання не відкрило шинок");
+        Assert.AreNotEqual(first, L.Current.code);
+        string chosen = L.Current.code;
+        Assert.AreEqual(chosen, SaveData.Load().options.language);
+
+        yield return SceneManager.LoadSceneAsync("Main");
+        game = GameObject.Find("Game").GetComponent<Game>();
+        yield return Hold(3);
+        Assert.IsFalse(IsOpen("Languages"), "Вдруге не питає");
+        Assert.AreEqual(chosen, L.Current.code);
+        game.OpenLanguages();
+        yield return Settle();
+        Snapshot.Take(game, "Logs/Shots/lang/choose.jpg");
+        Snapshot.Take(game, "Logs/Shots/lang/choose-narrow.jpg", 1000, 860);
+        yield return Hold(1, Key.Escape);
+        yield return Hold(2);
+        Assert.IsTrue(IsOpen("Menu"));
     }
 
     [TearDown]

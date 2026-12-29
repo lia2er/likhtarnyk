@@ -77,10 +77,13 @@ namespace Likhtarnyk
 
         public static int IndexOf(string code) => Array.FindIndex(All, language => language.code == code);
 
-        public static string T(string key)
+        public static string T(string key) => In(column, key);
+
+        /// <summary>Переклад конкретною мовою (індекс у All), навіть якщо обрано іншу.</summary>
+        public static string In(int language, string key)
         {
-            if (column == 0 || string.IsNullOrEmpty(key) || !table.TryGetValue(key, out var row)) return key;
-            return string.IsNullOrEmpty(row[column]) ? key : row[column];
+            if (language == 0 || string.IsNullOrEmpty(key) || !table.TryGetValue(key, out var row)) return key;
+            return string.IsNullOrEmpty(row[language]) ? key : row[language];
         }
 
         /// <summary>Переклад шаблону з підставленими значеннями.</summary>
