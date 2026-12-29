@@ -52,6 +52,13 @@ namespace Likhtarnyk
         readonly GameObject go;
         readonly Rig hero, barkeep, kobzar;
         readonly List<Rig> guests = new List<Rig>();
+        readonly List<Rig> villagers = new List<Rig>();
+        /// <summary>Де стають урятовані: x, z, поворот.</summary>
+        static readonly Vector3[] Places =
+        {
+            new Vector3(5.7f, -3.1f, 320f), new Vector3(3.9f, -3.5f, 20f), new Vector3(6.4f, -1.1f, 240f),
+            new Vector3(-6.4f, 0.4f, 60f), new Vector3(-5f, -3.7f, 25f), new Vector3(1.2f, -3.6f, 335f), new Vector3(-1.9f, -3.5f, 300f)
+        };
         readonly Transform marker;
         readonly Light fire;
         readonly float firePower;
@@ -62,10 +69,10 @@ namespace Likhtarnyk
         public Vector3 Position { get; private set; } = new Vector3(0.9f, 0f, -0.6f);
         public Vector3 Facing { get; private set; } = Vector3.back;
         public Station Near { get; private set; }
-        /// <summary>Камера лише трохи хилиться за героєм, щоб було видно всю кімнату.</summary>
-        public Vector3 CameraFocus => new Vector3(Position.x * 0.35f, 0f, Position.z * 0.3f);
+        /// <summary>На широкому екрані видно всю кімнату, тож камера лише трохи хилиться за героєм; на вузькому йде за ним.</summary>
+        public Vector3 CameraFocus(float aspect) => new Vector3(Position.x * Mathf.Lerp(0.8f, 0.35f, Mathf.InverseLerp(1.1f, 1.75f, aspect)), 0f, Position.z * 0.3f);
 
-        public Tavern(Art art, AudioHub audio, HeroId selected, Transform parent)
+        public Tavern(Art art, AudioHub audio, HeroId selected, int rescued, Transform parent)
         {
             this.audio = audio;
             go = Object.Instantiate(art.tavern, parent);
@@ -85,6 +92,12 @@ namespace Likhtarnyk
                 guest.Turn("LegR", -78f);
                 guests.Add(guest);
                 seat++;
+            }
+            for (int i = 0; i < Mathf.Min(rescued, Places.Length); i++)
+            {
+                var person = Person(art.villagers[i % art.villagers.Length]);
+                Put(person, new Vector3(Places[i].x, 0f, Places[i].y), Places[i].z);
+                villagers.Add(person);
             }
             marker = Object.Instantiate(art.marker, go.transform).transform;
             Tick(Vector2.zero, 0f);
@@ -128,7 +141,14 @@ namespace Likhtarnyk
             var wanted = Vector3.ClampMagnitude(new Vector3(move.x, 0f, move.y), 1f);
             if (wanted.sqrMagnitude > 0.02f) Facing = wanted.normalized;
             velocity = Vector3.MoveTowards(velocity, wanted * Speed, 45f * dt);
-            Position = Resolve(Position + velocity * dt);
+            var next = Position + velocity * dt;
+            foreach (var person in villagers)
+            {
+                var away = next - person.root.position;
+                away.y = 0f;
+                if (away.sqrMagnitude < 0.36f && away.sqrMagnitude > 0.0001f) next = person.root.position + away.normalized * 0.6f;
+            }
+            Position = Resolve(next);
 
             float pace = Mathf.Clamp01(velocity.magnitude / Speed);
             walk += dt * (2.5f + 9f * pace);
@@ -173,6 +193,11 @@ namespace Likhtarnyk
             {
                 guests[i].Hover(time * 1.4f + i * 2f, 0.018f, 0f);
                 guests[i].Turn("ArmL", -26f * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(time * 0.7f + i * 3f)), 6f));
+            }
+            for (int i = 0; i < villagers.Count; i++)
+            {
+                villagers[i].Hover(time * 1.5f + i * 1.3f, 0.015f, 0f);
+                villagers[i].Turn("ArmL", -10f + 10f * Mathf.Sin(time * 1.1f + i * 2f));
             }
             marker.gameObject.SetActive(Near != null);
             if (Near == null) return;

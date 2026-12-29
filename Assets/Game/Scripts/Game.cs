@@ -19,6 +19,9 @@ namespace Likhtarnyk
         public AudioHub audioHub;
         public UnityEngine.Rendering.Volume volume;
 
+        /// <summary>Показується в меню та наприкінці історії.</summary>
+        public const string MadeWithAi = "Гру створено за допомогою штучного інтелекту";
+
         GameInput input;
         UiKit ui;
         Hud hud;
@@ -36,6 +39,8 @@ namespace Likhtarnyk
         LevelUpScreen levelUp;
         PauseScreen pause;
         ResultScreen results;
+        EndingScreen ending;
+        bool endingDue;
         Screen[] screens;
         Camera view;
         List<Offer> offers;
@@ -148,8 +153,9 @@ namespace Likhtarnyk
             levelUp = new LevelUpScreen(this, ui, root);
             pause = new PauseScreen(this, ui, root);
             results = new ResultScreen(this, ui, root);
+            ending = new EndingScreen(this, ui, root);
             fps = UiKit.Shadowed(ui.Label(root, "FPS", "", 24, TextAnchor.LowerRight, UiKit.BottomRight, new Vector2(-16f, 10f), new Vector2(200f, 30f), UiKit.Muted));
-            screens = new Screen[] { menu, tavernScreen, expedition, meals, heroes, bestiary, shop, challenges, settings, levelUp, pause, results };
+            screens = new Screen[] { menu, tavernScreen, expedition, meals, heroes, bestiary, shop, challenges, settings, levelUp, pause, results, ending };
         }
 
         /// <summary>Частина екрана без вирізів і заокруглень телефона.</summary>
@@ -262,7 +268,7 @@ namespace Likhtarnyk
             // Неоплаченим героєм можна милуватися в меню, але не ходити.
             if (!Save.heroes[(int)SelectedHero]) SelectedHero = (HeroId)Save.hero;
             LeaveTavern();
-            Tavern = new Tavern(art, audioHub, SelectedHero, transform);
+            Tavern = new Tavern(art, audioHub, SelectedHero, Save.rescued, transform);
             Run.root.gameObject.SetActive(false);
             State = GameState.Tavern;
             Time.timeScale = 1f;
@@ -272,7 +278,7 @@ namespace Likhtarnyk
             tavernScreen.Say(L.T("Шинкар"), Tales.Welcome(Save, last));
             audioHub.PlayMusic(Track.Tavern);
             audioHub.Play(Sound.Door, 0.7f);
-            cameraRig.Snap(Tavern.CameraFocus, CameraMode.Tavern);
+            cameraRig.Snap(Tavern.CameraFocus(view.aspect), CameraMode.Tavern);
             atmosphere.Snap(BiomeId.Forest, true);
         }
 
@@ -326,7 +332,7 @@ namespace Likhtarnyk
                 case StationId.Book: audioHub.Play(Sound.Slash, 0.25f, 1.7f); OpenOver(bestiary); break;
                 case StationId.Heroes: OpenOver(heroes); break;
                 default:
-                    if (tavernScreen.IsTalking) { tavernScreen.FinishSpeech(); break; }
+                    if (tavernScreen.IsTalking(L.T("Кобзар"))) { tavernScreen.FinishSpeech(); break; }
                     audioHub.Play(Sound.Talk, 0.6f);
                     tavernScreen.Say(L.T("Кобзар"), Tales.Kobzar[Save.tales++ % Tales.Kobzar.Length]);
                     break;
@@ -365,7 +371,7 @@ namespace Likhtarnyk
             // Герої міняються місцями за столом.
             var station = Tavern.Near;
             Tavern.Destroy();
-            Tavern = new Tavern(art, audioHub, id, transform);
+            Tavern = new Tavern(art, audioHub, id, Save.rescued, transform);
             if (station != null) Tavern.GoTo(station);
         }
 
@@ -597,6 +603,19 @@ namespace Likhtarnyk
         {
             Bank();
             State = GameState.Results;
+            if (endingDue)
+            {
+                endingDue = false;
+                ShowOnly(ending);
+                ending.Show();
+                return;
+            }
+            ShowOnly(results);
+            results.Show(Run, bankedRecord);
+        }
+
+        public void CloseEnding()
+        {
             ShowOnly(results);
             results.Show(Run, bankedRecord);
         }
@@ -613,6 +632,8 @@ namespace Likhtarnyk
                 if (!Save.IsOpen(world)) found.Add(Biomes.Of(world).name);
             FoundWorlds = string.Join(", ", found);
             Save.Remember(Run);
+            // Кінець історії: усі жарини в шинку, і ця ніч скінчилася перемогою над Вієм.
+            if (won && rules.mode == GameMode.Night && Save.HasAllEmbers && !Save.finished) endingDue = Save.finished = true;
             if (rules.challenge != null)
             {
                 if (won && !Save.IsDone(rules.challenge))
@@ -770,7 +791,7 @@ namespace Likhtarnyk
         {
             if (Tavern != null)
             {
-                cameraRig.Follow(Tavern.CameraFocus, CameraMode.Tavern, Time.deltaTime);
+                cameraRig.Follow(Tavern.CameraFocus(view.aspect), CameraMode.Tavern, Time.deltaTime);
                 atmosphere.Tick(BiomeId.Forest, 0f, Mood.Tavern, 1f, Time.deltaTime);
                 return;
             }

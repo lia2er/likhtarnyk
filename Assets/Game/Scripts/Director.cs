@@ -31,6 +31,8 @@ namespace Likhtarnyk
         float spawnTimer = 1.2f;
         float nextEndlessEvent = Defs.NightLength + 45f, nextEndlessBoss = Defs.NightLength + 120f;
         int endlessBosses;
+        float nextMoths = 28f;
+        bool mothsSeen;
         bool greeted;
 
         /// <summary>Бій із Вієм наприкінці звичайної ночі: годинник стоїть.</summary>
@@ -60,6 +62,7 @@ namespace Likhtarnyk
 
             while (nextEvent < events.Length && run.NightTime >= events[nextEvent].time) Trigger(Localize(events[nextEvent++]));
             if (run.rules.IsEndless) TickEndless();
+            if (run.rules.HasStory) TickMoths();
 
             spawnTimer -= dt;
             if (spawnTimer > 0f) return;
@@ -74,7 +77,7 @@ namespace Likhtarnyk
         {
             if (run.rules.IsEndless) run.Announce("Безкінечна ніч", "Світанку не буде. Скільки протримаєшся?");
             else if (run.rules.challenge != null) run.Announce(run.rules.challenge.name, run.rules.challenge.goalText);
-            else run.Announce("Протримайся до світанку", "Засвіти три ліхтарі, щоб відчинити браму");
+            else run.Announce("Поверни світло в ці краї", "Запали ліхтарі, збери сяйво й доживи до світанку");
         }
 
         // ---------- Мета ----------
@@ -205,6 +208,21 @@ namespace Likhtarnyk
             var turn = new[] { run.Biome.firstBoss, run.Biome.secondBoss, EnemyKind.Viy };
             for (int i = 0; i < bosses; i++) SpawnBoss(turn[(endlessBosses + i) % turn.Length]);
             endlessBosses++;
+        }
+
+        /// <summary>Нетлі летять гасити ліхтарі. Де вже зібрано сяйво, їм нічого шукати.</summary>
+        void TickMoths()
+        {
+            if (run.Time < nextMoths || FinalBattle) return;
+            nextMoths = run.Time + Mathf.Lerp(24f, 14f, run.NightTime / Defs.NightLength);
+            var prey = run.beacons.PickPrey();
+            if (prey == null) return;
+            int count = 2 + Mathf.Min(5, Mathf.FloorToInt(run.NightTime / 80f));
+            var origin = World.ClampToGlade(run.OnCircle(prey.position, 13f), 1f);
+            for (int i = 0; i < count; i++) run.enemies.Spawn(EnemyKind.Moth, origin + run.OnCircle(Vector3.zero, 1.5f)).prey = prey;
+            if (mothsSeen) return;
+            mothsSeen = true;
+            run.Announce("Нетлі летять на світло!", "Не дай їм загасити ліхтарі");
         }
 
         void Trigger(NightEvent e)

@@ -59,6 +59,7 @@ namespace Likhtarnyk
         public GameObject barkeep;
         public GameObject kobzar;
         public GameObject marker;
+        public GameObject[] villagers;
 
         [Header("Плоскі фігури радіуса 1")]
         public Mesh disc;
@@ -85,6 +86,7 @@ namespace Likhtarnyk
         public Sprite skull;
         public Sprite lantern;
         public Sprite gateIcon;
+        public Sprite emberIcon;
         public Sprite[] weaponIcons;
         public Sprite[] passiveIcons;
         public Sprite[] metaIcons;

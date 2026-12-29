@@ -341,6 +341,28 @@ namespace Likhtarnyk.EditorTools
             renderer.shadowCastingMode = ShadowCastingMode.Off;
         }
 
+        // ---------- Нетля ----------
+
+        GameObject Moth()
+        {
+            var m = NewModel("Moth");
+            m.visual.localPosition = V(0, 1.15f, 0);
+            Part(m, "Body", Vector3.zero, k =>
+            {
+                k.Ball(V(0, 0, 0.06f), V(0.13f, 0.14f, 0.18f), 1, Pal.FurLight, 0.06f, 170).Tube(V(0, 0, -0.06f), V(0, -0.08f, -0.42f), 0.12f, 0.03f, 6, Pal.Fur);
+                Eyes(k, V(0, 0.05f, 0.21f), 0.075f, 0.075f, Pal.GlowPurple);
+                foreach (int side in Sides) k.Tube(V(side * 0.05f, 0.11f, 0.16f), V(side * 0.2f, 0.34f, 0.32f), 0.022f, 0.012f, 4, Pal.Bone).Gem(V(side * 0.2f, 0.35f, 0.33f), V(0.07f, 0.09f, 0.07f), Pal.Bone);
+            });
+            foreach (int side in Sides)
+                Part(m, side < 0 ? "WingL" : "WingR", V(side * 0.08f, 0.05f, 0), k =>
+                {
+                    k.Sheet(Pal.Bone, V(0, 0, 0.12f), V(side * 0.52f, 0.05f, 0.34f), V(side * 0.66f, 0.03f, 0.02f), V(0, 0, -0.08f));
+                    k.Sheet(Pal.FurLight, V(0, 0, -0.04f), V(side * 0.5f, 0.01f, -0.06f), V(side * 0.36f, 0, -0.42f), V(side * 0.08f, 0, -0.3f));
+                    k.Gem(V(side * 0.42f, 0.06f, 0.14f), V(0.13f, 0.03f, 0.13f), Pal.GlowPurple);
+                }, false);
+            return SaveEnemy(m.root);
+        }
+
         // ---------- Нечисть болота ----------
 
         GameObject Leech()

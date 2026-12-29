@@ -16,6 +16,8 @@ namespace Likhtarnyk
         readonly Text[] signTexts = new Text[Tavern.Stations.Length];
         readonly Text coins, prompt, speaker, speech, meal;
         readonly GameObject promptBox, mealBox;
+        readonly Text quest;
+        readonly Image[] embers = new Image[Biomes.All.Length];
         readonly Image mealIcon;
         readonly CanvasGroup talk;
         string fullSpeech = "";
@@ -44,6 +46,8 @@ namespace Likhtarnyk
 
             var title = UiKit.Shadowed(ui.Label(root, "Title", "Шинок «Під ліхтарем»", 44, TextAnchor.UpperLeft, UiKit.TopLeft, new Vector2(250f, -40f), new Vector2(700f, 60f), UiKit.Gold, true));
             title.alignment = TextAnchor.MiddleLeft;
+            for (int i = 0; i < embers.Length; i++) embers[i] = ui.Icon(root, "Ember", ui.art.emberIcon, UiKit.TopLeft, new Vector2(250f + i * 50f, -98f), new Vector2(46f, 46f), Color.white);
+            quest = UiKit.Shadowed(ui.Label(root, "Quest", "", 28, TextAnchor.MiddleLeft, UiKit.TopLeft, new Vector2(464f, -98f), new Vector2(760f, 46f), UiKit.Cream));
             var menu = ui.Button(root, "Меню", UiKit.TopLeft, new Vector2(40f, -36f), new Vector2(180f, 62f), game.OpenMenu, 28);
             menu.navigation = new Navigation { mode = Navigation.Mode.None };
 
@@ -65,8 +69,8 @@ namespace Likhtarnyk
             return colors;
         }
 
-        /// <summary>Чи відкрита розмова вже договорена до кінця.</summary>
-        public bool IsTalking => talkLeft > 0f && spoken < fullSpeech.Length;
+        /// <summary>Чи саме ця людина ще не договорила.</summary>
+        public bool IsTalking(string who) => talkLeft > 0f && spoken < fullSpeech.Length && speaker.text == who;
 
         public void Say(string who, string text)
         {
@@ -77,13 +81,14 @@ namespace Likhtarnyk
         }
 
         public void FinishSpeech() => spoken = fullSpeech.Length;
-        public void Hush() => talkLeft = 0f;
 
         public override void Show()
         {
             base.Show();
             UiKit.Focus(null);
             coins.text = game.Save.coins.ToString();
+            quest.text = game.Save.Quest;
+            for (int i = 0; i < embers.Length; i++) embers[i].color = game.Save.embers[i] ? Color.white : new Color(0.25f, 0.25f, 0.35f, 0.6f);
             bool fed = game.Save.meal != (int)MealId.None;
             mealBox.SetActive(fed);
             if (!fed) return;
@@ -126,7 +131,7 @@ namespace Likhtarnyk
     /// <summary>Двері: куди, у яку темряву й чи надовго.</summary>
     public sealed class ExpeditionScreen : Screen
     {
-        sealed class Card { public BiomeDef def; public Button button; public Image icon, chosen; public Text name, text; }
+        sealed class Card { public BiomeDef def; public Button button; public Image icon, chosen, ember; public Text name, text; }
 
         readonly List<Card> cards = new List<Card>();
         readonly Text darkness, note;
@@ -151,6 +156,7 @@ namespace Likhtarnyk
                     def = def, button = button,
                     icon = ui.Icon(t, "Icon", ui.art.biomes[i].icon, UiKit.Top, new Vector2(0f, -28f), new Vector2(150f, 150f), Color.white),
                     chosen = ui.Icon(t, "Chosen", ui.art.lantern, UiKit.TopRight, new Vector2(-14f, -12f), new Vector2(50f, 50f), Color.white),
+                    ember = ui.Icon(t, "Ember", ui.art.emberIcon, UiKit.TopLeft, new Vector2(14f, -12f), new Vector2(50f, 50f), Color.white),
                     name = ui.Label(t, "Name", def.name, 34, TextAnchor.UpperCenter, UiKit.Top, new Vector2(0f, -196f), new Vector2(340f, 46f), UiKit.Cream, true),
                     text = ui.Label(t, "Text", "", 26, TextAnchor.UpperCenter, UiKit.Top, new Vector2(0f, -250f), new Vector2(330f, 150f), UiKit.Muted)
                 });
@@ -184,6 +190,7 @@ namespace Likhtarnyk
                 card.icon.color = open ? Color.white : new Color(0f, 0f, 0f, 0.55f);
                 card.name.color = open ? UiKit.Cream : UiKit.Muted;
                 card.text.text = open ? card.def.description : L.T("Дорогу ще не знайдено");
+                card.ember.enabled = save.embers[(int)card.def.id];
                 card.chosen.enabled = open && save.startWorld == (int)card.def.id;
             }
             note.enabled = !all;
@@ -341,7 +348,7 @@ namespace Likhtarnyk
         /// <summary>За світами: ліс, болото, гори, згарище, наостанок Вій.</summary>
         static readonly EnemyKind[] Order =
         {
-            EnemyKind.Shadow, EnemyKind.Bat, EnemyKind.Upyr, EnemyKind.Swamp, EnemyKind.Wolf, EnemyKind.WolfKing, EnemyKind.Mara,
+            EnemyKind.Moth, EnemyKind.Shadow, EnemyKind.Bat, EnemyKind.Upyr, EnemyKind.Swamp, EnemyKind.Wolf, EnemyKind.WolfKing, EnemyKind.Mara,
             EnemyKind.Leech, EnemyKind.Drowned, EnemyKind.Vodianyk, EnemyKind.SnowWisp, EnemyKind.Frostling, EnemyKind.Khuha,
             EnemyKind.Ashling, EnemyKind.Imp, EnemyKind.Witch, EnemyKind.Zmii, EnemyKind.Viy
         };

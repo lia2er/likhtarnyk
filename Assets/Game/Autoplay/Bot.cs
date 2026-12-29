@@ -57,18 +57,31 @@ namespace Likhtarnyk.Autoplay
 
         Vector3 Goal(Run run, Vector3 hero, bool hurt)
         {
-            if (Travels && run.gate != null && run.gate.IsUsable && (!hurt || run.rules.goal == Likhtarnyk.Goal.Worlds)) return run.gate.Position;
+            if (Travels && run.gate != null && run.gate.IsUsable && (!run.rules.HasStory || run.beacons.Kindled || run.beacons.Glow < 0.25f) && (!hurt || run.rules.goal == Likhtarnyk.Goal.Worlds)) return run.gate.Position;
+            if (run.strays.Position.HasValue && !hurt)
+            {
+                if (!run.strays.IsFollowing) { if (Vector3.Distance(run.strays.Position.Value, hero) < 24f) return run.strays.Position.Value; }
+                else return NearestLight(run, hero);
+            }
             Vector3? beacon = null;
-            float distance = run.rules.goal == Likhtarnyk.Goal.Lanterns || run.rules.goal == Likhtarnyk.Goal.Worlds ? 200f : 16f;
+            float distance = run.rules.goal == Likhtarnyk.Goal.Lanterns || run.rules.goal == Likhtarnyk.Goal.Worlds ? 200f : run.rules.HasStory && !run.beacons.Kindled ? 30f : 16f;
             foreach (var b in run.beacons.All)
             {
                 float d = Vector3.Distance(b.position, hero);
-                if (b.lit || d > distance) continue;
+                if ((b.lit && !(b.NeedsHelp && !run.beacons.Kindled)) || d > distance) continue;
                 distance = d;
                 beacon = b.position;
             }
             if (beacon.HasValue && (run.enemies.Boss == null || run.rules.goal == Likhtarnyk.Goal.Lanterns)) return beacon.Value;
             return run.pickups.BestTarget(hero, hurt) ?? Vector3.zero;
+        }
+
+        static Vector3 NearestLight(Run run, Vector3 hero)
+        {
+            var best = Vector3.zero;
+            foreach (var b in run.beacons.All)
+                if (b.lit && Vector3.Distance(b.position, hero) < Vector3.Distance(best, hero)) best = b.position;
+            return best;
         }
 
         static float Score(Run run, Vector3 hero, Vector3 point, Vector3 goal)

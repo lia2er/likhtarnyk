@@ -98,6 +98,7 @@ public class RulesTests
             {
                 Assert.IsNotEmpty(row[i], $"{row[0]} — {L.All[i].code}");
                 Assert.IsFalse(Regex.IsMatch(row[i], Cyrillic), row[i]);
+                Assert.IsFalse(Regex.IsMatch(row[i], "unclean|impur|nieczyst|unrein", RegexOptions.IgnoreCase), "«Нечисть» перекладено буквально: " + row[i]);
                 CollectionAssert.AreEqual(slots, Slots(row[i]), $"Підстановки: {row[i]}");
             }
         }
@@ -170,6 +171,32 @@ public class RulesTests
         Assert.IsFalse(save.TryBuy(def.id));
         Assert.AreEqual(10000 - spent, save.coins);
         Assert.IsFalse(new SaveData().TryUnlock(HeroId.Cossack), "Без монет героя не купити");
+    }
+
+    /// <summary>Збереження, зроблене до появи світів і шинку, не губить прогресу.</summary>
+    [Test]
+    public void SaveFromOlderVersionIsUpgraded()
+    {
+        string original = SaveData.FilePath;
+        SaveData.FilePath = Path.Combine(Path.GetFullPath("Temp"), "save-old-test.json");
+        try
+        {
+            File.WriteAllText(SaveData.FilePath, "{\"coins\":130,\"meta\":[2,0,0,0,0,0,1],\"heroes\":[true,true,false],\"hero\":1,\"nights\":3,\"bestTime\":144.6}");
+            var save = SaveData.Load();
+            Assert.AreEqual(130, save.coins);
+            Assert.AreEqual(1, save.hero);
+            Assert.AreEqual(2, save.MetaLevel(MetaId.Health));
+            Assert.AreEqual(1, save.MetaLevel(MetaId.Revive));
+            Assert.AreEqual(0, save.MetaLevel(MetaId.Wormwood));
+            Assert.AreEqual(Defs.Enemies.Length, save.slain.Length);
+            Assert.IsTrue(save.IsOpen(BiomeId.Forest));
+            Assert.IsFalse(save.IsOpen(BiomeId.Ashes));
+        }
+        finally
+        {
+            File.Delete(SaveData.FilePath);
+            SaveData.FilePath = original;
+        }
     }
 
     [Test]

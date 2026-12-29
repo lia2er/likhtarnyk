@@ -27,6 +27,12 @@ namespace Likhtarnyk
         public int[] slain = new int[Defs.Enemies.Length];
         /// <summary>Страва, що чекає на наступну ніч.</summary>
         public int meal;
+        /// <summary>Чиї жарини світанку вже в шинку (порядок BiomeId).</summary>
+        public bool[] embers = new bool[Biomes.All.Length];
+        /// <summary>Скільки людей урятовано за весь час.</summary>
+        public int rescued;
+        /// <summary>Сонце повернуто: історію пройдено.</summary>
+        public bool finished;
         /// <summary>Скільки баєк уже розповів кобзар.</summary>
         public int tales;
         public Options options = new Options();
@@ -128,12 +134,32 @@ namespace Likhtarnyk
         {
             foreach (var world in run.visited) worlds[(int)world] = true;
             for (int i = 0; i < slain.Length; i++) slain[i] += run.slain[i];
+            foreach (var world in run.Embers) embers[(int)world] = true;
+            rescued += run.Rescued;
         }
+
+        public int EmberCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (bool ember in embers) if (ember) count++;
+                return count;
+            }
+        }
+
+        public bool HasAllEmbers => EmberCount == embers.Length;
+
+        /// <summary>Що робити далі — одним рядком для шинку.</summary>
+        public string Quest => finished ? L.T("Сонце повернуто. Ночі ще кличуть")
+            : HasAllEmbers ? L.T("Здолай Вія, щоб повернути сонце") : L.F("Збери жарини світанку: {0} з {1}", EmberCount, embers.Length);
 
         SaveData Repair()
         {
             if (worlds == null || worlds.Length != Biomes.All.Length) Array.Resize(ref worlds, Biomes.All.Length);
             if (slain == null || slain.Length != Defs.Enemies.Length) Array.Resize(ref slain, Defs.Enemies.Length);
+            if (embers == null || embers.Length != Biomes.All.Length) Array.Resize(ref embers, Biomes.All.Length);
+            rescued = Mathf.Max(0, rescued);
             worlds[0] = true;
             startWorld = Mathf.Clamp(startWorld, 0, Biomes.All.Length - 1);
             if (!worlds[startWorld]) startWorld = 0;

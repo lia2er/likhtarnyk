@@ -40,6 +40,7 @@ MonoBehaviour:
   - {fileID: 7569578442453686126, guid: b5259ed6f6a52d0b5846443dca28839c, type: 3}
   - {fileID: 3136920631170757427, guid: c2c52ff4b7bf3428ea5563ad25e95acc, type: 3}
   - {fileID: 3805808068286289953, guid: 54196588f09437171ae11f41a2a19c77, type: 3}
+  - {fileID: 1627817404734907912, guid: 044840b25bff0b6b3bd17bb4cc5e204d, type: 3}
   beacon: {fileID: 8367239145943295653, guid: 14907524af3c9e6d7af13f19864cdac9, type: 3}
   campfire: {fileID: 8649872653915982825, guid: 4bfcdc7d8d6324209b562025b3cffb16, type: 3}
   firefly: {fileID: 4276645987000024261, guid: 0f52183b2df90fff8b71997a903a901a, type: 3}
@@ -195,6 +196,10 @@ MonoBehaviour:
   barkeep: {fileID: 5629834786434566843, guid: 760d827c6daf73692957942b31c265b2, type: 3}
   kobzar: {fileID: 7207371097639848939, guid: 605da833d67d3bdb9bd9fafd6a87799d, type: 3}
   marker: {fileID: 3076917131054464465, guid: e6ab1c1d000d3ed6194bda1923d5b84c, type: 3}
+  villagers:
+  - {fileID: 2432098971971199489, guid: d822862f3d581d32eac1d46b355f8bc5, type: 3}
+  - {fileID: 4349991306330385359, guid: 5c82ae32feb07fe51965f4e9a65771a5, type: 3}
+  - {fileID: 7146480967746382444, guid: f9f0aaee822cc0039abc9b1895f16e3b, type: 3}
   disc: {fileID: 4300000, guid: 90fb314229dd639b68be1003dd890033, type: 2}
   ring: {fileID: 4300000, guid: 400a911bb257a5dc08853391ed013f51, type: 2}
   sector: {fileID: 4300000, guid: 8addd5713678dd2b196a9a966bac5a2d, type: 2}
@@ -215,6 +220,7 @@ MonoBehaviour:
   skull: {fileID: 21300000, guid: d944700e1c2ca3b59a5b7ebc0a96aee1, type: 3}
   lantern: {fileID: 21300000, guid: 81a4febd24664a31587ce5ac97f21e64, type: 3}
   gateIcon: {fileID: 21300000, guid: a5b62f77afb4d044d8d1469aae538530, type: 3}
+  emberIcon: {fileID: 21300000, guid: 0b6e718770d9e9d8da0eb60a691a5762, type: 3}
   weaponIcons:
   - {fileID: 21300000, guid: 2f4aeca650c5e9ac1a045ea92f6ccdfa, type: 3}
   - {fileID: 21300000, guid: 623db614e155b2168961cbbdcc71bbff, type: 3}
@@ -272,6 +278,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 14d33c7183bf1216aa1a6b63618daeae, type: 3}
   - {fileID: 21300000, guid: 26eb0ddbc2ad39d4f90f173e295410f9, type: 3}
   - {fileID: 21300000, guid: a5d511c162f244153b84416157cd4bed, type: 3}
+  - {fileID: 21300000, guid: 3ae19078887c4c86d8442548d6ca2b50, type: 3}
   heroPortraits:
   - {fileID: 21300000, guid: af8f803f448c584b0a08eaea1979196c, type: 3}
   - {fileID: 21300000, guid: a63e2f037c6583b41b4cb7834d301b58, type: 3}

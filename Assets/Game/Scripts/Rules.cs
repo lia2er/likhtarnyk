@@ -48,13 +48,15 @@ namespace Likhtarnyk
         public BiomeId startBiome;
         /// <summary>Чим герой підживився в шинку.</summary>
         public MealId meal;
-        /// <summary>Чи є в цій ночі мандрівні брами й скільки ліхтарів їх відчиняє.</summary>
+        /// <summary>Чи є в цій ночі мандрівні брами й скільки ліхтарів відчиняє першу з них.</summary>
         public bool gates;
         public int gateLanterns = 3;
         /// <summary>Власний розклад подій; null — звичайний.</summary>
         public NightEvent[] events;
 
         public bool IsEndless => mode == GameMode.Endless;
+        /// <summary>Ліхтарі догорають, росте сяйво, гублять дорогу люди. Виклики мають власні правила.</summary>
+        public bool HasStory => mode != GameMode.Challenge;
 
         public static RunRules Night(int darkness, BiomeId start = BiomeId.Forest) =>
             new RunRules { mode = GameMode.Night, goal = Goal.Dawn, darkness = darkness, startBiome = start, gates = true };
@@ -124,7 +126,7 @@ namespace Likhtarnyk
             {
                 id = "glass", name = "Кришталеве серце", reward = 180, goalText = "Протриматися 3:30",
                 description = "Чверть здоров'я, і ніщо не лікує.",
-                rules = () => new RunRules { goal = Goal.Survive, goalValue = 210f, heroHealth = 0.25f, noHealing = true }
+                rules = () => new RunRules { goal = Goal.Survive, goalValue = 210f, heroHealth = 0.25f, noHealing = true, enemyCount = 0.75f }
             },
             new ChallengeDef
             {
@@ -202,15 +204,15 @@ namespace Likhtarnyk
                 description = "Він прокидається на другій хвилині. На початку — 4 картки.",
                 rules = () => new RunRules
                 {
-                    goal = Goal.Bosses, goalValue = 1, startBiome = BiomeId.Ashes, gifts = 4, enemyCount = 0.8f,
+                    goal = Goal.Bosses, goalValue = 1, startBiome = BiomeId.Ashes, gifts = 4, enemyHealth = 1.7f, enemyCount = 0.8f,
                     events = new[] { new NightEvent(45, NightEventKind.Flock, EnemyKind.Imp, 8), Boss(100, EnemyKind.Zmii) }
                 }
             },
             new ChallengeDef
             {
-                id = "worlds", name = "Чотири світи", reward = 300, goalText = "Побувати в усіх світах за 7:00",
-                description = "Брами відчиняються вже від двох ліхтарів.",
-                rules = () => new RunRules { goal = Goal.Worlds, goalValue = 4, timeLimit = 420f, gates = true, gateLanterns = 2 }
+                id = "worlds", name = "Чотири світи", reward = 250, goalText = "Побувати в усіх світах за 3:30",
+                description = "Кожна наступна брама вимагає на ліхтар більше.",
+                rules = () => new RunRules { goal = Goal.Worlds, goalValue = 4, timeLimit = 210f, gates = true, enemyCount = 1.6f }
             }
         };
 

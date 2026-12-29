@@ -23,11 +23,15 @@ namespace Likhtarnyk
         readonly UiKit ui;
         readonly RectTransform root;
         readonly Image xpBar, hpBar, hpTrail, dashBar, bossBar, hurt;
-        readonly Text level, timer, timerNote, hp, kills, coins, lanterns, bossName, headline, subline;
+        readonly Text level, timer, timerNote, hp, kills, coins, bossName, headline, subline;
         readonly GameObject bossRoot, dashRoot;
         readonly CanvasGroup announce;
         readonly List<Slot> weaponSlots = new List<Slot>();
         readonly List<Slot> passiveSlots = new List<Slot>();
+        readonly Image[] pips = new Image[6];
+        readonly GameObject glowRow;
+        readonly Image glowBar, glowIcon, beaconArrow;
+        readonly RectTransform strayPointer;
         readonly RectTransform beaconPointer, bossPointer, gatePointer;
         readonly Image gateArrow, gateSign, frost, flash;
         readonly Text gateText;
@@ -68,7 +72,12 @@ namespace Likhtarnyk
 
             kills = Counter(ui.art.skull, 0);
             coins = Counter(ui.art.coinIcon, 1);
-            lanterns = Counter(ui.art.lantern, 2);
+            // Шість ліхтарів замість числа: видно, який догорає і який гасять.
+            for (int i = 0; i < pips.Length; i++) pips[i] = ui.Icon(root, "Pip", ui.art.lantern, UiKit.TopRight, new Vector2(-30f - (pips.Length - 1 - i) * 38f, -126f), new Vector2(38f, 38f), Color.white);
+            glowRow = ui.Box(root, "Glow", UiKit.TopRight, new Vector2(-30f, -218f), new Vector2(330f, 40f)).gameObject;
+            glowIcon = ui.Icon(glowRow.transform, "Icon", ui.art.emberIcon, UiKit.Right, Vector2.zero, new Vector2(42f, 42f), Color.white);
+            var glowBack = ui.Bar(glowRow.transform, "Back", UiKit.Right, new Vector2(-52f, 0f), new Vector2(190f, 16f), new Color(0f, 0f, 0f, 0.6f));
+            glowBar = Sub(glowBack, UiKit.Gold);
             gateRow = ui.Box(root, "Gate", UiKit.TopRight, new Vector2(-30f, -172f), new Vector2(330f, 38f)).gameObject;
             gateSign = ui.Icon(gateRow.transform, "Icon", ui.art.gateIcon, UiKit.Right, Vector2.zero, new Vector2(38f, 38f), Color.white);
             gateText = UiKit.Shadowed(ui.Label(gateRow.transform, "Text", "", 28, TextAnchor.MiddleRight, UiKit.Right, new Vector2(-50f, 0f), new Vector2(280f, 38f), UiKit.Cream, true));
@@ -91,6 +100,8 @@ namespace Likhtarnyk
             beaconPointer = Pointer("Beacon Pointer", new Color(1f, 0.8f, 0.4f, 0.75f), ui.art.lantern);
             bossPointer = Pointer("Boss Pointer", new Color(1f, 0.3f, 0.25f, 0.95f), ui.art.skull);
             gatePointer = Pointer("Gate Pointer", Color.white, ui.art.gateIcon);
+            strayPointer = Pointer("Stray Pointer", new Color(0.55f, 0.95f, 1f, 0.95f), ui.art.heart);
+            beaconArrow = beaconPointer.GetChild(0).GetComponent<Image>();
             gateArrow = gatePointer.GetChild(0).GetComponent<Image>();
             flash = ui.Fill(root, "Flash", Color.clear);
         }
@@ -117,6 +128,7 @@ namespace Likhtarnyk
             flashLeft = 0f;
             flash.color = frost.color = Color.clear;
             gateRow.SetActive(run.gate != null);
+            glowRow.SetActive(run.rules.HasStory);
             dashRoot.SetActive(!run.rules.noDash);
             for (int i = 0; i < weaponSlots.Count; i++) weaponSlots[i].root.SetActive(run.rules.IsEndless || i < run.rules.weaponSlots);
             for (int i = 0; i < passiveSlots.Count; i++) passiveSlots[i].root.SetActive(run.rules.IsEndless || i < run.rules.passiveSlots);
@@ -127,8 +139,11 @@ namespace Likhtarnyk
         /// <summary>Спалах на весь екран: перехід між світами.</summary>
         public void Flash(Color color)
         {
-            flash.color = color;
+            // Приглушений колір: повна яскравість різала б очі серед ночі.
+            flash.color = color / color.maxColorComponent * 0.42f;
             flashLeft = 1f;
+            queue.Clear(); // оголошення зі старого світу вже ні до чого
+            announceAge = 99f;
         }
 
         /// <summary>Ховає повідомлення, поки поверх гри відкрито інший екран.</summary>
@@ -159,7 +174,7 @@ namespace Likhtarnyk
             timerNote.text = run.director.GoalText;
             kills.text = run.Kills.ToString();
             coins.text = run.Coins.ToString();
-            lanterns.text = $"{run.beacons.LitCount}/{run.beacons.All.Count}";
+            RefreshLanterns(run);
             RefreshGate(run);
             RefreshSpells(run, dt);
 
@@ -188,9 +203,44 @@ namespace Likhtarnyk
             Point(bossPointer, boss?.position, camera, run);
             bool gateReady = run.gate != null && run.gate.IsUsable;
             Point(gatePointer, gateReady ? run.gate.Position : (Vector3?)null, camera, run);
-            // Коли брама кличе, стрілка до ліхтаря лише плутала б.
-            Point(beaconPointer, gateReady ? null : NearestUnlit(run), camera, run);
+            // Спершу той, що гасне, далі незасвічений. Без потреби в сяйві стрілка мовчить, коли кличе брама.
+            var weak = NearestWeak(run);
+            beaconArrow.color = weak.HasValue ? new Color(1f, 0.45f, 0.25f, 0.95f) : new Color(1f, 0.8f, 0.4f, 0.75f);
+            bool calm = run.beacons.Kindled || (gateReady && !run.rules.HasStory);
+            Point(beaconPointer, weak ?? (calm ? null : NearestUnlit(run)), camera, run);
+            Point(strayPointer, run.strays.IsFollowing ? null : run.strays.Position, camera, run);
             TickAnnounce(dt);
+        }
+
+        void RefreshLanterns(Run run)
+        {
+            for (int i = 0; i < pips.Length; i++)
+            {
+                var beacon = run.beacons.All[i];
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 10f);
+                pips[i].color = !beacon.lit ? new Color(0.5f, 0.5f, 0.65f, 0.55f)
+                    : beacon.NeedsHelp && !run.beacons.Kindled ? Color.Lerp(new Color(1f, 0.35f, 0.25f, 0.55f), new Color(1f, 0.7f, 0.5f, 1f), pulse)
+                    : new Color(1f, 1f, 1f, 0.55f + 0.45f * beacon.fuel);
+            }
+            if (!run.rules.HasStory) return;
+            glowRow.SetActive(run.Outcome == Outcome.None && !run.director.FinalBattle);
+            UiKit.SetFill(glowBar, run.beacons.Kindled ? 1f : run.beacons.Glow);
+            glowIcon.color = run.beacons.Kindled ? Color.white : new Color(0.75f, 0.7f, 0.75f, 0.55f);
+        }
+
+        static Vector3? NearestWeak(Run run)
+        {
+            if (run.beacons.Kindled || run.Outcome != Outcome.None || !run.rules.HasStory) return null;
+            Vector3? best = null;
+            float bestDistance = float.MaxValue;
+            foreach (var beacon in run.beacons.All)
+            {
+                float distance = Vector3.Distance(beacon.position, run.hero.Position);
+                if (!beacon.NeedsHelp || distance > bestDistance) continue;
+                bestDistance = distance;
+                best = beacon.position;
+            }
+            return best;
         }
 
         void RefreshGate(Run run)
@@ -202,7 +252,7 @@ namespace Likhtarnyk
             gateSign.color = run.gate.IsOpen ? Color.white : new Color(1f, 1f, 1f, 0.5f);
             gateText.text = boss ? L.T("Бос тримає браму")
                 : run.gate.IsOpen ? Biomes.Of(run.gate.Destination).name
-                : L.F("Брама: {0} з {1}", Mathf.Min(run.beacons.LitCount, run.rules.gateLanterns), run.rules.gateLanterns);
+                : L.F("Брама: {0} з {1}", Mathf.Min(run.beacons.LitCount, run.gate.Need), run.gate.Need);
             gateText.color = boss ? new Color(1f, 0.7f, 0.6f) : run.gate.IsOpen ? tint : UiKit.Muted;
             gateArrow.color = tint;
         }

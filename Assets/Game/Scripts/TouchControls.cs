@@ -56,7 +56,7 @@ namespace Likhtarnyk
             dashIcon = ui.Icon(dashBack.transform, "Icon", art.passiveIcons[(int)PassiveId.Boots], UiKit.Center, Vector2.zero, Vector2.one * 116f, Color.white);
             OnPress(dashBack, () => dash = true);
 
-            var pauseBack = ui.Icon(group, "Pause", art.circle, UiKit.TopRight, new Vector2(-30f, -226f), Vector2.one * 104f, new Color(0f, 0f, 0f, 0.42f));
+            var pauseBack = ui.Icon(group, "Pause", art.circle, UiKit.TopRight, new Vector2(-30f, -280f), Vector2.one * 104f, new Color(0f, 0f, 0f, 0.42f));
             foreach (float x in new[] { -14f, 14f }) ui.Bar(pauseBack.transform, "Bar", UiKit.Center, new Vector2(x, 0f), new Vector2(12f, 40f), UiKit.Cream);
             OnPress(pauseBack, () => pause = true);
         }

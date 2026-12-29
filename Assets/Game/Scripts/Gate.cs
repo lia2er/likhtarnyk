@@ -27,7 +27,9 @@ namespace Likhtarnyk
         public Vector3 Position { get; }
         public BiomeId Destination { get; }
         public bool IsOpen { get; private set; }
-        bool IsReady => bossFell || run.beacons.LitCount >= run.rules.gateLanterns;
+        /// <summary>Кожна наступна брама цієї ночі вимагає на ліхтар більше.</summary>
+        public int Need { get; }
+        bool IsReady => bossFell || run.beacons.LitCount >= Need;
         /// <summary>Усе готово, та живий бос не пускає.</summary>
         public bool IsHeld => run.enemies.Boss != null && (IsOpen || IsReady);
         /// <summary>Бос тримає браму зачиненою, а остання битва — назавжди.</summary>
@@ -38,6 +40,7 @@ namespace Likhtarnyk
             this.run = run;
             Position = position;
             Destination = destination;
+            Need = Mathf.Min(run.beacons.All.Count, run.rules.gateLanterns + run.Crossings);
             color = Colors[(int)destination];
             go = Object.Instantiate(run.art.gate, position, Quaternion.LookRotation(new Vector3(-position.x * 0.35f, 0f, -Mathf.Abs(position.z) - 6f)), run.root);
             swirl = go.transform.Find("Swirl");

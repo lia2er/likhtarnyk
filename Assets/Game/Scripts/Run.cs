@@ -33,6 +33,11 @@ namespace Likhtarnyk
         public Beacons beacons { get; private set; }
         public Gate gate { get; private set; }
         public readonly Director director;
+        public readonly Strays strays;
+        /// <summary>Жарини, здобуті цієї ночі: по одній за кожен світ із повним сяйвом.</summary>
+        public readonly List<BiomeId> Embers = new List<BiomeId>();
+        /// <summary>Скільки людей виведено до світла.</summary>
+        public int Rescued { get; set; }
         public readonly float[] damageBy = new float[Defs.Weapons.Length];
         public readonly int[] slain = new int[Defs.Enemies.Length];
         /// <summary>Світи в порядку відвідин; перший — той, з якого почали.</summary>
@@ -40,6 +45,8 @@ namespace Likhtarnyk
 
         readonly int[] meta;
         readonly int seed;
+        /// <summary>Мить після брами, коли картки не затуляють нового світу.</summary>
+        float arriving;
 
         public HeroStats Stats { get; private set; }
         public float Time { get; private set; }
@@ -52,7 +59,7 @@ namespace Likhtarnyk
         public int PendingLevels { get; private set; }
         public int PendingChests { get; private set; }
         public int PendingGifts { get; private set; }
-        public bool HasChoice => PendingGifts > 0 || PendingChests > 0 || PendingLevels > 0;
+        public bool HasChoice => arriving <= 0f && (PendingGifts > 0 || PendingChests > 0 || PendingLevels > 0);
         /// <summary>Час із поправкою на швидкість ночі: за ним росте складність.</summary>
         public float NightTime => Time * rules.pace;
         /// <summary>Виклик провалено, бо минув час.</summary>
@@ -103,6 +110,7 @@ namespace Likhtarnyk
             pickups = new Pickups(this);
             beacons = new Beacons(this);
             director = new Director(this);
+            strays = new Strays(this);
             if (rules.gates) gate = new Gate(this, world.GateSpot, NextWorld());
         }
 
@@ -130,15 +138,18 @@ namespace Likhtarnyk
             beacons.Destroy();
             world.Destroy();
 
+            arriving = 1.8f;
             visited.Add(biome);
             world = new World(art, root, seed + visited.Count * 7919, biome, true);
             beacons = new Beacons(this);
             gate = new Gate(this, world.GateSpot, NextWorld());
             fx.SetBiome(biome);
             hero.Arrive(new Vector3(0f, 0f, -2.2f));
+            strays.OnCrossing();
             hero.Heal(Stats.maxHp * 0.2f);
             camera.Snap(hero.Position);
-            GainChest();
+            // Скриня чекає біля вогнища: спершу хай видно новий світ, а картки потім.
+            pickups.Drop(PickupKind.Chest, new Vector3(2.6f, 0f, -0.6f), 0);
             audio.Play(Sound.Portal, 1f, 0.75f);
             Rumble(0.7f);
             Announce(Biome.name, Biome.hint);
@@ -162,6 +173,7 @@ namespace Likhtarnyk
 
         public void Tick(HeroCommand command, float dt)
         {
+            arriving -= dt;
             if (Outcome == Outcome.Won)
             {
                 DawnTime += dt;
@@ -179,9 +191,29 @@ namespace Likhtarnyk
             projectiles.Tick(dt);
             pickups.Tick(dt);
             beacons.Tick(dt);
+            strays.Tick(dt);
             gate?.Tick(dt);
             fx.Tick(dt);
             fx.FollowAmbient(hero.Position);
+        }
+
+        /// <summary>Сяйво світу повне: хвиля світла, скриня й жарина світанку.</summary>
+        public void TakeEmber()
+        {
+            Embers.Add(world.Biome);
+            var gold = new Color(2.4f, 1.6f, 0.5f, 1f);
+            Flash(gold);
+            fx.Ring(hero.Position, 1f, 26f, 1.3f, gold);
+            fx.Burst(hero.Position + Vector3.up, gold, 80, 1.6f);
+            audio.Play(Sound.Evolve);
+            Rumble(0.8f);
+            camera.Shake(0.5f);
+            hero.debuffs.Clear();
+            hero.Heal(Stats.maxHp * 0.3f);
+            hero.Protect(1.5f);
+            enemies.HurtAround(hero.Position, 26f, 150f + NightTime, 12f);
+            pickups.Drop(PickupKind.Chest, hero.Position + Vector3.back * 1.8f, 0);
+            Announce("Жарина світанку!", "Вій слабшає, а ліхтарі тут уже не згаснуть");
         }
 
         public void GainXp(int amount)
@@ -196,7 +228,7 @@ namespace Likhtarnyk
             }
         }
 
-        public void GainCoins(int amount) => Coins += Mathf.Max(1, Mathf.RoundToInt(amount * Stats.gold * Defs.DarknessGold(rules.darkness) * (1f + 0.15f * Crossings)));
+        public void GainCoins(int amount) => Coins += Mathf.Max(1, Mathf.RoundToInt(amount * Stats.gold * Defs.DarknessGold(rules.darkness) * (1f + 0.1f * Mathf.Min(Crossings, 5))));
 
         public void GainChest() => PendingChests++;
 

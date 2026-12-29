@@ -15,6 +15,8 @@ namespace Likhtarnyk
         /// <summary>Повіки Вія: 0 — опущені, 1 — підняті.</summary>
         public float lids;
         public float hazardTick;
+        /// <summary>Ліхтар, який ця істота летить гасити.</summary>
+        public Beacons.Beacon prey;
         public bool elite, dead;
         public bool IsBoss => def.boss;
         /// <summary>Ворог щойно виник і ще не б'є.</summary>
@@ -62,6 +64,8 @@ namespace Likhtarnyk
 
             float growth = Defs.EnemyHealthScale(run.NightTime);
             if (def.boss) growth = Mathf.Max(1f, growth / Defs.EnemyHealthScale(def.bossTime));
+            // Кожна жарина, здобута цієї ночі, послаблює Вія.
+            if (kind == EnemyKind.Viy && run.rules.goal == Goal.Dawn) growth *= 1f - 0.12f * Mathf.Min(4, run.Embers.Count);
             growth *= 1f + 0.08f * run.Crossings; // кожна брама трохи підіймає ставки
             float health = def.hp * growth * (elite ? 9f : 1f) * Defs.DarknessHealth(run.rules.darkness) * run.rules.enemyHealth;
             float scale = elite ? 1.7f : def.boss ? 1f : run.Range(0.9f, 1.12f);
@@ -76,6 +80,7 @@ namespace Likhtarnyk
             };
             rig.root.localScale = Vector3.one * 0.01f;
             rig.root.position = enemy.position;
+            if (kind == EnemyKind.Moth || (!elite && (kind == EnemyKind.Bat || kind == EnemyKind.SnowWisp) && run.Chance(0.2f))) enemy.prey = run.beacons?.PickPrey();
             alive.Add(enemy);
             if (def.boss) Bosses.Add(enemy);
             return enemy;
@@ -215,6 +220,7 @@ namespace Likhtarnyk
                 case EnemyKind.Upyr: return new Color(1.2f, 0.25f, 0.3f);
                 case EnemyKind.Mara: return new Color(0.7f, 1.2f, 1.9f);
                 case EnemyKind.Viy: return new Color(1.9f, 0.9f, 0.3f);
+                case EnemyKind.Moth: return new Color(1.3f, 1.2f, 0.8f);
                 case EnemyKind.Leech:
                 case EnemyKind.Drowned:
                 case EnemyKind.Vodianyk: return new Color(0.35f, 0.9f, 0.55f);
@@ -329,7 +335,7 @@ namespace Likhtarnyk
             var heroPosition = run.hero.Position;
             var toHero = heroPosition - enemy.position;
             float distance = toHero.magnitude;
-            if (distance > LeashDistance && run.Outcome == Outcome.None)
+            if (enemy.prey == null && distance > LeashDistance && run.Outcome == Outcome.None)
             {
                 enemy.position = SpawnPoint();
                 toHero = heroPosition - enemy.position;
@@ -350,7 +356,7 @@ namespace Likhtarnyk
                 ? World.ClampToGlade(next, enemy.radius)
                 : run.world.Resolve(next, enemy.radius * 0.8f);
 
-            if (move.sqrMagnitude > 0.05f && enemy.state != 1) enemy.facing = Vector3.Slerp(enemy.facing, enemy.state == 2 ? enemy.dir : toward, 10f * dt);
+            if (move.sqrMagnitude > 0.05f && enemy.state != 1) enemy.facing = Vector3.Slerp(enemy.facing, enemy.state == 2 ? enemy.dir : enemy.prey != null ? move.normalized : toward, 10f * dt);
             Animate(enemy, move.magnitude, dt);
 
             if (!enemy.IsRising && enemy.stunTime <= 0f && distance < enemy.radius + Hero.Radius) Touch(enemy);
@@ -359,10 +365,16 @@ namespace Likhtarnyk
 
         Vector3 Think(Enemy enemy, Vector3 toward, float distance, float dt)
         {
+            if (enemy.prey != null || enemy.kind == EnemyKind.Moth)
+            {
+                var flight = HuntLantern(enemy, distance, dt);
+                if (flight.HasValue) return flight.Value;
+            }
             switch (enemy.kind)
             {
                 case EnemyKind.Bat:
                 case EnemyKind.SnowWisp:
+                case EnemyKind.Moth:
                     var side = new Vector3(-toward.z, 0f, toward.x);
                     return (toward + side * (Mathf.Sin(enemy.age * 3.2f + enemy.phase) * 0.75f)).normalized * enemy.speed;
 
@@ -386,7 +398,7 @@ namespace Likhtarnyk
                     enemy.timer -= dt;
                     if (distance < 10f && enemy.timer <= 0f)
                     {
-                        enemy.timer = 2.7f;
+                        enemy.timer = 3.2f;
                         run.projectiles.Hostile(ProjectileKind.Shard, enemy.position + Vector3.up * 0.8f, toward, 8f, enemy.damage, DebuffId.Chill);
                     }
                     return KeepDistance(enemy, toward, distance, 5f, 7.5f);
@@ -405,6 +417,24 @@ namespace Likhtarnyk
                 default:
                     return toward * enemy.speed;
             }
+        }
+
+        /// <summary>Політ до ліхтаря й кружляння над ним. null — гасити нічого, час братися до героя.</summary>
+        Vector3? HuntLantern(Enemy enemy, float heroDistance, float dt)
+        {
+            bool moth = enemy.kind == EnemyKind.Moth;
+            // Нетлю ніщо не відверне від світла, інші летючі кидаються на героя, щойно він поруч.
+            if (enemy.prey != null && (!enemy.prey.lit || run.beacons.Kindled || (!moth && heroDistance < 4.5f))) enemy.prey = null;
+            if (enemy.prey == null && moth) enemy.prey = run.beacons.PickPrey();
+            if (enemy.prey == null) return null;
+            var to = enemy.prey.position - enemy.position;
+            to.y = 0f;
+            float distance = to.magnitude;
+            var ahead = distance > 0.01f ? to / distance : Vector3.forward;
+            var side = new Vector3(-ahead.z, 0f, ahead.x);
+            if (distance > 1.5f) return (ahead + side * (Mathf.Sin(enemy.age * 4f + enemy.phase) * 0.45f)).normalized * enemy.speed;
+            enemy.prey.Drain((moth ? 0.05f : 0.03f) * dt);
+            return (side + ahead * (distance - 0.9f)) * (enemy.speed * 0.7f);
         }
 
         static Vector3 KeepDistance(Enemy enemy, Vector3 toward, float distance, float near, float far) =>
@@ -469,6 +499,11 @@ namespace Likhtarnyk
                     enemy.phase += dt * 17f;
                     enemy.rig.Flap(enemy.phase);
                     enemy.rig.Hover(enemy.phase * 0.3f, 0.12f, 12f);
+                    break;
+                case EnemyKind.Moth:
+                    enemy.phase += dt * 21f;
+                    enemy.rig.Flap(enemy.phase);
+                    enemy.rig.Hover(enemy.phase * 0.22f, 0.2f, 8f);
                     break;
                 case EnemyKind.Shadow:
                 case EnemyKind.Ashling:

@@ -19,8 +19,8 @@ namespace Likhtarnyk
     /// <summary>Чари на героєві. Світло ліхтарів і вогнища швидко їх знімає.</summary>
     public sealed class Debuffs
     {
-        public const float FreezeTime = 0.9f;
-        const float FreezeImmunity = 3f;
+        public const float FreezeTime = 0.75f;
+        const float FreezeImmunity = 4f;
         const float LightHelp = 6f;
 
         public static readonly DebuffDef[] All =
@@ -94,7 +94,7 @@ namespace Likhtarnyk
             float damage = 0f;
             float maxHp = run.Stats.maxHp;
             if (Has(DebuffId.Poison)) damage += Stacks(DebuffId.Poison) * (0.5f + 0.007f * maxHp);
-            if (Has(DebuffId.Burn)) damage += 1f + 0.022f * maxHp;
+            if (Has(DebuffId.Burn)) damage += 0.8f + 0.017f * maxHp;
             if (damage > 0f) run.hero.Drain(damage * dt);
 
             for (int i = 0; i < left.Length; i++)

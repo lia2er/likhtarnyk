@@ -7,7 +7,7 @@ namespace Likhtarnyk
     public enum EnemyKind
     {
         Shadow, Bat, Upyr, Swamp, Wolf, WolfKing, Mara, Viy,
-        Leech, Drowned, Frostling, SnowWisp, Imp, Ashling, Witch, Vodianyk, Khuha, Zmii
+        Leech, Drowned, Frostling, SnowWisp, Imp, Ashling, Witch, Vodianyk, Khuha, Zmii, Moth
     }
     public enum HeroId { Lamplighter, Cossack, Molfar }
     /// <summary>Частування в шинку: діє одну ніч.</summary>
@@ -250,7 +250,9 @@ namespace Likhtarnyk
             new EnemyDef { kind = EnemyKind.Khuha, name = "Хуга", about = "Мати завірюх. Крутить спіралі скалок і морозить землю.",
                 hp = 1200, speed = 2.6f, damage = 16, radius = 1f, xp = 80, flying = true, boss = true, bossTime = 150 },
             new EnemyDef { kind = EnemyKind.Zmii, name = "Змій Горинич", about = "Три голови дихають вогнем разом. Ставай між струменями.",
-                hp = 1450, speed = 2.3f, damage = 20, radius = 1.6f, xp = 80, boss = true, bossTime = 150 }
+                hp = 1450, speed = 2.3f, damage = 20, radius = 1.6f, xp = 80, boss = true, bossTime = 150 },
+            new EnemyDef { kind = EnemyKind.Moth, name = "Нетля", about = "Летить на світло й гасить ліхтарі. Збивай її першою.",
+                hp = 10, speed = 3.6f, damage = 4, radius = 0.4f, xp = 2, flying = true }
         };
 
         public static readonly HeroDef[] Heroes =

@@ -302,6 +302,7 @@ namespace Likhtarnyk.EditorTools
             var gate = new Canvas().Add(p => Mathf.Min(Circle(0, 0.1f, 0.82f)(p), Rect(0, -0.42f, 0.82f, 0.5f, 0.05f)(p)), 0x6F7480).Add(p => Mathf.Min(Circle(0, 0.1f, 0.54f)(p), Rect(0, -0.42f, 0.54f, 0.5f)(p)), 0x2A1650);
             for (int i = 0; i < 3; i++) gate.Add(Arc(0, -0.06f, 0.14f + i * 0.15f, 0.045f, i * 110f, i * 110f + 215f), i == 1 ? 0xD9A8FF : 0x8FD8FF);
             art.gateIcon = Icon("Gate", gate.Add(Circle(0, -0.06f, 0.075f), 0xFFFFFF).Add(Rect(0, 0.78f, 0.13f, 0.15f, 0.04f), 0xE8B23A));
+            art.emberIcon = Icon("Ember", Flame(new Canvas().Add(Circle(0, -0.2f, 0.74f), 0xFF8A24, 0.35f).Add(Circle(0, -0.24f, 0.54f), 0x8A2A18).Add(Circle(-0.03f, -0.22f, 0.45f), 0xE8501C), 0f, -0.2f, 1.15f));
             art.circle = Save("Circle", 256, new Canvas().Add(Circle(0, 0, 0.98f), 0xFFFFFF).Render(256, 0f), 0);
             art.pointer = Save("Pointer", 128, new Canvas().Add(Poly(0f, 0.98f, -0.34f, 0.62f, 0.34f, 0.62f), 0xFFFFFF).Add(Arc(0, 0, 0.56f, 0.045f, 0, 359), 0xFFFFFF, 0.8f).Render(128, 0f), 0);
 

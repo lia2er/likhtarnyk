@@ -79,7 +79,7 @@ namespace Likhtarnyk
                 firstBoss = EnemyKind.Khuha, secondBoss = EnemyKind.Khuha,
                 spawns = new[]
                 {
-                    new SpawnRule(EnemyKind.SnowWisp, 0, 0.7f, 0.5f), new SpawnRule(EnemyKind.Shadow, 0, 0.5f, 0.15f), new SpawnRule(EnemyKind.Frostling, 0, 0.14f, 0.4f),
+                    new SpawnRule(EnemyKind.SnowWisp, 0, 0.7f, 0.5f), new SpawnRule(EnemyKind.Shadow, 0, 0.5f, 0.15f), new SpawnRule(EnemyKind.Frostling, 0, 0.12f, 0.3f),
                     new SpawnRule(EnemyKind.Wolf, 60, 0.08f, 0.4f), new SpawnRule(EnemyKind.Upyr, 95, 0.05f, 0.3f)
                 }
             },
@@ -92,7 +92,7 @@ namespace Likhtarnyk
                 firstBoss = EnemyKind.Zmii, secondBoss = EnemyKind.Zmii,
                 spawns = new[]
                 {
-                    new SpawnRule(EnemyKind.Ashling, 0, 0.7f, 0.55f), new SpawnRule(EnemyKind.Shadow, 0, 0.5f, 0.15f), new SpawnRule(EnemyKind.Imp, 0, 0.1f, 0.5f),
+                    new SpawnRule(EnemyKind.Ashling, 0, 0.7f, 0.55f), new SpawnRule(EnemyKind.Shadow, 0, 0.5f, 0.15f), new SpawnRule(EnemyKind.Imp, 0, 0.09f, 0.4f),
                     new SpawnRule(EnemyKind.Witch, 60, 0.06f, 0.2f), new SpawnRule(EnemyKind.Upyr, 95, 0.05f, 0.25f)
                 }
             }

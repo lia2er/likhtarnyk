@@ -57,6 +57,7 @@ namespace Likhtarnyk
             if (!GraphicsOptions.IsWeb) MenuButton("Вийти", 3, game.Quit);
             record = UiKit.Shadowed(ui.Label(root, "Record", "", 26, TextAnchor.LowerLeft, UiKit.BottomLeft, new Vector2(118f, 60f), new Vector2(1000f, 36f), UiKit.Muted));
 
+            UiKit.Shadowed(ui.Label(root, "AI", Game.MadeWithAi, 22, TextAnchor.LowerLeft, UiKit.BottomLeft, new Vector2(118f, 26f), new Vector2(900f, 30f), UiKit.Muted));
             ui.Icon(root, "Coin", ui.art.coinIcon, UiKit.TopRight, new Vector2(-60f, -50f), new Vector2(48f, 48f), Color.white);
             coins = UiKit.Shadowed(ui.Label(root, "Coins", "", 42, TextAnchor.MiddleRight, UiKit.TopRight, new Vector2(-122f, -50f), new Vector2(300f, 48f), UiKit.Cream, true));
 
@@ -414,6 +415,8 @@ namespace Likhtarnyk
             lines.Add(L.F("Нечисті подолано: {0}", run.Kills));
             if (run.BossesKilled > 0) lines.Add(L.F("Босів: {0}", run.BossesKilled));
             lines.Add(L.F("Ліхтарів засвічено: {0}", run.TotalLit));
+            if (run.Embers.Count > 0) lines.Add(L.F("Жарин здобуто: {0}", run.Embers.Count));
+            if (run.Rescued > 0) lines.Add(L.F("Людей врятовано: {0}", run.Rescued));
             if (run.Crossings > 0) lines.Add(L.F("Світів пройдено: {0}", run.WorldsSeen));
             if (game.FoundWorlds != "") lines.Add($"<color=#FFCC6B>{L.F("Знайдено дорогу: {0}", game.FoundWorlds)}</color>");
             if (run.rules.darkness > 0) lines.Add(L.F("Темрява: {0}", run.rules.darkness));

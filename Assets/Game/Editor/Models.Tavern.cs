@@ -257,6 +257,31 @@ namespace Likhtarnyk.EditorTools
         /// <summary>Звичайна людина в кімнаті: освітлюється всім, силуетів крізь меблі не має.</summary>
         GameObject SavePerson(Model m) => Save(m.root);
 
+        /// <summary>Люди, яких виводять із темряви: 0 — жінка, 1 — дід, 2 — дитина.</summary>
+        GameObject Villager(string name, int look)
+        {
+            var m = NewModel(name);
+            float s = look == 2 ? 0.74f : 1f;
+            Pal coat = look == 0 ? Pal.DarkRed : look == 1 ? Pal.Brown : Pal.Linen, belt = look == 2 ? Pal.Red : Pal.Black;
+            Part(m, "Body", V(0, 0.3f, 0) * s, k =>
+            {
+                k.At(Vector3.zero, default, s);
+                k.Cone(V(0, look == 0 ? -0.14f : 0f, 0), look == 0 ? 0.37f : 0.28f, 0.17f, look == 0 ? 0.8f : 0.66f, 9, coat).Cone(V(0, 0.22f, 0), 0.28f, 0.26f, 0.07f, 9, belt);
+                k.Ball(V(0, 0.84f, 0), V(0.18f, 0.2f, 0.18f), 1, Pal.Skin);
+                Face(k, 0.84f, 0.16f);
+                if (look == 0) k.Box(V(0, 0.2f, 0.26f), V(0.24f, 0.42f, 0.04f), Pal.Linen, V(-14f, 0, 0)).Ball(V(0, 0.92f, -0.03f), V(0.23f, 0.21f, 0.21f), 1, Pal.FlowerWhite, 0.03f, 180).Gem(V(0.1f, 1.02f, 0.13f), Vector3.one * 0.08f, Pal.FlowerRed).Gem(V(-0.08f, 1.04f, 0.13f), Vector3.one * 0.08f, Pal.FlowerRed);
+                else if (look == 1) k.Tube(V(0, 0.78f, 0.14f), V(0, 0.5f, 0.2f), 0.1f, 0.02f, 6, Pal.Grey).Cone(V(0, 0.93f, 0), 0.22f, 0.19f, 0.16f, 9, Pal.FurDark);
+                else k.Ball(V(0, 0.93f, -0.03f), V(0.2f, 0.15f, 0.19f), 1, Pal.Straw, 0.08f, 181);
+                k.Reset();
+            });
+            foreach (int side in Sides)
+            {
+                Part(m, side < 0 ? "LegL" : "LegR", V(side * 0.11f, 0.34f, 0) * s, k => k.At(Vector3.zero, default, s).Tube(Vector3.zero, V(0, -0.26f, 0), 0.08f, 0.07f, 6, look == 1 ? Pal.Grey : Pal.DarkBlue).Box(V(0, -0.29f, 0.03f), V(0.12f, 0.1f, 0.2f), Pal.DarkBrown).Reset());
+                Part(m, side < 0 ? "ArmL" : "ArmR", V(side * 0.21f, 0.86f, 0) * s, k => k.At(Vector3.zero, default, s).Tube(Vector3.zero, V(side * 0.08f, -0.34f, 0.05f), 0.07f, 0.06f, 6, look == 0 ? Pal.Linen : coat).Ball(V(side * 0.09f, -0.38f, 0.06f), Vector3.one * 0.055f, 0, Pal.Skin).Reset());
+            }
+            return SavePerson(m);
+        }
+
         GameObject Barkeep()
         {
             var m = NewModel("Barkeep");

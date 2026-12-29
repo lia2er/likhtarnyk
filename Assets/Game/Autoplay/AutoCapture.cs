@@ -56,10 +56,15 @@ namespace Likhtarnyk.Autoplay
             game.Save.options.quality = 2;
             game.ApplySettings();
 
+            game.OpenTavern();
+            for (int i = 0; i < 90; i++) yield return null;
+            Shot(game, "1-tavern");
+            yield return Worlds(game);
+
             game.NextSeed = 7;
             game.StartRun();
             var run = game.Run;
-            var bot = new Bot(3, 0.14f, true);
+            var bot = new Bot(3, 0.14f, true) { Travels = false };
             float[] marks = { 60f, 200f, 420f };
             int mark = 0;
             while (run.Outcome == Outcome.None && mark < marks.Length)
@@ -97,6 +102,39 @@ namespace Likhtarnyk.Autoplay
             Log("збереження: " + SaveData.Load().coins);
             Log("Готово");
             Application.Quit(0);
+        }
+
+        /// <summary>Крізь брами в усі світи: знімок і час кадру в кожному.</summary>
+        static IEnumerator Worlds(Game game)
+        {
+            game.NextSeed = 11;
+            game.StartRun();
+            var run = game.Run;
+            var bot = new Bot(5, 0.14f, true);
+            int seen = 0;
+            while (run.Outcome == Outcome.None && seen < 5 && run.Time < 470f)
+            {
+                if (game.State == GameState.Choosing) { game.ChooseOffer(bot.Pick(run, game.Offers)); continue; }
+                run.hero.Heal(1000f);
+                if (run.Crossings == seen && !run.gate.IsUsable) { game.Step(bot.Think(run, 1f / 30f), 1f / 30f); if (UnityEngine.Random.value < 0.02f) yield return null; continue; }
+                game.Pilot = r => bot.Think(r, 1f / 60f);
+                yield return null;
+                game.Pilot = null;
+                if (run.Crossings == seen) continue;
+                seen = run.Crossings;
+                Shot(game, $"w{seen}-{run.world.Biome}-crossing");
+                for (int i = 0; i < 240 && run.Outcome == Outcome.None; i++)
+                {
+                    if (game.State == GameState.Choosing) game.ChooseOffer(bot.Pick(run, game.Offers));
+                    run.hero.Heal(1000f);
+                    game.Pilot = r => bot.Think(r, 1f / 60f);
+                    yield return null;
+                }
+                game.Pilot = null;
+                Log($"світ {seen}: {run.world.Biome}, {UiKit.Clock(run.Time)}");
+                Shot(game, $"w{seen}-{run.world.Biome}");
+                yield return Measure(game, bot);
+            }
         }
 
         /// <summary>Крок гри разом із малюванням 1920×1080 і очікуванням відеокарти.</summary>

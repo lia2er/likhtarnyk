@@ -345,7 +345,9 @@ public class NightTests
         Assert.IsFalse(run.gate.IsOpen, "Нова брама ще спить");
         Assert.AreEqual(0, run.beacons.LitCount);
         Assert.AreEqual(run.rules.gateLanterns, run.TotalLit);
-        Assert.Greater(run.PendingChests, chests, "За перехід — скриня");
+        run.hero.Arrive(new Vector3(2.4f, 0f, -1.4f));
+        for (int i = 0; i < 60; i++) { run.hero.Protect(1f); run.Tick(default, Dt); }
+        Assert.Greater(run.PendingChests, chests, "За перехід — скриня біля вогнища");
         Assert.GreaterOrEqual(run.Level, level);
         Assert.IsFalse(run.visited.Contains(run.gate.Destination), "Спершу ведуть туди, де ще не були");
         yield return Hold(3);
@@ -418,6 +420,122 @@ public class NightTests
         debuffs.Apply(DebuffId.Curse);
         for (int i = 0; i < 90; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
         Assert.IsFalse(debuffs.Has(DebuffId.Curse), "Біля вогнища чари минають швидко");
+        yield return null;
+    }
+
+    /// <summary>Світить ліхтар, стоячи поруч, без ворогів.</summary>
+    static void Light(Run run, Beacons.Beacon beacon)
+    {
+        run.hero.Arrive(beacon.position - beacon.position.normalized * 1.2f);
+        for (int i = 0; i < 60 * 4 && !beacon.lit; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.IsTrue(beacon.lit);
+    }
+
+    [UnityTest]
+    public IEnumerator LanternsBurnOutRefillAndAttractMoths()
+    {
+        game.StartRun();
+        var run = game.Run;
+        var beacon = run.beacons.All[0];
+        Light(run, beacon);
+        run.hero.Arrive(Vector3.back * 2f);
+        for (int i = 0; i < 60 * 30; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.Less(beacon.fuel, 0.75f, "Олія вигоряє");
+        run.hero.Arrive(beacon.position - beacon.position.normalized * 1.2f);
+        for (int i = 0; i < 60 * 2; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.Greater(beacon.fuel, 0.95f, "Поруч із героєм олія доливається");
+
+        // Одна нетля гасить набагато швидше, ніж ліхтар догоряє сам.
+        run.enemies.VanishAll();
+        run.hero.Arrive(-beacon.position * 0.6f);
+        var moth = run.enemies.Spawn(EnemyKind.Moth, beacon.position + Vector3.right * 4f);
+        Assert.AreSame(beacon, moth.prey);
+        for (int i = 0; i < 60 * 25 && beacon.lit; i++) { run.hero.Protect(1f); beacon.Drain(0f); run.Tick(default, Dt); }
+        Assert.IsFalse(beacon.lit, "Нетля загасила");
+        Assert.AreEqual(0, run.beacons.LitCount);
+
+        int total = run.TotalLit;
+        Light(run, beacon);
+        Assert.AreEqual(total, run.TotalLit, "Повторне засвічення не дає нагороди");
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator FullGlowGivesEmberAndKeepsLanternsBurning()
+    {
+        game.StartRun();
+        var run = game.Run;
+        foreach (var beacon in run.beacons.All) Light(run, beacon);
+        for (int i = 0; i < 60 * 90 && !run.beacons.Kindled; i++)
+        {
+            foreach (var beacon in run.beacons.All) if (beacon.lit) beacon.fuel = 1f;
+            run.enemies.VanishAll();
+            run.Tick(default, Dt);
+        }
+        Assert.IsTrue(run.beacons.Kindled);
+        CollectionAssert.AreEqual(new[] { BiomeId.Forest }, run.Embers);
+        int lit = run.beacons.LitCount;
+        for (int i = 0; i < 60 * 100; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.AreEqual(lit, run.beacons.LitCount, "Після жарини ліхтарі не гаснуть");
+        game.GiveUp();
+        Assert.IsTrue(SaveData.Load().embers[0], "Жарина лишається й після поразки");
+        yield return null;
+    }
+
+    [UnityTest]
+    public IEnumerator StrayFollowsHeroToLightAndMovesToTavern()
+    {
+        game.StartRun();
+        var run = game.Run;
+        for (int i = 0; i < 60 * 60 && !run.strays.Position.HasValue; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.IsTrue(run.strays.Position.HasValue, "Хтось заблукав");
+        run.hero.Arrive(run.strays.Position.Value + Vector3.forward);
+        for (int i = 0; i < 60 * 30 && run.Rescued == 0; i++)
+        {
+            run.enemies.VanishAll();
+            var to = -run.hero.Position;
+            run.Tick(new HeroCommand { move = to.magnitude > 1f ? new Vector2(to.x, to.z).normalized : Vector2.zero }, Dt);
+        }
+        Assert.AreEqual(1, run.Rescued, "Доведено до вогнища");
+        Assert.IsFalse(run.strays.Position.HasValue);
+        game.GiveUp();
+        Assert.AreEqual(1, game.Save.rescued);
+        game.OpenTavern();
+        yield return Hold(3);
+        Assert.AreEqual(GameState.Tavern, game.State);
+    }
+
+    [UnityTest]
+    public IEnumerator AllEmbersAndViyBringTheEnding()
+    {
+        for (int i = 1; i < 4; i++) game.Save.embers[i] = true;
+        for (int attempt = 0; attempt < 2; attempt++)
+        {
+            game.StartRun();
+            var run = game.Run;
+            if (attempt == 0) run.TakeEmber();
+            var viy = run.enemies.Spawn(EnemyKind.Viy, new Vector3(0f, 0f, 8f));
+            run.Tick(default, Dt);
+            run.enemies.HurtAround(viy.position, 3f, 1000000f, 0f);
+            Assert.AreEqual(Outcome.Won, run.Outcome);
+            yield return Hold(60 * 7);
+            Assert.AreEqual(GameState.Results, game.State);
+            Assert.AreEqual(attempt == 0, IsOpen("Ending"), "Фінал показано рівно раз");
+            if (attempt == 0) { game.CloseEnding(); Assert.IsTrue(IsOpen("Results")); }
+        }
+        Assert.IsTrue(SaveData.Load().finished);
+    }
+
+    [UnityTest]
+    public IEnumerator ChallengeLanternsNeverBurnOut()
+    {
+        game.StartChallenge(Challenges.All.First(c => c.id == "nodash"));
+        var run = game.Run;
+        Light(run, run.beacons.All[0]);
+        for (int i = 0; i < 60 * 120; i++) { run.enemies.VanishAll(); run.Tick(default, Dt); }
+        Assert.AreEqual(1, run.beacons.LitCount);
+        Assert.AreEqual(0f, run.beacons.Glow);
+        Assert.IsFalse(run.strays.Position.HasValue);
         yield return null;
     }
 
@@ -647,6 +765,47 @@ public class NightTests
         finally { InputSystem.RemoveDevice(screen); }
     }
 
+    [UnityTest]
+    public IEnumerator TouchWorksInTavern()
+    {
+        var screen = InputSystem.AddDevice<Touchscreen>();
+        int id = 10;
+        IEnumerator Tap(Vector2 at)
+        {
+            id++;
+            Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Began, at);
+            yield return null;
+            yield return null;
+            Finger(screen, id, UnityEngine.InputSystem.TouchPhase.Ended, at);
+            yield return null;
+            yield return null;
+        }
+        try
+        {
+            game.OpenTavern();
+            yield return Hold(3);
+            yield return Tap(new Vector2(UnityEngine.Screen.width * 0.5f, 4f));
+            Assert.AreEqual(ControlScheme.Touch, game.Input.Scheme);
+
+            // Кнопка праворуч унизу біля дошки викликів.
+            game.Tavern.GoTo(Tavern.Stations[(int)StationId.Board]);
+            yield return Hold(2);
+            yield return Tap(Center("Safe Area/Touch/Dash"));
+            Assert.IsTrue(IsOpen("Challenges"));
+            game.CloseScreen();
+            yield return Hold(3);
+
+            // Перші 0,2 с після відкриття екрана дотики навмисно не зараховуються.
+            yield return new WaitForSecondsRealtime(0.3f);
+            // Дотик до підпису замість прогулянки.
+            var sign = game.Canvas.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.name == Tavern.Stations[(int)StationId.Stove].name);
+            yield return Tap(RectTransformUtility.WorldToScreenPoint(null, ((RectTransform)sign.transform).TransformPoint(((RectTransform)sign.transform).rect.center)));
+            Assert.IsTrue(IsOpen("Meals"));
+            Assert.AreEqual(StationId.Stove, game.Tavern.Near.id);
+        }
+        finally { InputSystem.RemoveDevice(screen); }
+    }
+
     Vector2 Center(string path)
     {
         foreach (Transform area in game.Canvas.transform)
@@ -755,7 +914,7 @@ public class NightTests
                 Play(game, run, new Bot(seed, reaction, clever), 3600f);
                 float ms = (float)watch.Elapsed.TotalMilliseconds / Mathf.Max(1f, run.Time * 30f);
                 int top = run.loadout.WeaponOrder.Max(w => run.loadout.Weapon(w));
-                runs.Add($"{UiKit.Clock(run.Time)} р{run.Level} вб{run.Kills} зб{run.loadout.WeaponOrder.Count}/{top} бос{run.BossesKilled} м{run.Coins} {ms:0.00}мс");
+                runs.Add($"{UiKit.Clock(run.Time)} р{run.Level} вб{run.Kills} зб{run.loadout.WeaponOrder.Count}/{top} бос{run.BossesKilled} м{run.Coins} б{run.Crossings} {ms:0.00}мс");
                 yield return null;
             }
             Debug.Log($"[Баланс] безкінечна, {label}: {string.Join(" ; ", runs)}");
@@ -800,7 +959,7 @@ public class NightTests
                         if (run.director.FinalBattle) final += 1f / 30f;
                     }
                     int evolved = run.loadout.WeaponOrder.Count(w => run.loadout.IsEvolved(w));
-                    runs.Add($"{(run.Outcome == Outcome.Won ? "СВІТАНОК" : UiKit.Clock(run.Time))}{(final > 0f ? $"+{final:0}с" : "")} р{run.Level} вб{run.Kills} м{run.Coins} л{run.beacons.LitCount} п{evolved}");
+                    runs.Add($"{(run.Outcome == Outcome.Won ? "СВІТАНОК" : UiKit.Clock(run.Time))}{(final > 0f ? $"+{final:0}с" : "")} р{run.Level} вб{run.Kills} м{run.Coins} л{run.TotalLit} п{evolved} б{run.Crossings} ж{run.Embers.Count} лю{run.Rescued}{(run.Outcome == Outcome.Won ? "" : " у " + run.world.Biome)}");
                     yield return null;
                 }
                 lines.Add($"[Баланс] {label} | {Defs.Of(hero).name}: {string.Join(" ; ", runs)}");
@@ -963,6 +1122,43 @@ public class NightTests
             yield return Play(null, 1.6f);
             Snapshot.Take(game, name + "-4gate.jpg");
         }
+        // Нетлі, заблукала людина, врятовані в шинку та фінал.
+        game.Save.startWorld = 0;
+        game.StartRun();
+        var story = game.Run;
+        for (int i = 0; i < 2; i++) { story.hero.Arrive(story.beacons.All[i].position + Vector3.back); yield return Play(null, 2.6f); }
+        story.beacons.All[0].fuel = 0.25f;
+        for (int i = 0; i < 5; i++) story.enemies.Spawn(EnemyKind.Moth, story.beacons.All[1].position + story.OnCircle(Vector3.zero, 2f)).prey = story.beacons.All[1];
+        yield return Play(null, 1.2f);
+        Snapshot.Take(game, folder + "60-moths.jpg");
+        while (!story.strays.Position.HasValue && story.Time < 120f) { story.hero.Heal(100f); if (game.State == GameState.Choosing) game.ChooseOffer(0); else game.Step(default, Dt * 2f); }
+        story.enemies.VanishAll();
+        story.hero.Arrive(story.strays.Position.Value + new Vector3(-4f, 0f, -1f));
+        story.camera.Snap(story.hero.Position);
+        yield return Play(null, 1f);
+        Snapshot.Take(game, folder + "61-stray.jpg");
+        story.TakeEmber();
+        yield return Play(null, 0.7f);
+        Snapshot.Take(game, folder + "62-ember.jpg");
+        game.Save.rescued = 7;
+        game.Save.embers[0] = game.Save.embers[2] = true;
+        game.OpenTavern();
+        yield return Settle();
+        yield return Settle();
+        yield return Settle();
+        Snapshot.Take(game, folder + "63-tavern-full.jpg");
+        for (int i = 0; i < 4; i++) game.Save.embers[i] = true;
+        game.StartRun();
+        game.Run.enemies.Spawn(EnemyKind.Viy, new Vector3(0f, 0f, 8f));
+        yield return Play(null, 0.2f);
+        game.Run.enemies.HurtAround(new Vector3(0f, 0f, 8f), 5f, 1000000f, 0f);
+        yield return Hold(60 * 7);
+        yield return Settle();
+        Snapshot.Take(game, folder + "64-ending.jpg");
+        game.CloseEnding();
+        game.Save.startWorld = (int)BiomeId.Ashes;
+        game.StartRun();
+        foreach (var beacon in game.Run.beacons.All.Take(3)) { game.Run.hero.Arrive(beacon.position + Vector3.back); yield return Play(null, 2.6f); }
         // Усі чари разом і мить переходу.
         foreach (var debuff in Debuffs.All) game.Run.hero.debuffs.Apply(debuff.id, 3);
         yield return Play(null, 0.4f);
@@ -1083,6 +1279,22 @@ public class NightTests
             game.OpenShop();
             yield return Settle();
             Snapshot.Take(game, folder + "4-shop.jpg");
+            for (int i = 0; i < Defs.Enemies.Length; i++) game.Save.slain[i] = 40;
+            game.Save.meal = (int)MealId.Honey;
+            game.OpenTavern();
+            yield return Settle();
+            yield return Settle();
+            yield return Settle();
+            Snapshot.Take(game, folder + "8-tavern.jpg");
+            foreach (var id in new[] { StationId.Door, StationId.Stove, StationId.Book, StationId.Heroes })
+            {
+                game.Visit(Tavern.Stations[(int)id]);
+                yield return Settle();
+                if (id == StationId.Book) { UiKit.Focus(game.Canvas.transform.Find("Bestiary/Panel/Khuha").GetComponent<UnityEngine.UI.Button>()); yield return Settle(); }
+                Snapshot.Take(game, folder + "9-" + id + ".jpg");
+                game.CloseScreen();
+                yield return Hold(2);
+            }
             game.NextSeed = 11;
             game.StartRun();
             yield return Hold(40);

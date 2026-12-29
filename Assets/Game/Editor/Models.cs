@@ -33,10 +33,11 @@ namespace Likhtarnyk.EditorTools
             art.biomes = new[] { Forest(), SwampWorld(), FrostWorld(), AshesWorld() };
             art.heroes = new[] { Lamplighter(), Cossack(), Molfar() };
             art.enemies = new[] { Shadow(), Bat(), Upyr(), Swamp(), Wolf("Wolf", 1f, false), Wolf("Wolf King", 1.95f, true), Mara(), Viy(),
-                Leech(), Drowned(), Frostling(), SnowWisp(), Imp(), Ashling(), Witch(), Vodianyk(), Khuha(), Zmii() };
+                Leech(), Drowned(), Frostling(), SnowWisp(), Imp(), Ashling(), Witch(), Vodianyk(), Khuha(), Zmii(), Moth() };
             BuildProps();
             BuildGate();
             BuildTavern();
+            art.villagers = new[] { Villager("Villager Woman", 0), Villager("Villager Man", 1), Villager("Villager Child", 2) };
             BuildProjectiles();
             BuildPickups();
         }
