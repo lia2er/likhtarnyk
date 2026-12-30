@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Likhtarnyk.EditorTools
 {
     /// <summary>
-    /// Синтезує музику та звуки у WAV. Лад — гармонічний ля мінор з опорою на ре
+    /// Синтезує музику у WAV і підключає готові звуки. Лад — гармонічний ля мінор з опорою на ре
     /// (так званий український дорійський): ре мі фа соль# ля сі до.
     /// </summary>
     public sealed class AudioBaker
@@ -615,108 +615,21 @@ namespace Likhtarnyk.EditorTools
             return data;
         }
 
-        static float[] Mix(params (float[] data, float at)[] parts)
-        {
-            int length = 0;
-            foreach (var (data, at) in parts) length = Mathf.Max(length, (int)(at * Rate) + data.Length);
-            var result = new float[length];
-            foreach (var (data, at) in parts)
-                for (int i = 0; i < data.Length; i++) result[(int)(at * Rate) + i] += data[i];
-            return result;
-        }
-
-        float[] BellTone(float hz, float seconds)
-        {
-            var data = new float[(int)(seconds * Rate)];
-            float[] ratios = { 0.5f, 1f, 1.19f, 1.56f, 2f, 2.51f, 3.01f, 4.1f }, gains = { 0.5f, 1f, 0.6f, 0.4f, 0.5f, 0.25f, 0.2f, 0.12f };
-            for (int i = 0; i < data.Length; i++)
-            {
-                float t = (float)i / Rate;
-                for (int k = 0; k < ratios.Length; k++) data[i] += gains[k] * Mathf.Sin(t * hz * ratios[k] * 2f * Mathf.PI) * Mathf.Exp(-t * (1.4f + k * 0.9f));
-                data[i] *= Mathf.Min(1f, i / 60f) * Mathf.Clamp01((seconds - t) * 6f);
-            }
-            return data;
-        }
-
-        float[] Notes(float step, float seconds, params string[] notes)
-        {
-            var parts = new (float[], float)[notes.Length * 2];
-            for (int i = 0; i < notes.Length; i++)
-            {
-                parts[i * 2] = (Pluck(Midi(notes[i]), seconds, 0.7f), i * step);
-                parts[i * 2 + 1] = (Tone(seconds * 0.7f, Hz(Midi(notes[i])), Hz(Midi(notes[i])), 0.35f, 0f), i * step);
-            }
-            return Mix(parts);
-        }
-
-        public AudioClip[] Sounds()
-        {
-            var bank = new Dictionary<Sound, float[]>
-            {
-                [Sound.Click] = Tone(0.06f, 900f, 600f, 0.5f, 0.3f),
-                [Sound.Bolt] = Tone(0.16f, 1250f, 520f, 0.5f, 0.12f),
-                [Sound.Slash] = Tone(0.2f, 500f, 160f, 0.06f, 1.2f, 0.45f, 1.6f),
-                [Sound.Thunder] = Mix((Tone(0.12f, 2400f, 300f, 0.15f, 1.4f, 0.9f), 0f), (Tone(0.8f, 90f, 38f, 0.7f, 1.6f, 0.07f), 0.03f)),
-                [Sound.Splash] = Mix((Tone(0.3f, 700f, 240f, 0.12f, 0.9f, 0.3f), 0f), (Tone(0.12f, 480f, 900f, 0.35f, 0f), 0.05f), (Tone(0.1f, 620f, 1150f, 0.25f, 0f), 0.13f)),
-                [Sound.Bell] = BellTone(330f, 1.8f),
-                [Sound.Axe] = Mix((Tone(0.11f, 380f, 220f, 0.1f, 0.9f, 0.35f, 1.4f), 0f), (Tone(0.11f, 420f, 240f, 0.1f, 0.7f, 0.35f, 1.4f), 0.12f)),
-                [Sound.Hit] = Tone(0.08f, 260f, 120f, 0.6f, 0.9f, 0.5f),
-                [Sound.Kill] = Tone(0.24f, 420f, 70f, 0.5f, 0.8f, 0.3f),
-                [Sound.Spark] = Tone(0.13f, 1320f, 1760f, 0.5f, 0f, 0.5f, 2f, 0.15f),
-                [Sound.Coin] = Mix((Tone(0.08f, 1568f, 1568f, 0.4f, 0f), 0f), (Tone(0.26f, 2093f, 2093f, 0.45f, 0f), 0.06f)),
-                [Sound.Heal] = Notes(0.08f, 0.6f, "A4", "C5", "E5"),
-                [Sound.LevelUp] = Notes(0.085f, 0.9f, "D5", "F5", "A5", "D6"),
-                [Sound.Hurt] = Mix((Tone(0.28f, 230f, 60f, 0.9f, 1.1f, 0.25f), 0f), (Tone(0.1f, 900f, 200f, 0.2f, 0.5f, 0.7f), 0f)),
-                [Sound.Dash] = Tone(0.24f, 260f, 720f, 0.05f, 1.1f, 0.25f, 1.3f),
-                [Sound.Beacon] = Mix((Tone(0.6f, 140f, 320f, 0.15f, 0.9f, 0.12f), 0f), (Notes(0.1f, 1.2f, "D4", "A4", "D5", "F5"), 0.1f)),
-                [Sound.Roar] = Roar(1.5f),
-                [Sound.Telegraph] = Mix((Tone(0.9f, 110f, 330f, 0.5f, 0.12f, 0.2f, 0.7f, 0.8f), 0f), (Tone(0.9f, 116f, 349f, 0.4f, 0f, 0.2f, 0.7f, 0.8f), 0f)),
-                [Sound.Beam] = Mix((Tone(0.7f, 900f, 110f, 0.5f, 1.2f, 0.6f, 1.2f, 0.9f), 0f), (Tone(0.8f, 70f, 35f, 0.9f, 0.5f, 0.1f), 0f)),
-                [Sound.Win] = Notes(0.14f, 2f, "C5", "E5", "G5", "C6", "E6"),
-                [Sound.Lose] = Notes(0.24f, 1.6f, "A4", "G#4", "F4", "E4", "D4"),
-                [Sound.Chest] = Mix((Tone(0.18f, 180f, 120f, 0.5f, 0.6f, 0.2f), 0f), (Notes(0.07f, 1f, "A4", "D5", "F5", "A5", "D6"), 0.12f)),
-                [Sound.Evolve] = Mix((BellTone(294f, 2f), 0f), (Notes(0.09f, 1.6f, "D5", "A5", "D6", "F6", "A6"), 0.1f), (Tone(0.9f, 160f, 900f, 0.1f, 0.5f, 0.2f, 0.8f), 0f)),
-                [Sound.Boom] = Tone(0.6f, 130f, 34f, 1f, 1.5f, 0.12f),
-                [Sound.Debuff] = Mix((Tone(0.34f, 520f, 210f, 0.4f, 0.25f, 0.3f, 1.6f, 0.7f), 0f), (Tone(0.3f, 551f, 196f, 0.3f, 0f, 0.3f, 1.6f, 0.7f), 0.03f)),
-                [Sound.Freeze] = Mix((Tone(0.12f, 3200f, 1400f, 0.2f, 1.1f, 0.95f), 0f), (Chime(96, 0.9f), 0.02f), (Chime(101, 0.8f), 0.07f), (Chime(90, 0.9f), 0.13f), (Tone(0.2f, 900f, 300f, 0.1f, 0.8f, 0.8f), 0.05f)),
-                [Sound.Portal] = Mix((Wind(1.7f), 0f), (Tone(1.4f, 90f, 420f, 0.35f, 0.1f, 0.1f, 1.1f, 0.6f), 0f), (Notes(0.11f, 1.5f, "D4", "A4", "E5", "A5"), 0.25f)),
-                [Sound.Door] = Mix((Tone(0.35f, 150f, 240f, 0.25f, 0.5f, 0.12f, 1f, 0.9f), 0f), (Tone(0.16f, 110f, 60f, 0.9f, 0.9f, 0.2f), 0.34f)),
-                [Sound.Talk] = Mix((Tone(0.09f, 190f, 230f, 0.6f, 0.05f, 0.3f, 0.8f, 0.8f), 0f), (Tone(0.09f, 220f, 180f, 0.6f, 0.05f, 0.3f, 0.8f, 0.8f), 0.11f), (Tone(0.12f, 200f, 160f, 0.6f, 0.05f, 0.3f, 0.8f, 0.8f), 0.22f))
-            };
-            var clips = new AudioClip[Enum.GetValues(typeof(Sound)).Length];
-            foreach (var pair in bank) clips[(int)pair.Key] = Save("Sfx " + pair.Key, pair.Value, 0.8f);
-            return clips;
-        }
-
-        float[] Roar(float seconds)
-        {
-            var data = new float[(int)(seconds * Rate)];
-            float phase = 0f, low = 0f, a = 0f;
-            for (int i = 0; i < data.Length; i++)
-            {
-                float t = (float)i / data.Length;
-                float hz = Mathf.Lerp(70f, 118f, Mathf.Sin(t * Mathf.PI)) * (1f + 0.09f * Mathf.Sin(i * 0.0045f));
-                phase = (phase + hz / Rate) % 1f;
-                low += (Noise() - low) * 0.15f;
-                float raw = (phase * 2f - 1f) * (0.7f + 0.3f * Mathf.Sin(i * 0.02f)) + low * 1.6f;
-                a += (raw - a) * Mathf.Lerp(0.05f, 0.2f, Mathf.Sin(t * Mathf.PI));
-                data[i] = a * Mathf.Clamp01(t * 12f) * Mathf.Pow(1f - t, 1.2f);
-            }
-            return data;
-        }
+        /// <summary>Звуки вибрано на слух: готові файли в Assets/Game/Sounds, назва як у Sound. Майже всі робить sounds/synth.py.</summary>
+        public static AudioClip[] Sounds() =>
+            Array.ConvertAll((Sound[])Enum.GetValues(typeof(Sound)), sound => Import($"Assets/Game/Sounds/{sound}.wav", false));
 
         // ---------- Файли ----------
 
-        AudioClip Save(string name, float[] mono, float peak) => Write(name, mono, null, peak, false);
-        AudioClip Save(string name, Track track, float peak) => Write(name, track.left, track.right, peak, true);
-
-        AudioClip Write(string name, float[] left, float[] right, float peak, bool music)
+        AudioClip Save(string name, Track track, float peak)
         {
+            const int channels = 2;
+            float[] left = track.left, right = track.right;
             float max = 1e-5f;
             foreach (float v in left) max = Mathf.Max(max, Mathf.Abs(v));
-            if (right != null) foreach (float v in right) max = Mathf.Max(max, Mathf.Abs(v));
+            foreach (float v in right) max = Mathf.Max(max, Mathf.Abs(v));
             float gain = peak / max;
-            int channels = right == null ? 1 : 2, bytes = left.Length * channels * 2;
+            int bytes = left.Length * channels * 2;
             string path = $"{folder}/{name}.wav";
             using (var writer = new BinaryWriter(File.Create(path)))
             {
@@ -735,9 +648,14 @@ namespace Likhtarnyk.EditorTools
                 for (int i = 0; i < left.Length; i++)
                 {
                     writer.Write((short)(Mathf.Clamp(left[i] * gain, -1f, 1f) * 32000f));
-                    if (right != null) writer.Write((short)(Mathf.Clamp(right[i] * gain, -1f, 1f) * 32000f));
+                    writer.Write((short)(Mathf.Clamp(right[i] * gain, -1f, 1f) * 32000f));
                 }
             }
+            return Import(path, true);
+        }
+
+        static AudioClip Import(string path, bool music)
+        {
             AssetDatabase.ImportAsset(path);
             var importer = (AudioImporter)AssetImporter.GetAtPath(path);
             var settings = importer.defaultSampleSettings;

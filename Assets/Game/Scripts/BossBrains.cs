@@ -102,7 +102,7 @@ namespace Likhtarnyk
                         AddCircle(i == 0 ? run.hero.Position : Near(run.hero.Position, 2.5f, 6f), 2.1f, 0.9f + i * 0.14f, 15f, DebuffId.Mire);
                     break;
                 case 1:
-                    run.audio.Play(Sound.Bolt, 0.8f, 0.5f);
+                    run.audio.Play(Sound.Spit, 0.8f, 0.5f);
                     int spits = furious ? 9 : 6;
                     for (int i = 0; i < spits; i++)
                         run.projectiles.Hostile(ProjectileKind.Spit, boss.position + Vector3.up, Quaternion.Euler(0f, (i - (spits - 1) / 2f) * 13f, 0f) * toward, 7f, 11f, DebuffId.Poison);
@@ -279,7 +279,7 @@ namespace Likhtarnyk
         {
             for (int i = 0; i < count; i++)
                 run.projectiles.Hostile(kind, boss.position + Vector3.up * 0.8f, Quaternion.Euler(0f, offset + i * 360f / count, 0f) * Vector3.forward, speed, damage, debuff);
-            run.audio.Play(Sound.Bolt, 0.8f, 0.6f);
+            run.audio.Play(Sound.Spit, 0.8f, 0.6f);
         }
 
         static Vector3 Circle(Enemy boss, Vector3 toward, float distance, float near, float far)

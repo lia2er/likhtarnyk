@@ -26,6 +26,18 @@ namespace Likhtarnyk.EditorTools
         [MenuItem("Ліхтарник/Згенерувати все, крім звуку")]
         public static void GenerateWithoutAudio() => Generate(false);
 
+        /// <summary>Після заміни файлів у Assets/Game/Sounds: музики й моделей не чіпає.</summary>
+        [MenuItem("Ліхтарник/Оновити звуки")]
+        public static void GenerateSounds()
+        {
+            AssetDatabase.Refresh();
+            var art = AssetDatabase.LoadAssetAtPath<Art>(Generated + "/Art.asset");
+            art.sounds = AudioBaker.Sounds();
+            EditorUtility.SetDirty(art);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Ліхтарник] Звуки оновлено");
+        }
+
         static void Generate(bool audio)
         {
             Directory.CreateDirectory(Generated);
@@ -60,7 +72,7 @@ namespace Likhtarnyk.EditorTools
             if (audio)
             {
                 var baker = new AudioBaker(Generated + "/Audio");
-                art.sounds = baker.Sounds();
+                art.sounds = AudioBaker.Sounds();
                 baker.Music(art);
             }
             EditorUtility.SetDirty(art);

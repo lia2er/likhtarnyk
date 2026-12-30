@@ -5,7 +5,7 @@ namespace Likhtarnyk
     public enum Sound
     {
         Click, Bolt, Slash, Thunder, Splash, Bell, Axe, Hit, Kill, Spark, Coin, Heal, LevelUp, Hurt,
-        Dash, Beacon, Roar, Telegraph, Beam, Win, Lose, Chest, Evolve, Boom, Debuff, Freeze, Portal, Door, Talk
+        Dash, Beacon, Roar, Telegraph, Beam, Win, Lose, Chest, Evolve, Boom, Debuff, Freeze, Portal, Door, Talk, Spit
     }
 
     /// <summary>Чим вкрито один зі світів.</summary>
