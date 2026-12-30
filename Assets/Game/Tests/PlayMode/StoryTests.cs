@@ -326,28 +326,36 @@ public class StoryTests : SceneTests
     // ---------- Розмови ----------
 
     [UnityTest]
-    public IEnumerator TalkWaitsItsTurnAndPressHurriesIt()
+    public IEnumerator TalkWaitsForActionButton()
     {
-        var host = Tavern.Stations[(int)StationId.Barkeep];
         var lines = Tales.Welcome(game.Save, null, HeroId.Lamplighter);
         Assert.AreEqual(3, lines.Length);
         game.OpenTavern();
         yield return Hold(3);
         Assert.Less(Shown().Length, lines[0].text.Length, "Ще друкується");
-        game.Visit(host);
-        yield return Hold(1);
-        Assert.AreEqual(lines[0].text, Shown(), "Натискання додруковує");
-        Assert.IsFalse(IsOpen("Shop"));
-        game.Visit(host);
-        Assert.AreEqual(lines[1].text, Heard(), "Наступне гортає");
-        // Далі розмова йде сама: друк і приблизно дві секунди тиші (екрани живуть за справжнім часом).
-        yield return new WaitForSecondsRealtime(lines[1].text.Length / 55f + 1f);
-        Assert.AreEqual(lines[1].text, Heard());
-        yield return new WaitForSecondsRealtime(1.6f);
-        Assert.AreEqual(lines[2].text, Heard());
-        game.Visit(host);
-        game.Visit(host);
-        Assert.IsTrue(IsOpen("Shop"), "Договорено — можна торгувати");
+        yield return Hold(1, Key.E);
+        yield return Hold(2);
+        Assert.AreEqual(lines[0].text, Shown(), "Кнопка додруковує, навіть якщо поруч нікого");
+        yield return new WaitForSecondsRealtime(3f);
+        Assert.AreEqual(lines[0].text, Heard(), "Сама розмова не йде далі");
+        Assert.IsTrue(Find("Safe Area/Tavern/Talk/Further").GetComponent<Text>().enabled, "Є підказка");
+
+        // Біля дверей кнопка спершу дослухає шинкаря й лише потім відчиняє.
+        game.Tavern.GoTo(Tavern.Stations[(int)StationId.Door]);
+        for (int i = 1; i < 3; i++)
+        {
+            yield return Hold(1, Key.E);
+            yield return Hold(2);
+            Assert.AreEqual(lines[i].text, Heard());
+            yield return Hold(1, Key.E);
+            yield return Hold(2);
+            Assert.AreEqual(lines[i].text, Shown());
+            Assert.IsFalse(IsOpen("Expedition"));
+        }
+        Assert.IsFalse(Talk.Unfinished);
+        yield return Hold(1, Key.E);
+        yield return Hold(2);
+        Assert.IsTrue(IsOpen("Expedition"), "Договорено — двері відчиняються");
         game.CloseScreen();
         yield return Hold(2);
 
@@ -356,10 +364,8 @@ public class StoryTests : SceneTests
         game.OpenTavern();
         game.Visit(Tavern.Stations[(int)StationId.Kobzar]);
         Assert.AreEqual("Кобзар", Speaker);
-        yield return new WaitForSecondsRealtime(Heard().Length / 55f + 3f);
+        Silence();
         Assert.AreEqual(Tales.KobzarStory[0][1], Heard(), "Кобзар веде далі, а шинкар до свого не повертається");
-        yield return new WaitForSecondsRealtime(Heard().Length / 55f + 3f);
-        Assert.AreEqual(Tales.KobzarStory[0][1], Heard());
     }
 
     [UnityTest]

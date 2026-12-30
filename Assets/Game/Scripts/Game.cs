@@ -831,7 +831,7 @@ namespace Likhtarnyk
             hud.SetQuiet(State != GameState.Playing);
             bool walking = State == GameState.Tavern && tavernScreen.Visible;
             touch.SetVisible((State == GameState.Playing || walking) && input.Scheme == ControlScheme.Touch);
-            if (Tavern != null) touch.Refresh(Tavern);
+            if (Tavern != null) touch.Refresh(Tavern, tavernScreen.Unfinished);
             else touch.Refresh(Run);
             if (State != GameState.Menu && State != GameState.Tavern) hud.Refresh(Run, view, Time.deltaTime);
         }
@@ -858,7 +858,8 @@ namespace Likhtarnyk
             bool use = input.Use | touch.TakeDash();
             if (input.Back || input.Pause || touch.TakePause()) { OpenMenu(); return; }
             if (input.TabStep != 0) Tavern.Step(input.TabStep);
-            else if (use && Tavern.Near != null) { Use(Tavern.Near); return; }
+            else if (use && (tavernScreen.Unfinished || Tavern.Near == null)) tavernScreen.Continue();
+            else if (use) { Use(Tavern.Near); return; }
             ListenToGuests();
         }
 

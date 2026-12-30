@@ -76,12 +76,12 @@ namespace Likhtarnyk
             ShowCharge(run.hero.DashCharge);
         }
 
-        /// <summary>У шинку та сама кнопка — «заговорити», а паузу заміняє меню.</summary>
-        public void Refresh(Tavern tavern)
+        /// <summary>У шинку та сама кнопка — «заговорити» й «далі», а паузу заміняє меню.</summary>
+        public void Refresh(Tavern tavern, bool talking)
         {
             dashButton.SetActive(true);
             dashIcon.sprite = art.metaIcons[(int)MetaId.Magnet];
-            ShowCharge(tavern.Near != null ? 1f : 0f);
+            ShowCharge(talking || tavern.Near != null ? 1f : 0f);
         }
 
         void ShowCharge(float charge)

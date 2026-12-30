@@ -9,14 +9,14 @@ namespace Likhtarnyk
     /// <summary>Підписи над столами, підказка дії та розмова. Кнопок у фокусі тут немає: герой ходить сам.</summary>
     public sealed class TavernScreen : Screen
     {
-        /// <summary>Скільки чекати після сказаного, перш ніж заговорить наступний.</summary>
+        /// <summary>Скільки тиші після сказаного чекають гості, перш ніж озватися.</summary>
         const float Breath = 2f;
         const float TalkFade = 5f;
 
         readonly RectTransform[] signs = new RectTransform[Tavern.Stations.Length];
         readonly UiButton[] signScales = new UiButton[Tavern.Stations.Length];
         readonly Text[] signTexts = new Text[Tavern.Stations.Length];
-        readonly Text coins, prompt, speaker, speech, meal;
+        readonly Text coins, prompt, speaker, speech, further, meal;
         readonly GameObject promptBox, mealBox;
         readonly Text quest;
         readonly RectTransform questBox;
@@ -25,6 +25,7 @@ namespace Likhtarnyk
         readonly CanvasGroup talk;
         readonly Queue<(string who, string text)> lines = new Queue<(string who, string text)>();
         string speaking = "", fullSpeech = "";
+        bool conversation;
         /// <summary>Скільки літер уже видно та скільки секунд минуло, відколи видно всі.</summary>
         float spoken, silence;
 
@@ -68,6 +69,13 @@ namespace Likhtarnyk
             talk.alpha = 0f;
             speaker = ui.Label(talkBox.transform, "Speaker", "", 32, TextAnchor.UpperLeft, UiKit.TopLeft, new Vector2(34f, -14f), new Vector2(700f, 38f), UiKit.Gold, true);
             speech = ui.Label(talkBox.transform, "Speech", "", 29, TextAnchor.UpperLeft, UiKit.TopLeft, new Vector2(34f, -58f), new Vector2(1032f, 88f), UiKit.Cream);
+            further = ui.Label(talkBox.transform, "Further", "", 26, TextAnchor.UpperRight, UiKit.TopRight, new Vector2(-34f, -17f), new Vector2(320f, 34f), UiKit.Gold, true);
+            // Мишкою й пальцем гортають, натиснувши на саму розмову.
+            talkBox.raycastTarget = true;
+            var press = talkBox.gameObject.AddComponent<Button>();
+            press.transition = Selectable.Transition.None;
+            press.navigation = new Navigation { mode = Navigation.Mode.None };
+            press.onClick.AddListener(Continue);
         }
 
         static ColorBlock Quiet(ColorBlock colors)
@@ -77,13 +85,17 @@ namespace Likhtarnyk
         }
 
         /// <summary>Хтось говорить або щойно договорив: іншим ще зарано озиватися.</summary>
-        public bool IsBusy => spoken < fullSpeech.Length || lines.Count > 0 || silence < Breath;
+        public bool IsBusy => IsTyping || lines.Count > 0 || silence < Breath;
+        bool IsTyping => spoken < fullSpeech.Length;
+        /// <summary>Розмову з кількох реплік ще не дослухали. Доти кнопка дії гортає її, а не відкриває столи.</summary>
+        public bool Unfinished => conversation && (IsTyping || lines.Count > 0);
 
         /// <summary>Нова розмова: недоказане з попередньої вже ні до чого.</summary>
         public void Say(params (string who, string text)[] talk)
         {
             lines.Clear();
             foreach (var line in talk) lines.Enqueue(line);
+            conversation = talk.Length > 1;
             NextLine();
         }
 
@@ -96,13 +108,18 @@ namespace Likhtarnyk
             spoken = silence = 0f;
         }
 
-        /// <summary>Натиснули біля людини: якщо говорить вона, то спершу додруковує, потім гортає. Інакше false.</summary>
+        /// <summary>Далі: спершу додруковує сказане, потім гортає. Сама розмова не йде, щоб кожен читав у своєму темпі.</summary>
+        public void Continue()
+        {
+            if (IsTyping) spoken = fullSpeech.Length;
+            else if (lines.Count > 0) NextLine();
+        }
+
+        /// <summary>Натиснули біля людини: якщо вона ще не договорила, то веде далі. Інакше false.</summary>
         public bool Hurry(string who)
         {
-            bool typing = spoken < fullSpeech.Length;
-            if (speaking != who || !typing && lines.Count == 0) return false;
-            if (typing) spoken = fullSpeech.Length;
-            else NextLine();
+            if (speaking != who || !IsTyping && lines.Count == 0) return false;
+            Continue();
             return true;
         }
 
@@ -140,14 +157,17 @@ namespace Likhtarnyk
             // Виділення лишається після натискання мишкою й заважало б Enter.
             if (EventSystem.current && EventSystem.current.currentSelectedGameObject) EventSystem.current.SetSelectedGameObject(null);
 
-            promptBox.SetActive(tavern.Near != null && game.Input.Scheme != ControlScheme.Touch);
+            bool touch = game.Input.Scheme == ControlScheme.Touch;
+            promptBox.SetActive(tavern.Near != null && !touch && !Unfinished);
             if (tavern.Near != null) prompt.text = $"{game.Input.UsePrompt} — {tavern.Near.action}";
 
-            if (spoken >= fullSpeech.Length) silence += dt;
-            if (lines.Count > 0 && silence >= Breath) NextLine();
+            if (!IsTyping) silence += dt;
             spoken = Mathf.Min(fullSpeech.Length, spoken + dt * 55f);
             speech.text = fullSpeech.Substring(0, Mathf.FloorToInt(spoken));
-            talk.alpha = Mathf.MoveTowards(talk.alpha, silence < TalkFade + fullSpeech.Length * 0.04f ? 1f : 0f, dt * 5f);
+            further.enabled = Unfinished && !IsTyping;
+            if (further.enabled) further.text = touch ? L.T("Далі") : $"{game.Input.UsePrompt} — {L.T("Далі")}";
+            talk.blocksRaycasts = Unfinished;
+            talk.alpha = Mathf.MoveTowards(talk.alpha, Unfinished || silence < TalkFade + fullSpeech.Length * 0.04f ? 1f : 0f, dt * 5f);
         }
     }
 

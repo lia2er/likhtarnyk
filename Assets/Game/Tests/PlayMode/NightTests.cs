@@ -181,6 +181,11 @@ public class NightTests : SceneTests
         yield return Hold(3);
         Assert.AreEqual(GameState.Tavern, game.State, "Enter натискає «До шинку»");
 
+        // Шинкар зустрічає словом: гортаємо тією самою кнопкою, хоч і стоїмо посеред кімнати.
+        Assert.IsNull(game.Tavern.Near);
+        for (int i = 0; i < 8 && Talk.Unfinished; i++) { yield return Hold(1, Key.E); yield return Hold(1); }
+        Assert.IsFalse(Talk.Unfinished);
+
         // Пішки до дверей праворуч.
         for (int i = 0; i < 60 * 8 && game.Tavern.Near?.id != StationId.Door; i++)
         {
@@ -829,6 +834,8 @@ public class NightTests : SceneTests
             Assert.AreEqual(ControlScheme.Gamepad, game.Input.Scheme);
             yield return Pad(pad, 3);
             Assert.AreEqual(GameState.Tavern, game.State);
+            for (int i = 0; i < 8 && Talk.Unfinished; i++) { yield return Pad(pad, 1, default, GamepadButton.South); yield return Pad(pad, 2); }
+            Assert.IsFalse(Talk.Unfinished, "A гортає розмову");
             for (int i = 0; i < Tavern.Stations.Length && game.Tavern.Near?.id != StationId.Board; i++)
             {
                 yield return Pad(pad, 1, default, GamepadButton.RightShoulder);
@@ -1007,6 +1014,10 @@ public class NightTests : SceneTests
             yield return Hold(3);
             yield return Tap(new Vector2(UnityEngine.Screen.width * 0.5f, 4f));
             Assert.AreEqual(ControlScheme.Touch, game.Input.Scheme);
+
+            // Розмову гортають і кнопкою праворуч унизу, і дотиком до самих слів.
+            for (int i = 0; i < 8 && Talk.Unfinished; i++) yield return Tap(Center(i % 2 == 0 ? "Safe Area/Touch/Dash" : "Safe Area/Tavern/Talk"));
+            Assert.IsFalse(Talk.Unfinished);
 
             // Кнопка праворуч унизу біля дошки викликів.
             game.Tavern.GoTo(Tavern.Stations[(int)StationId.Board]);
